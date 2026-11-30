@@ -33,9 +33,11 @@ function renderToday() {
   // Cours en direct si disponibles (seulement pour le briefing le plus récent)
   const Q = S.prices.quotes || {};
   let live = false;
+  // un cours n'est « en direct » que s'il est aussi récent que le plus récent des indices (sinon Yahoo est en retard)
+  const newest = b.indices.map(i => Q[i.symbol]?.date || "").sort().at(-1);
   const rows = b.indices.map(i => {
     const q = isLatest && Q[i.symbol];
-    if (q && q.change_pct != null) { live = true; return {name: i.name, ch: q.change_pct, lvl: nf(q.last, 0)}; }
+    if (q && q.change_pct != null && q.date === newest) { live = true; return {name: i.name, ch: q.change_pct, lvl: nf(q.last, 0)}; }
     return {name: i.name, ch: i.change, lvl: i.level};
   });
   const mx = Math.max(1.5, ...rows.map(x => Math.abs(x.ch)));
