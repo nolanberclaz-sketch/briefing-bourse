@@ -1,0 +1,16 @@
+{
+  "name": "Briefing Bourse",
+  "short_name": "Bourse",
+  "description": "Le briefing bourse du matin : marchés, secteurs, paris risqués et watchlist.",
+  "lang": "fr",
+  "start_url": "./#aujourdhui",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00a86b",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

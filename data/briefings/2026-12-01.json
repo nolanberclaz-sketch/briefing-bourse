@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-01",
+  "label": "Mardi 1er décembre 2026 · clôture du lundi 30 novembre",
+  "headline": "La tech sauve la fin de mois, mais la Fed va remonter ses taux",
+  "lede": "Wall Street termine novembre en hausse grâce au rebond de l'IA, sans effacer le pire mois de novembre depuis 2008 pour le S&P 500 et le Nasdaq. Tout se joue entre le rapport sur l'emploi vendredi et la Fed le 9 décembre, où une hausse de taux est quasi certaine.",
+  "risk": {
+    "score": 7,
+    "label": "Élevé",
+    "why": "Volatilité encore haute (VIX autour de 23), inflation à 3,8 %, taux à 10 ans proche de 5 % et une Fed qui resserre. Le rebond est réel mais fragile."
+  },
+  "indices": [
+    {"name": "Nasdaq", "symbol": "^IXIC", "change": 1.45, "level": "24 479"},
+    {"name": "S&P 500", "symbol": "^GSPC", "change": 0.65, "level": "7 345"},
+    {"name": "Dow Jones", "symbol": "^DJI", "change": 0.10, "level": "50 824"},
+    {"name": "Russell 2000", "symbol": "^RUT", "change": 0.04, "level": "2 751"},
+    {"name": "SMI (Suisse)", "symbol": "^SSMI", "change": -0.12, "level": "14 862"}
+  ],
+  "kpis": [
+    {"name": "Taux 10 ans US", "term": "Taux à 10 ans", "value": "4,94 %", "change": "+9 pb vendredi", "trend": "dn"},
+    {"name": "VIX (peur)", "term": "VIX", "value": "≈ 23", "change": "en baisse", "trend": "up"},
+    {"name": "Bitcoin", "term": "Bitcoin", "value": "≈ 59 000 $", "change": "−23 % en novembre", "trend": "dn"},
+    {"name": "Or (once)", "term": "Or", "value": "3 669 $", "change": "−35 % depuis janvier", "trend": "dn"},
+    {"name": "Pétrole Brent", "term": "Brent", "value": "95,44 $", "change": "+0,9 % vendredi", "trend": "fl"},
+    {"name": "Taux Fed", "term": "Taux directeur", "value": "3,75–4,00 %", "change": "hausse attendue le 9.12", "trend": "dn"}
+  ],
+  "kpi_note": "Taux, VIX, or et pétrole : clôture du vendredi 27 novembre. Bitcoin : lundi 30 novembre au soir.",
+  "news": [
+    {"title": "Pire mois de novembre depuis 2008", "text": "Malgré une dernière semaine excellente (+5,6 % pour le S&P 500), le marché finit novembre en baisse. C'était le mois le plus volatil depuis avril 2025."},
+    {"title": "Le feuilleton Nvidia a secoué tout le marché", "text": "Jensen Huang a démissionné le 12 novembre sur fond de scandale, puis a été réintégré le 23 après une intervention de la Maison-Blanche. L'action a pris plus de 30 % ce jour-là. Des enquêtes sont toujours en cours."},
+    {"title": "La Fed va monter les taux, c'est quasi acquis", "text": "L'inflation PCE d'octobre est montée à 3,8 % (3,3 % hors énergie et alimentation). Les marchés évaluent à plus de 95 % une hausse de 0,25 point le 9 décembre."},
+    {"title": "Biotech : Summit Therapeutics +92 % en une séance", "text": "Son médicament contre le cancer du poumon a battu le Keytruda de Merck dans un essai mondial. Exemple parfait d'une action qui « explose » sur une seule nouvelle."},
+    {"title": "Crypto et or en chute libre", "text": "Le Bitcoin perd environ 23 % en novembre, son pire mois depuis 2022, avec des retraits record des ETF. L'or est à environ 35 % sous son record de janvier."},
+    {"title": "Suisse : SMI stable, Novartis recule", "text": "Le SMI termine à −0,12 % mais reste en hausse d'environ 12 % sur l'année. Le PIB suisse a progressé de 0,2 % au 3e trimestre."}
+  ],
+  "scenarios": [
+    {"title": "Rebond qui tient", "prob": 35, "text": "Emploi modéré vendredi (≈ 90 000 postes), la Fed monte de 0,25 point sans annoncer une série de hausses. La tech et les valeurs spéculatives continuent de remonter."},
+    {"title": "Marché qui hésite", "prob": 45, "text": "Chiffres proches des attentes, la Fed reste ferme. Les indices oscillent, avec des mouvements violents sur l'IA, le quantique et le nucléaire."},
+    {"title": "Rechute", "prob": 20, "text": "Emploi trop fort : le taux à 10 ans dépasse 5 %, on craint une hausse de 0,5 point. Croissance, crypto et petites capitalisations sont touchées en premier."}
+  ],
+  "scen_note": "Probabilités = estimation de ce briefing à partir des données du jour, pas une prévision officielle.",
+  "sectors": {
+    "intro": "En 2026, le gagnant n'est pas l'IA mais l'énergie. Les secteurs défensifs (consommation de base, santé) font mieux que la tech, et les paris de 2025 (or, crypto, nucléaire, défense européenne) se sont effondrés.",
+    "ytd": [
+      {"name": "Énergie", "pct": 36.8},
+      {"name": "Conso. base", "pct": 20.6},
+      {"name": "Santé", "pct": 18.6},
+      {"name": "Matériaux", "pct": 13.7},
+      {"name": "SMI (Suisse)", "pct": 12.2},
+      {"name": "Immobilier", "pct": 10.1},
+      {"name": "Tech (IT)", "pct": 6.6},
+      {"name": "Finance", "pct": 0.9}
+    ],
+    "themes": [
+      {"name": "Tech & IA", "trend": "fl", "status": "Rebond fragile", "text": "Tombée d'environ 10 % en novembre, puis forte reprise. Tout dépend de Nvidia et des dépenses IA des géants.", "watch": "Résultats Salesforce et Marvell, audition de Jensen Huang"},
+      {"name": "Énergie & pétrole", "trend": "dn", "status": "Correction", "text": "Meilleur secteur de l'année (+37 %) mais pire du mois de novembre (≈ −12 %) avec la chute du brut.", "watch": "Décisions de l'OPEP+, tensions au Moyen-Orient"},
+      {"name": "Santé & biotech", "trend": "up", "status": "Solide", "text": "Valeur refuge de 2026. Les biotechs vivent au rythme des décisions de la FDA, avec des sauts de ±50 % à ±90 %.", "watch": "Décisions FDA les 12, 22 et 27 décembre"},
+      {"name": "Consommation de base", "trend": "up", "status": "Défensif", "text": "Nestlé, Procter & Gamble, etc. : +20 % sur l'année. Ce que les investisseurs achètent quand ils ont peur.", "watch": "Kroger jeudi : comment les ménages tiennent face à l'inflation"},
+      {"name": "Finance & banques", "trend": "fl", "status": "À plat", "text": "Presque inchangé sur l'année. Des taux plus hauts aident les marges, mais font craindre des défauts de crédit.", "watch": "Taux à 10 ans autour de 5 %"},
+      {"name": "Nucléaire & uranium", "trend": "dn", "status": "Écrasé, rebond timide", "text": "Certaines actions ont perdu jusqu'à 74 % cette année : le pari « l'IA aura besoin de nucléaire » a été revendu. Rebond cette semaine.", "watch": "Contrats électriques avec les data centers"},
+      {"name": "Quantique", "trend": "dn", "status": "Montagnes russes", "text": "Les actions bougent de ±15 % en un jour, ensemble, sans nouvelle propre. IonQ croît fort, Rigetti recule.", "watch": "Taux longs et humeur sur l'IA"},
+      {"name": "Espace", "trend": "fl", "status": "Sous pression", "text": "SpaceX est cotée (≈ 1 850 milliards $). Rocket Lab et AST SpaceMobile restent loin de leurs moyennes, avec une volatilité 3 fois celle du marché.", "watch": "Lancements, contrats satellites"},
+      {"name": "Défense européenne", "trend": "dn", "status": "En chute", "text": "Rheinmetall a perdu environ 50 % depuis janvier après deux baisses de prévisions. La victoire démocrate aux élections de mi-mandat et les discussions de paix pèsent.", "watch": "Pourparlers sur l'Ukraine, budgets européens"},
+      {"name": "Or & métaux", "trend": "dn", "status": "Krach", "text": "L'or a chuté d'environ 35 % depuis son record de janvier (5 595 $). Les taux réels élevés et le dollar fort le pénalisent. Fort rebond vendredi.", "watch": "Décision de la Fed le 9 décembre"},
+      {"name": "Crypto", "trend": "dn", "status": "Pire mois depuis 2022", "text": "Bitcoin ≈ 59 000 $, −23 % en novembre. Retraits record de 5,8 milliards $ des ETF et piratage de 6,3 milliards $ chez Binance.", "watch": "Seuil de 55 000 $, puis 50 000 $"},
+      {"name": "Suisse", "trend": "up", "status": "Résiste bien", "text": "SMI ≈ +12 % sur l'année, porté par la pharma, la finance et Nestlé. Le franc fort reste un frein pour les exportateurs.", "watch": "Novartis, UBS, Logitech"}
+    ],
+    "note": "Performances depuis le 1er janvier, arrêtées au 27 novembre (S&P 500 par secteur : FactSet via MarketWatch ; SMI : MarketScreener)."
+  },
+  "bets": {
+    "intro": "Des actions de niche qui peuvent faire ×2 ou ×3, ou perdre presque tout. Pas que de l'IA : biotech, nucléaire, quantique, espace, crypto, défense. Chaque carte dit ce qui peut faire exploser l'action et ce qui peut la faire chuter.",
+    "items": [
+      {"name": "Summit Therapeutics", "symbol": "SMMT", "exchange": "Nasdaq", "theme": "Biotech", "risk": 9, "fact": "≈ 20 $ après +92 % lundi", "upside": "Son médicament contre le cancer du poumon bat le Keytruda. Si la survie globale confirme et que la FDA approuve, ça peut encore monter fortement.", "downside": "La survie n'est qu'une tendance pour l'instant, plus d'effets secondaires graves, et la FDA a déjà été sceptique. Après +92 %, une rechute brutale est possible."},
+      {"name": "Praxis Precision", "symbol": "PRAX", "exchange": "Nasdaq", "theme": "Biotech", "risk": 9, "fact": "Décision FDA le 27 décembre", "upside": "Médicament contre des épilepsies génétiques avec −53 % de crises dans l'essai. Une approbation peut faire bondir l'action.", "downside": "Décision déjà repoussée une fois. Un refus de la FDA = chute de 50 % ou plus en un jour."},
+      {"name": "Mineralys Therapeutics", "symbol": "MLYS", "exchange": "Nasdaq", "theme": "Biotech", "risk": 8, "fact": "Décision FDA le 22 décembre", "upside": "Traitement de l'hypertension, un marché énorme. Approbation = cible de rachat possible par un grand labo.", "downside": "Refus ou retard de la FDA. Concurrence de grands groupes sur le même mécanisme."},
+      {"name": "Rigetti Computing", "symbol": "RGTI", "exchange": "Nasdaq", "theme": "Quantique", "risk": 10, "fact": "−62 % depuis janvier (mi-novembre)", "upside": "Si le quantique devient une vraie industrie, les petits acteurs peuvent multiplier leur valeur. Bouge de +15 % sur la moindre bonne nouvelle du secteur.", "downside": "Chiffre d'affaires de 1,4 million $ au 3e trimestre (−27 %), valorisation délirante, émissions d'actions qui diluent. Peut perdre encore beaucoup."},
+      {"name": "IonQ", "symbol": "IONQ", "exchange": "NYSE", "theme": "Quantique", "risk": 8, "fact": "Chiffre d'affaires +336 %", "upside": "Le leader du quantique coté : 173,8 millions $ de revenus au 3e trimestre et prévision 2026 relevée à plus de 500 millions $.", "downside": "Toujours chère (≈ 40 fois les ventes) et elle suit l'humeur de l'IA. −8 % en un jour sans nouvelle, c'est courant."},
+      {"name": "Oklo", "symbol": "OKLO", "exchange": "NYSE", "theme": "Nucléaire", "risk": 9, "fact": "≈ 21 $, en rebond", "upside": "Petits réacteurs pour data centers. Si un gros contrat électrique tombe, le titre peut doubler vite.", "downside": "Aucun revenu à ce jour, premier courant commercial encore loin. Le secteur a perdu jusqu'à 74 % cette année."},
+      {"name": "NuScale Power", "symbol": "SMR", "exchange": "NYSE", "theme": "Nucléaire", "risk": 10, "fact": "≈ 3,7 $, −33 % en un mois", "upside": "Le titre valait 23 $ au plus haut sur un an. Le moindre contrat (accord ENTRA1-TVA) peut le faire exploser.", "downside": "Revenus effondrés de 97 %, plus de prévisions. Un « penny stock » en devenir si rien ne se concrétise."},
+      {"name": "Energy Fuels", "symbol": "UUUU", "exchange": "NYSE American", "theme": "Uranium", "risk": 8, "fact": "Production d'uranium en hausse", "upside": "Prévoit environ 1 million de livres d'uranium. Profite de toute hausse du prix de l'uranium.", "downside": "Suit le prix de l'uranium et l'humeur IA/nucléaire, très volatile."},
+      {"name": "AST SpaceMobile", "symbol": "ASTS", "exchange": "Nasdaq", "theme": "Espace", "risk": 8, "fact": "Volatilité ≈ 3× le marché", "upside": "Internet par satellite directement sur ton téléphone, partenariat avec Rakuten au Japon. Si la constellation marche, énorme potentiel.", "downside": "Seulement quelques satellites en orbite face aux milliers de Starlink ; objectif 45 satellites mi-2027. Retards = chutes de 10 % en un jour."},
+      {"name": "Rocket Lab", "symbol": "RKLB", "exchange": "Nasdaq", "theme": "Espace", "risk": 7, "fact": "Carnet de commandes 3,6 milliards $", "upside": "Revenus record (268 millions $) et carnet de commandes record. La fusée Neutron est le prochain gros catalyseur.", "downside": "Neutron en retard, toujours en perte. Très sensible à l'humeur sur SpaceX et la tech."},
+      {"name": "Strategy", "symbol": "MSTR", "exchange": "Nasdaq", "theme": "Crypto", "risk": 10, "fact": "Vaut moins que ses bitcoins", "upside": "Un pari à levier sur le Bitcoin : si le Bitcoin rebondit fort, l'action monte encore plus vite.", "downside": "Sortie prévue des indices MSCI, achats de Bitcoin ralentis. Si le Bitcoin passe sous 50 000 $, la chute peut être violente."},
+      {"name": "Rheinmetall", "symbol": "RHM.DE", "exchange": "Francfort", "theme": "Défense", "risk": 6, "fact": "≈ −50 % depuis janvier", "upside": "Pari « à contre-courant » : leader européen de la défense, ventes +38 % sur 9 mois, déjà très baissé.", "downside": "Deux baisses de prévisions, objectif 2030 réduit. Une paix en Ukraine pèserait encore."},
+      {"name": "Anthropic", "symbol": "ANT", "exchange": "Nasdaq", "theme": "IA", "risk": 7, "fact": "≈ 92 $, prix d'IPO 83 $", "upside": "Nouvelle introduction en bourse géante, forte croissance. Si l'IA repart, le titre peut suivre.", "downside": "Valorisation d'environ 1 500 milliards $ : un nouveau krach de l'IA la ferait chuter fortement."}
+    ],
+    "note": "Les niveaux de risque sont une estimation de ce briefing. Aucune de ces actions n'est une recommandation d'achat : vérifie toujours le cours du jour avant toute décision."
+  },
+  "watchlist_notes": {
+    "NVDA": "CEO Jensen Huang réintégré le 23 novembre après sa démission du 12 ; enquêtes toujours en cours. Conférence GTC cette semaine.",
+    "ANT": "Repassée au-dessus de son prix d'IPO (83 $) vendredi, nouvelle forte hausse lundi.",
+    "NOVN.SW": "Recule lundi après des résultats mitigés d'un essai clinique.",
+    "LOGN.SW": "A mené le SMI vendredi (+3,9 %) avec le retour de l'appétit pour la tech.",
+    "SMMT": "+92 % lundi après la victoire de son médicament face au Keytruda."
+  },
+  "agenda": [
+    {"when": "Mar 1.12 · 16h00", "what": "ISM industrie et offres d'emploi JOLTS"},
+    {"when": "Mer 2.12 · 14h15", "what": "Emplois privés ADP (≈ 80 000 attendus)"},
+    {"when": "Mer 2.12 · soir", "what": "Résultats Salesforce et Snowflake : test de la demande en logiciels IA"},
+    {"when": "Jusqu'au 3.12", "what": "Conférence Nvidia GTC à Washington, audition de Jensen Huang au Congrès"},
+    {"when": "Jeu 3.12 · matin", "what": "Résultats Kroger : la consommation face à l'inflation"},
+    {"when": "Ven 4.12 · 14h30", "what": "Rapport emploi US : ≈ 90 000 postes attendus, chômage 4,1 %. L'événement de la semaine"},
+    {"when": "Mer 9.12 · 20h00", "what": "Décision de la Fed, conférence de Kevin Warsh à 20h30"},
+    {"when": "Sam 12.12", "what": "Décision FDA sur l'imsidolimab (Vanda / AnaptysBio)"},
+    {"when": "Mar 22.12", "what": "Décision FDA pour Mineralys (hypertension)"},
+    {"when": "Dim 27.12", "what": "Décision FDA pour Praxis (épilepsie)"}
+  ],
+  "sources": ["Motley Fool", "Kiplinger", "Yahoo Finance", "CNBC", "Bloomberg", "CME FedWatch", "24/7 Wall St.", "MarketWatch / FactSet", "MarketScreener", "Zonebourse", "Saxo", "FXStreet", "BiopharmaWatch"]
+}

@@ -1,0 +1,39 @@
+name: Mise à jour des cours
+
+on:
+  schedule:
+    # Toutes les 30 minutes, du lundi au vendredi, de 8h à 22h30 heure suisse (horaire UTC)
+    - cron: "*/30 7-21 * * 1-5"
+  push:
+    paths:
+      - "data/briefings/**"
+      - "config/watchlist.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance
+      - run: python scripts/validate_briefing.py
+      - run: python scripts/fetch_prices.py
+      - name: Enregistrer les cours
+        run: |
+          git config user.name "briefing-bot"
+          git config user.email "briefing-bot@users.noreply.github.com"
+          git add data/prices.json data/briefings/index.json
+          if git diff --cached --quiet; then echo "Rien de neuf"; exit 0; fi
+          git commit -m "Cours mis à jour"
+          git pull --rebase
+          git push

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Briefing Bourse</title>
+<meta name="theme-color" content="#00a86b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bourse">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="tabs" aria-label="Sections">
+  <a href="#aujourdhui">Aujourd'hui</a>
+  <a href="#watchlist">Ma watchlist</a>
+  <a href="#paris">Paris risqués</a>
+  <a href="#secteurs">Secteurs</a>
+  <a href="#historique">Historique</a>
+  <a href="#lexique">Lexique</a>
+</nav>
+
+<div id="past" class="past" hidden></div>
+
+<main>
+<!-- AUJOURD'HUI -->
+<section class="view" id="v-aujourdhui">
+  <header class="band hero"><div class="wrap">
+    <div class="date" id="date"></div>
+    <h1 id="headline"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="grid">
+      <div class="box">
+        <div class="gauge">
+          <svg id="gauge" viewBox="0 0 120 120" aria-hidden="true"></svg>
+          <div><div class="lbl">Risque du marché</div><div class="big" id="riskScore"></div><div class="strong" id="riskLabel"></div></div>
+        </div>
+        <p class="mt" id="riskWhy"></p>
+      </div>
+      <div class="box">
+        <h3 class="mb">Indices, dernière séance</h3>
+        <div class="rows" id="bars"></div>
+        <p class="note" id="liveNote"></p>
+      </div>
+    </div>
+  </div></header>
+  <div class="band"><div class="wrap">
+    <h2>Les chiffres à connaître</h2>
+    <div class="kpis" id="kpis"></div>
+    <p class="note" id="kpiNote"></p>
+  </div></div>
+  <div class="band pt0"><div class="wrap">
+    <h2>Ce qui s'est passé</h2>
+    <ul class="news" id="news"></ul>
+  </div></div>
+  <div class="band pink"><div class="wrap">
+    <h2>Comment ça peut évoluer</h2>
+    <div class="cols3" id="scen"></div>
+    <p class="note" id="scenNote"></p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Agenda (heure suisse)</h2>
+    <div class="agenda" id="agenda"></div>
+  </div></div>
+</section>
+
+<!-- WATCHLIST -->
+<section class="view" id="v-watchlist">
+  <div class="band"><div class="wrap">
+    <h1 class="mb">Ma watchlist</h1>
+    <p class="lede m0" id="wlIntro"></p>
+    <form class="add" id="addForm" autocomplete="off">
+      <label for="addSym">Ajouter une action (symbole Yahoo, ex. NESN.SW)</label>
+      <div class="addrow"><input id="addSym" name="sym" placeholder="NESN.SW" maxlength="16" autocapitalize="characters"><button type="submit">Ajouter</button></div>
+      <p class="note" id="addMsg" role="status"></p>
+    </form>
+    <div class="wl" id="wl"></div>
+    <p class="note">Les actions de base viennent du fichier <code>config/watchlist.json</code>. Celles que tu ajoutes ici ou avec l'étoile restent sur cet appareil.</p>
+  </div></div>
+</section>
+
+<!-- PARIS -->
+<section class="view" id="v-paris">
+  <div class="band pink"><div class="wrap">
+    <h1 class="mb">Paris risqués : ça explose ou ça s'effondre</h1>
+    <p class="lede m0" id="betIntro"></p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="legend"><span><b>1–4</b> risque contenu</span><span><b>5–7</b> volatil, peut perdre 50 %</span><span><b>8–10</b> peut faire ×3 ou tomber près de zéro</span></div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer par thème"></div>
+    <div class="bets" id="bets"></div>
+    <p class="note" id="betNote"></p>
+  </div></div>
+  <div class="band pt0"><div class="wrap">
+    <h2>Suivi : combien ont fait les paris depuis qu'on en parle</h2>
+    <p class="note mb" id="trackNote"></p>
+    <div class="scroll"><table class="stack" id="track">
+      <thead><tr><th>Action</th><th>Signalée le</th><th>Risque</th><th class="num">Cours alors</th><th class="num">Cours actuel</th><th class="num">Depuis</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div></div>
+</section>
+
+<!-- SECTEURS -->
+<section class="view" id="v-secteurs">
+  <div class="band"><div class="wrap">
+    <h1 class="mb">Secteur par secteur</h1>
+    <p class="lede m0 mb2" id="secIntro"></p>
+    <h3 class="mb">Performance depuis le 1er janvier</h3>
+    <div class="rows box mb2" id="ytd"></div>
+    <div class="secs" id="secs"></div>
+    <p class="note" id="secNote"></p>
+  </div></div>
+</section>
+
+<!-- HISTORIQUE -->
+<section class="view" id="v-historique">
+  <div class="band"><div class="wrap">
+    <h1 class="mb">Historique des briefings</h1>
+    <p class="lede m0 mb2">Retrouve chaque briefing passé. Le niveau de risque de chaque jour te montre comment l'ambiance a évolué.</p>
+    <div class="box mb2"><h3 class="mb">Risque du marché, jour après jour</h3><div class="fig" id="riskFig"><svg id="riskChart" aria-label="Évolution du niveau de risque"></svg></div></div>
+    <div class="hist" id="hist"></div>
+  </div></div>
+</section>
+
+<!-- LEXIQUE -->
+<section class="view" id="v-lexique">
+  <div class="band"><div class="wrap">
+    <h1 class="mb">Lexique pour débuter</h1>
+    <label class="lbl" for="q">Chercher un mot</label>
+    <input id="q" class="search" type="search" placeholder="VIX, ETF, IPO…">
+    <dl class="gloss" id="gloss"></dl>
+  </div></div>
+</section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <h3>À garder en tête</h3>
+  <p>Ce briefing est de l'information, pas un conseil financier. Les niveaux de risque, les scénarios et les probabilités sont des estimations. Les paris risqués ne se jouent qu'avec une petite part d'argent que tu acceptes de perdre entièrement.</p>
+  <p class="note light">Sources du jour : <span id="sources"></span></p>
+</div></footer>
+
+<div id="err" class="err" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

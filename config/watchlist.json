@@ -1,0 +1,11 @@
+{
+  "_comment": "Ta liste d'actions suivies. Ajoute une ligne avec le symbole Yahoo Finance (ex. NESN.SW pour Nestlé à Zurich, AAPL pour Apple). Les cours se mettent à jour automatiquement.",
+  "stocks": [
+    {"symbol": "NVDA", "name": "Nvidia"},
+    {"symbol": "ANT", "name": "Anthropic"},
+    {"symbol": "SMMT", "name": "Summit Therapeutics"},
+    {"symbol": "NOVN.SW", "name": "Novartis"},
+    {"symbol": "LOGN.SW", "name": "Logitech"},
+    {"symbol": "UBSG.SW", "name": "UBS"}
+  ]
+}
