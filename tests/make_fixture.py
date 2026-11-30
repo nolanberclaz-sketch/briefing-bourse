@@ -27,18 +27,20 @@ index.append({"date": b["date"], "headline": b["headline"], "risk": b["risk"]["s
 
 random.seed(4)
 wl = json.loads((SITE / "config/watchlist.json").read_text())["stocks"]
-syms = {s["symbol"]: s["name"] for s in wl} | {x["symbol"]: x["name"] for x in b["bets"]["items"]} | {i["symbol"]: i["name"] for i in b["indices"]}
+ch = json.loads((SITE / "config/suisse.json").read_text())
+syms = ({s["symbol"]: s["name"] for s in wl} | {x["symbol"]: x["name"] for x in b["bets"]["items"]} | {i["symbol"]: i["name"] for i in b["indices"]}
+        | {s["symbol"]: s["name"] for s in ch["stocks"] + ch["fx"]} | {x["symbol"]: x["name"] for x in b["suisse"]["bets"]})
 quotes, tracking = {}, {}
 for s, n in syms.items():
-    p = random.uniform(5, 300) if not s.startswith("^") else random.uniform(2000, 25000)
+    p = random.uniform(2000, 25000) if s.startswith("^") else random.uniform(0.8, 1.0) if s.endswith("=X") else random.uniform(5, 300)
     closes = []
     for _ in range(22):
         p *= 1 + random.uniform(-0.04, 0.04)
         closes.append(round(p, 2))
-    cur = "CHF" if s.endswith(".SW") else "EUR" if s.endswith(".DE") else "USD"
+    cur = "CHF" if s.endswith(".SW") or s.endswith("=X") else "EUR" if s.endswith(".DE") else "USD"
     quotes[s] = {"name": n, "currency": cur, "last": closes[-1], "prev": closes[-2],
                  "change_pct": round((closes[-1] / closes[-2] - 1) * 100, 2), "date": "2026-12-01", "closes": closes}
-for x in b["bets"]["items"][:6]:
+for x in b["bets"]["items"][:6] + b["suisse"]["bets"][:2]:
     tracking[x["symbol"]] = {"first_date": "2026-11-26", "first_price": quotes[x["symbol"]]["closes"][15], "currency": quotes[x["symbol"]]["currency"]}
 (SITE / "data/prices.json").write_text(json.dumps({"updated": "2026-12-01T14:30:00+00:00", "quotes": quotes, "tracking": tracking}))
 print("Site de test :", SITE)

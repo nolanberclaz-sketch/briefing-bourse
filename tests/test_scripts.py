@@ -26,6 +26,7 @@ class Sandbox(unittest.TestCase):
         for d in ("scripts", "config", "data"):
             shutil.copytree(ROOT / d, self.tmp / d)
         self.brief = self.tmp / "data" / "briefings" / "2026-12-01.json"
+        (self.tmp / "data" / "prices.json").write_text('{"quotes": {}, "tracking": {}}')
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -56,6 +57,14 @@ class ValidateTests(Sandbox):
             v.validate(self.brief)
         b["bets"]["items"][0]["risk"] = 9
         b["bets"]["items"].append(dict(b["bets"]["items"][0]))
+        self.brief.write_text(json.dumps(b))
+        with self.assertRaises(v.Invalid):
+            v.validate(self.brief)
+
+    def test_requires_swiss_section(self):
+        v = load("validate_briefing", self.tmp)
+        b = json.loads(self.brief.read_text())
+        del b["suisse"]["bns"]
         self.brief.write_text(json.dumps(b))
         with self.assertRaises(v.Invalid):
             v.validate(self.brief)
@@ -106,6 +115,8 @@ class FetchTests(Sandbox):
         self.assertNotIn("PRAX", out["quotes"])
         self.assertEqual(out["tracking"]["SMMT"]["first_price"], 20.4)
         self.assertEqual(out["quotes"]["NOVN.SW"]["currency"], "CHF")
+        self.assertIn("IDIA.SW", out["tracking"])          # pari suisse suivi
+        self.assertIn("EURCHF=X", out["quotes"])           # change du franc
         # le suivi ne doit jamais être réécrit lors d'une mise à jour suivante
         out["tracking"]["SMMT"]["first_price"] = 1.0
         (self.tmp / "data/prices.json").write_text(json.dumps(out))

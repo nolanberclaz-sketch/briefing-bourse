@@ -4,147 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Briefing Bourse</title>
-<meta name="theme-color" content="#00a86b">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bourse">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="tabs" aria-label="Sections">
-  <a href="#aujourdhui">Aujourd'hui</a>
-  <a href="#watchlist">Ma watchlist</a>
-  <a href="#paris">Paris risqués</a>
-  <a href="#secteurs">Secteurs</a>
-  <a href="#historique">Historique</a>
-  <a href="#lexique">Lexique</a>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ch" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"/><path d="M10.4 7h3.2v3.4H17v3.2h-3.4V17h-3.2v-3.4H7v-3.2h3.4z" fill="var(--tabcut)"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 4.8 13.6h6.3l-.9 7.9 8.4-11.1h-6.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6-5.38-2.83-5.38 2.83 1.03-6L3.3 9.6l6-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="18" cy="12" r="1.9" fill="currentColor"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z" fill="currentColor"/><path d="M14 2.2A9 9 0 0 1 21.8 10H14z" fill="currentColor" opacity=".6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.3 9.3 4.3 12 6c2.7-1.7 5.5-1.7 8-.5v13c-2.5-1.2-5.3-1.2-8 .5-2.7-1.7-5.5-1.7-8-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></symbol>
+</svg>
 
 <div id="past" class="past" hidden></div>
 
-<main>
+<main id="main">
 <!-- AUJOURD'HUI -->
-<section class="view" id="v-aujourdhui">
-  <header class="band hero"><div class="wrap">
-    <div class="date" id="date"></div>
-    <h1 id="headline"></h1>
-    <p class="lede" id="lede"></p>
-    <div class="grid">
-      <div class="box">
-        <div class="gauge">
-          <svg id="gauge" viewBox="0 0 120 120" aria-hidden="true"></svg>
-          <div><div class="lbl">Risque du marché</div><div class="big" id="riskScore"></div><div class="strong" id="riskLabel"></div></div>
-        </div>
-        <p class="mt" id="riskWhy"></p>
-      </div>
-      <div class="box">
-        <h3 class="mb">Indices, dernière séance</h3>
-        <div class="rows" id="bars"></div>
-        <p class="note" id="liveNote"></p>
-      </div>
-    </div>
-  </div></header>
-  <div class="band"><div class="wrap">
-    <h2>Les chiffres à connaître</h2>
-    <div class="kpis" id="kpis"></div>
-    <p class="note" id="kpiNote"></p>
-  </div></div>
-  <div class="band pt0"><div class="wrap">
-    <h2>Ce qui s'est passé</h2>
-    <ul class="news" id="news"></ul>
-  </div></div>
-  <div class="band pink"><div class="wrap">
-    <h2>Comment ça peut évoluer</h2>
-    <div class="cols3" id="scen"></div>
-    <p class="note" id="scenNote"></p>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <h2>Agenda (heure suisse)</h2>
-    <div class="agenda" id="agenda"></div>
-  </div></div>
+<section class="view" id="v-aujourdhui" aria-labelledby="t-today">
+  <header class="lt"><p class="cap" id="date"></p><h1 id="t-today">Aujourd'hui</h1></header>
+  <article class="card hero">
+    <h2 class="headline" id="headline"></h2>
+    <p class="sec" id="lede"></p>
+  </article>
+  <div class="grid2">
+    <article class="card risk">
+      <svg id="gauge" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <div><p class="cap">Risque du marché</p><p class="riskNum" id="riskScore"></p><p class="strong" id="riskLabel"></p><p class="sec small mt4" id="riskWhy"></p></div>
+    </article>
+    <section class="group" aria-labelledby="h-ind">
+      <h2 class="gh" id="h-ind">Indices</h2>
+      <ul class="list" id="indices"></ul>
+      <p class="foot" id="liveNote"></p>
+    </section>
+  </div>
+  <section aria-labelledby="h-kpi"><h2 class="sh" id="h-kpi">Les chiffres à connaître</h2>
+    <div class="tiles" id="kpis"></div><p class="foot" id="kpiNote"></p></section>
+  <section aria-labelledby="h-news"><h2 class="sh" id="h-news">Ce qui s'est passé</h2><ul class="list rich" id="news"></ul></section>
+  <section aria-labelledby="h-scen"><h2 class="sh" id="h-scen">Comment ça peut évoluer</h2><ul class="list rich" id="scen"></ul><p class="foot" id="scenNote"></p></section>
+  <section aria-labelledby="h-ag"><h2 class="sh" id="h-ag">Agenda</h2><ul class="list" id="agenda"></ul><p class="foot">Heures suisses.</p></section>
+  <p class="disc">Information, pas conseil financier. <span id="sources"></span></p>
 </section>
 
-<!-- WATCHLIST -->
-<section class="view" id="v-watchlist">
-  <div class="band"><div class="wrap">
-    <h1 class="mb">Ma watchlist</h1>
-    <p class="lede m0" id="wlIntro"></p>
-    <form class="add" id="addForm" autocomplete="off">
-      <label for="addSym">Ajouter une action (symbole Yahoo, ex. NESN.SW)</label>
-      <div class="addrow"><input id="addSym" name="sym" placeholder="NESN.SW" maxlength="16" autocapitalize="characters"><button type="submit">Ajouter</button></div>
-      <p class="note" id="addMsg" role="status"></p>
-    </form>
-    <div class="wl" id="wl"></div>
-    <p class="note">Les actions de base viennent du fichier <code>config/watchlist.json</code>. Celles que tu ajoutes ici ou avec l'étoile restent sur cet appareil.</p>
-  </div></div>
+<!-- SUISSE -->
+<section class="view" id="v-suisse" aria-labelledby="t-ch">
+  <header class="lt"><p class="cap">Bourse suisse</p><h1 id="t-ch"><svg class="flag" aria-hidden="true"><use href="#i-ch"/></svg>Suisse</h1></header>
+  <p class="intro sec" id="chIntro"></p>
+  <article class="card smi">
+    <div class="row-sb"><div><p class="cap">SMI</p><p class="bigNum" id="smiLvl"></p></div><span class="pill" id="smiCh"></span></div>
+    <div class="fig" id="smiFig"><svg id="smiChart" aria-label="SMI sur un mois"></svg></div>
+    <p class="foot0" id="smiNote"></p>
+  </article>
+  <div class="grid2">
+    <article class="card">
+      <p class="cap">Banque nationale suisse</p>
+      <div class="row-sb mt4"><p class="bigNum" id="bnsRate"></p><span class="badge" id="bnsNext"></span></div>
+      <p class="sec small mt4" id="bnsText"></p>
+    </article>
+    <section class="group" aria-labelledby="h-fx"><h2 class="gh" id="h-fx">Le franc</h2><ul class="list" id="fx"></ul><p class="foot" id="fxNote"></p></section>
+  </div>
+  <div class="grid2">
+    <section aria-labelledby="h-up"><h2 class="sh" id="h-up">Plus fortes hausses</h2><ul class="list" id="chUp"></ul></section>
+    <section aria-labelledby="h-dn"><h2 class="sh" id="h-dn">Plus fortes baisses</h2><ul class="list" id="chDn"></ul></section>
+  </div>
+  <section aria-labelledby="h-chn"><h2 class="sh" id="h-chn">L'actu suisse</h2><ul class="list rich" id="chNews"></ul></section>
+  <section aria-labelledby="h-chb"><h2 class="sh" id="h-chb">Paris risqués suisses</h2><div class="cards" id="chBets"></div><p class="foot" id="chNote"></p></section>
+  <section aria-labelledby="h-chall"><h2 class="sh" id="h-chall">Les grandes valeurs suisses</h2><ul class="list" id="chAll"></ul></section>
 </section>
 
 <!-- PARIS -->
-<section class="view" id="v-paris">
-  <div class="band pink"><div class="wrap">
-    <h1 class="mb">Paris risqués : ça explose ou ça s'effondre</h1>
-    <p class="lede m0" id="betIntro"></p>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div class="legend"><span><b>1–4</b> risque contenu</span><span><b>5–7</b> volatil, peut perdre 50 %</span><span><b>8–10</b> peut faire ×3 ou tomber près de zéro</span></div>
-    <div class="filters" id="filters" role="group" aria-label="Filtrer par thème"></div>
-    <div class="bets" id="bets"></div>
-    <p class="note" id="betNote"></p>
-  </div></div>
-  <div class="band pt0"><div class="wrap">
-    <h2>Suivi : combien ont fait les paris depuis qu'on en parle</h2>
-    <p class="note mb" id="trackNote"></p>
-    <div class="scroll"><table class="stack" id="track">
-      <thead><tr><th>Action</th><th>Signalée le</th><th>Risque</th><th class="num">Cours alors</th><th class="num">Cours actuel</th><th class="num">Depuis</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-  </div></div>
+<section class="view" id="v-paris" aria-labelledby="t-paris">
+  <header class="lt"><p class="cap">Ça explose ou ça s'effondre</p><h1 id="t-paris">Paris risqués</h1></header>
+  <p class="intro sec" id="betIntro"></p>
+  <div class="seg" id="filters" role="group" aria-label="Filtrer par thème"></div>
+  <div class="legend"><span><i style="background:var(--green)"></i>1–4 contenu</span><span><i style="background:var(--orange)"></i>5–7 peut perdre 50 %</span><span><i style="background:var(--red)"></i>8–10 ×3 ou presque zéro</span></div>
+  <div class="cards" id="bets"></div>
+  <p class="foot" id="betNote"></p>
+  <section aria-labelledby="h-track"><h2 class="sh" id="h-track">Depuis qu'on en parle</h2><ul class="list" id="track"></ul><p class="foot" id="trackNote"></p></section>
+</section>
+
+<!-- WATCHLIST -->
+<section class="view" id="v-watchlist" aria-labelledby="t-wl">
+  <header class="lt"><div class="row-sb"><p class="cap">Mes actions</p><button class="link" type="button" id="editBtn">Modifier</button></div><h1 id="t-wl">Watchlist</h1></header>
+  <form class="search" id="addForm" autocomplete="off">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="sr" for="addSym">Ajouter une action par son symbole</label>
+    <input id="addSym" placeholder="Ajouter un symbole (ex. NESN.SW)" maxlength="16" autocapitalize="characters" enterkeyhint="done">
+  </form>
+  <p class="foot" id="addMsg" role="status"></p>
+  <ul class="list" id="wl"></ul>
+  <p class="foot">Les actions de base viennent de <code>config/watchlist.json</code>. Celles que tu ajoutes ici, ou avec « Suivre » sur un pari, restent sur cet appareil.</p>
+</section>
+
+<!-- PLUS -->
+<section class="view" id="v-plus" aria-labelledby="t-plus">
+  <header class="lt"><p class="cap">Briefing Bourse</p><h1 id="t-plus">Plus</h1></header>
+  <ul class="list nav">
+    <li><a href="#secteurs"><span class="ic" style="background:var(--blue)"><svg><use href="#i-pie"/></svg></span><span class="grow">Secteurs</span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+    <li><a href="#historique"><span class="ic" style="background:var(--orange)"><svg><use href="#i-clock"/></svg></span><span class="grow">Historique</span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+    <li><a href="#lexique"><span class="ic" style="background:var(--green)"><svg><use href="#i-book"/></svg></span><span class="grow">Lexique pour débuter</span><svg class="chev"><use href="#i-chev"/></svg></a></li>
+  </ul>
+  <h2 class="sh">À propos</h2>
+  <div class="card about"><span class="ic" style="background:var(--gray)"><svg><use href="#i-info"/></svg></span>
+    <p class="sec small">Ce briefing est de l'information, pas un conseil financier. Les niveaux de risque, les scénarios et les probabilités sont des estimations. Les paris risqués ne se jouent qu'avec une petite part d'argent que tu acceptes de perdre entièrement. Cours : Yahoo Finance, mis à jour toutes les 30 minutes en semaine.</p></div>
 </section>
 
 <!-- SECTEURS -->
-<section class="view" id="v-secteurs">
-  <div class="band"><div class="wrap">
-    <h1 class="mb">Secteur par secteur</h1>
-    <p class="lede m0 mb2" id="secIntro"></p>
-    <h3 class="mb">Performance depuis le 1er janvier</h3>
-    <div class="rows box mb2" id="ytd"></div>
-    <div class="secs" id="secs"></div>
-    <p class="note" id="secNote"></p>
-  </div></div>
+<section class="view sub" id="v-secteurs" aria-labelledby="t-sec">
+  <a class="back" href="#plus"><svg><use href="#i-back"/></svg>Plus</a>
+  <header class="lt"><h1 id="t-sec">Secteurs</h1></header>
+  <p class="intro sec" id="secIntro"></p>
+  <h2 class="sh">Depuis le 1er janvier</h2>
+  <ul class="list" id="ytd"></ul>
+  <h2 class="sh">Thème par thème</h2>
+  <div class="cards" id="secs"></div>
+  <p class="foot" id="secNote"></p>
 </section>
 
 <!-- HISTORIQUE -->
-<section class="view" id="v-historique">
-  <div class="band"><div class="wrap">
-    <h1 class="mb">Historique des briefings</h1>
-    <p class="lede m0 mb2">Retrouve chaque briefing passé. Le niveau de risque de chaque jour te montre comment l'ambiance a évolué.</p>
-    <div class="box mb2"><h3 class="mb">Risque du marché, jour après jour</h3><div class="fig" id="riskFig"><svg id="riskChart" aria-label="Évolution du niveau de risque"></svg></div></div>
-    <div class="hist" id="hist"></div>
-  </div></div>
+<section class="view sub" id="v-historique" aria-labelledby="t-hist">
+  <a class="back" href="#plus"><svg><use href="#i-back"/></svg>Plus</a>
+  <header class="lt"><h1 id="t-hist">Historique</h1></header>
+  <article class="card"><p class="cap">Risque du marché, jour après jour</p><div class="fig" id="riskFig"><svg id="riskChart" aria-label="Évolution du niveau de risque"></svg></div></article>
+  <h2 class="sh">Briefings</h2>
+  <ul class="list" id="hist"></ul>
 </section>
 
 <!-- LEXIQUE -->
-<section class="view" id="v-lexique">
-  <div class="band"><div class="wrap">
-    <h1 class="mb">Lexique pour débuter</h1>
-    <label class="lbl" for="q">Chercher un mot</label>
-    <input id="q" class="search" type="search" placeholder="VIX, ETF, IPO…">
-    <dl class="gloss" id="gloss"></dl>
-  </div></div>
+<section class="view sub" id="v-lexique" aria-labelledby="t-lex">
+  <a class="back" href="#plus"><svg><use href="#i-back"/></svg>Plus</a>
+  <header class="lt"><h1 id="t-lex">Lexique</h1></header>
+  <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="q">Chercher un mot</label><input id="q" type="search" placeholder="Rechercher (VIX, ETF, IPO…)"></div>
+  <ul class="list rich" id="gloss"></ul>
 </section>
 </main>
 
-<footer class="band foot"><div class="wrap">
-  <h3>À garder en tête</h3>
-  <p>Ce briefing est de l'information, pas un conseil financier. Les niveaux de risque, les scénarios et les probabilités sont des estimations. Les paris risqués ne se jouent qu'avec une petite part d'argent que tu acceptes de perdre entièrement.</p>
-  <p class="note light">Sources du jour : <span id="sources"></span></p>
-</div></footer>
+<nav class="tabbar" aria-label="Navigation">
+  <a href="#aujourdhui" data-tab="aujourdhui"><svg><use href="#i-today"/></svg><span>Aujourd'hui</span></a>
+  <a href="#suisse" data-tab="suisse"><svg><use href="#i-ch"/></svg><span>Suisse</span></a>
+  <a href="#paris" data-tab="paris"><svg><use href="#i-bolt"/></svg><span>Paris</span></a>
+  <a href="#watchlist" data-tab="watchlist"><svg><use href="#i-star"/></svg><span>Watchlist</span></a>
+  <a href="#plus" data-tab="plus"><svg><use href="#i-more"/></svg><span>Plus</span></a>
+</nav>
 
-<div id="err" class="err" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>

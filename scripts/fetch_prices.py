@@ -42,10 +42,13 @@ def collect() -> tuple[dict[str, str], dict[str, str]]:
     names = dict(MARKETS)
     for s in load_json(ROOT / "config" / "watchlist.json", {}).get("stocks", []):
         names[s["symbol"]] = s.get("name", s["symbol"])
+    ch = load_json(ROOT / "config" / "suisse.json", {})
+    for s in ch.get("stocks", []) + ch.get("fx", []):
+        names.setdefault(s["symbol"], s.get("name", s["symbol"]))
     first_seen: dict[str, str] = {}
     for p in sorted(BRIEF_DIR.glob("????-??-??.json")):
         b = load_json(p, {})
-        for x in b.get("bets", {}).get("items", []):
+        for x in b.get("bets", {}).get("items", []) + b.get("suisse", {}).get("bets", []):
             names.setdefault(x["symbol"], x.get("name", x["symbol"]))
             first_seen.setdefault(x["symbol"], b.get("date", p.stem))
         for i in b.get("indices", []):

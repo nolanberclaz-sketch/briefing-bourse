@@ -4,20 +4,23 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
 
 ## Structure
 
-- `index.html`, `style.css`, `app.js` : l'app (6 onglets : Aujourd'hui, Ma watchlist, Paris risqués, Secteurs, Historique, Lexique).
+- `index.html`, `style.css`, `app.js` : l'app, design inspiré des apps Apple (police système, listes groupées, barre d'onglets en bas, mode sombre). Onglets : Aujourd'hui, Suisse, Paris, Watchlist, Plus (→ Secteurs, Historique, Lexique). Garder ce style pour toute modification.
 - `data/briefings/AAAA-MM-JJ.json` : un briefing par jour. **Ne jamais modifier les anciens**, ils forment l'historique.
 - `data/briefings/index.json` : généré par `scripts/validate_briefing.py`, ne pas éditer à la main.
 - `data/prices.json` : généré par `scripts/fetch_prices.py` (GitHub Action toutes les 30 min), ne pas éditer à la main.
 - `config/watchlist.json` : la watchlist de base (symboles Yahoo Finance : `NESN.SW`, `RHM.DE`, `AAPL`…).
+- `config/suisse.json` : grandes valeurs suisses et paires de change du franc suivies dans l'onglet Suisse (hausses/baisses calculées automatiquement).
 - `data/glossary.json` : le lexique pour débutant.
 
 ## Rédiger le briefing du jour
 
 1. Recherche sur le web (sources datées et récentes uniquement) : clôtures S&P 500, Nasdaq, Dow, Russell 2000, SMI ; taux 10 ans US, VIX, Bitcoin, or, Brent ; taux de la Fed et probabilités (CME FedWatch) ; 4 à 6 news ; performance des secteurs depuis le 1er janvier ; état des 12 thèmes (Tech & IA, Énergie & pétrole, Santé & biotech, Consommation de base, Finance & banques, Nucléaire & uranium, Quantique, Espace, Défense européenne, Or & métaux, Crypto, Suisse) ; 10 à 14 paris risqués de niche répartis sur plusieurs thèmes ; nouvelles sur les actions de `config/watchlist.json` ; agenda des 2 prochaines semaines en heure suisse.
+   **Suisse (priorité, Nolan est suisse)** : BNS (taux, prochaine décision, ce qu'on attend), franc (USD/CHF, EUR/CHF), clôture et actu du SMI, 3 à 5 news suisses, 3 à 6 paris risqués suisses (petites et moyennes capitalisations SIX : biotech, semi-conducteurs, fintech…) avec symbole `.SW`.
 2. Copie le dernier briefing vers `data/briefings/<date du jour>.json` et remplace tout son contenu, même structure. Règles :
    - `risk.score` entier de 1 à 10 ; `scenarios[].prob` entiers qui totalisent 100 (présentés comme une estimation).
    - `trend` vaut `up`, `dn` ou `fl`.
    - `bets.items[]` : `symbol` = symbole Yahoo exact (sinon pas de cours), `risk` entier 1–10, `fact` chiffré et daté, `upside` et `downside` concrets. Garde un pari tant que son histoire est d'actualité ; remplace les autres ; ajoute les grosses surprises du jour.
+   - `suisse` : `intro`, `bns` {`rate`, `next`, `text`}, `fx_note`, `news[]`, `bets[]` (même format que `bets.items`, symboles jamais en double avec les paris généraux), `note`.
    - `watchlist_notes` : seulement pour les actions de la watchlist dont il y a vraiment une nouvelle.
    - Aucun chiffre inventé : si une donnée manque, dis-le dans la note correspondante.
 3. `python3 scripts/validate_briefing.py` doit afficher `OK`. Corrige jusqu'à ce que ce soit le cas.

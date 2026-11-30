@@ -1,0 +1,33 @@
+{
+  "_comment": "Grandes valeurs suisses suivies dans l'onglet Suisse (symboles Yahoo Finance, suffixe .SW = SIX Zurich). Les cours et les plus fortes hausses/baisses sont calculés automatiquement.",
+  "stocks": [
+    {"symbol": "NESN.SW", "name": "Nestlé", "sector": "Alimentation"},
+    {"symbol": "NOVN.SW", "name": "Novartis", "sector": "Pharma"},
+    {"symbol": "ROG.SW", "name": "Roche", "sector": "Pharma"},
+    {"symbol": "UBSG.SW", "name": "UBS", "sector": "Banque"},
+    {"symbol": "ABBN.SW", "name": "ABB", "sector": "Industrie"},
+    {"symbol": "CFR.SW", "name": "Richemont", "sector": "Luxe"},
+    {"symbol": "ZURN.SW", "name": "Zurich Insurance", "sector": "Assurance"},
+    {"symbol": "HOLN.SW", "name": "Holcim", "sector": "Construction"},
+    {"symbol": "AMRZ.SW", "name": "Amrize", "sector": "Construction"},
+    {"symbol": "LONN.SW", "name": "Lonza", "sector": "Pharma"},
+    {"symbol": "SREN.SW", "name": "Swiss Re", "sector": "Assurance"},
+    {"symbol": "GIVN.SW", "name": "Givaudan", "sector": "Arômes"},
+    {"symbol": "SIKA.SW", "name": "Sika", "sector": "Chimie"},
+    {"symbol": "ALC.SW", "name": "Alcon", "sector": "Medtech"},
+    {"symbol": "PGHN.SW", "name": "Partners Group", "sector": "Finance"},
+    {"symbol": "SLHN.SW", "name": "Swiss Life", "sector": "Assurance"},
+    {"symbol": "GEBN.SW", "name": "Geberit", "sector": "Construction"},
+    {"symbol": "SOON.SW", "name": "Sonova", "sector": "Medtech"},
+    {"symbol": "LOGN.SW", "name": "Logitech", "sector": "Tech"},
+    {"symbol": "SDZ.SW", "name": "Sandoz", "sector": "Pharma"},
+    {"symbol": "GALD.SW", "name": "Galderma", "sector": "Dermatologie"},
+    {"symbol": "SCMN.SW", "name": "Swisscom", "sector": "Télécom"},
+    {"symbol": "UHR.SW", "name": "Swatch Group", "sector": "Horlogerie"},
+    {"symbol": "LISN.SW", "name": "Lindt & Sprüngli", "sector": "Alimentation"}
+  ],
+  "fx": [
+    {"symbol": "CHF=X", "name": "Dollar / franc", "short": "USD/CHF"},
+    {"symbol": "EURCHF=X", "name": "Euro / franc", "short": "EUR/CHF"}
+  ]
+}

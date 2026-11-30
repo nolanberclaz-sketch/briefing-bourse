@@ -88,6 +88,21 @@ def validate(path: Path) -> dict:
         if x["symbol"] in seen:
             raise Invalid(f"{where}.bets.items[{i}]: symbole {x['symbol']} en double")
         seen.add(x["symbol"])
+    ch = need(b, "suisse", dict, where)
+    w = where + ".suisse"
+    need(ch, "intro", str, w)
+    bns = need(ch, "bns", dict, w)
+    for k in ("rate", "next", "text"):
+        need(bns, k, str, w + ".bns")
+    check_list(ch, "news", w, {"title": str, "text": str})
+    for i, x in enumerate(check_list(ch, "bets", w, {
+        "name": str, "symbol": str, "exchange": str, "theme": str, "risk": int,
+        "fact": str, "upside": str, "downside": str})):
+        if not 1 <= x["risk"] <= 10:
+            raise Invalid(f"{w}.bets[{i}].risk: doit être entre 1 et 10")
+        if x["symbol"] in seen:
+            raise Invalid(f"{w}.bets[{i}]: symbole {x['symbol']} déjà présent dans les paris")
+        seen.add(x["symbol"])
     if "watchlist_notes" in b and not isinstance(b["watchlist_notes"], dict):
         raise Invalid(f"{where}.watchlist_notes: doit être un objet symbole → texte")
     check_list(b, "agenda", where, {"when": str, "what": str})
