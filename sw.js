@@ -1,5 +1,5 @@
 // Service worker : réseau d'abord (données toujours fraîches), cache en secours hors ligne.
-const CACHE = "bb-v2";
+const CACHE = "bb-v3";
 const SHELL = ["./", "index.html", "style.css", "app.js", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", e => {

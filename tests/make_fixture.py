@@ -34,7 +34,7 @@ quotes, tracking = {}, {}
 for s, n in syms.items():
     p = random.uniform(2000, 25000) if s.startswith("^") else random.uniform(0.8, 1.0) if s.endswith("=X") else random.uniform(5, 300)
     closes = []
-    for _ in range(22):
+    for _ in range(66):
         p *= 1 + random.uniform(-0.04, 0.04)
         closes.append(round(p, 2))
     cur = "CHF" if s.endswith(".SW") or s.endswith("=X") else "EUR" if s.endswith(".DE") else "USD"

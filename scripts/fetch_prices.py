@@ -27,7 +27,7 @@ MARKETS = {
     "^SSMI": "SMI", "^VIX": "VIX", "^TNX": "Taux 10 ans US", "BTC-USD": "Bitcoin",
     "GC=F": "Or", "BZ=F": "Pétrole Brent", "CHF=X": "USD/CHF",
 }
-SPARK_DAYS = 22  # environ un mois de bourse
+SPARK_DAYS = 66  # environ trois mois de bourse (l'app en tire 1 mois et 3 mois)
 
 
 def load_json(p: Path, default):
@@ -102,7 +102,7 @@ def main() -> int:
     old = load_json(OUT, {"quotes": {}, "tracking": {}})
     tracking: dict = old.get("tracking", {}) or {}
 
-    earliest = min([date.fromisoformat(d) for d in first_seen.values()] + [date.today() - timedelta(days=45)])
+    earliest = min([date.fromisoformat(d) for d in first_seen.values()] + [date.today() - timedelta(days=100)])
     start = (earliest - timedelta(days=7)).isoformat()
     symbols = sorted(names)
     data = yf.download(symbols, start=start, interval="1d", group_by="ticker",

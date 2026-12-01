@@ -3,8 +3,8 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = (n, d = 2) => Number(n).toLocaleString("fr-CH", {minimumFractionDigits: d, maximumFractionDigits: d});
-const pct = (n, d) => n == null ? "—" : (n >= 0 ? "+" : "−") + nf(Math.abs(n), d ?? (Math.abs(n) >= 10 ? 1 : 2)) + " %";
-const cls = n => n == null ? "fl" : n > 0 ? "up" : n < 0 ? "dn" : "fl";
+const pct = (n, d) => { if (n == null || isNaN(n)) return "—"; const dd = d ?? (Math.abs(n) >= 10 ? 1 : 2); if (Math.abs(n) < 0.5 * 10 ** -dd) return nf(0, dd) + " %"; return (n > 0 ? "+" : "−") + nf(Math.abs(n), dd) + " %"; };
+const cls = n => n == null || isNaN(n) || Math.abs(n) < 0.005 ? "fl" : n > 0 ? "up" : "dn";
 const rcol = v => v >= 8 ? "var(--red)" : v >= 5 ? "var(--orange)" : "var(--green)";
 const money = (v, c) => v == null ? "—" : c === "USD" ? "$" + nf(v) : c === "EUR" ? nf(v) + " €" : nf(v) + (c ? " " + c : "");
 const dLong = iso => new Date(iso + "T12:00:00").toLocaleDateString("fr-CH", {weekday: "long", day: "numeric", month: "long", year: "numeric"});
@@ -33,7 +33,7 @@ function spark(closes, w = 64, h = 30) {
 function stockRow(sym, name, sub, {note = "", del = false, lvl = null} = {}) {
   const q = Q()[sym];
   const right = q ? `<b>${lvl ?? money(q.last, q.currency)}</b><span class="pill ${cls(q.change_pct)}">${pct(q.change_pct)}</span>` : `<span class="sec small">Cours bientôt</span>`;
-  return `<li class="stock${note ? " stockWrap" : ""}">${del ? `<button class="del" type="button" data-rm="${esc(sym)}" aria-label="Retirer ${esc(sym)}"></button>` : ""}<div class="nm"><div class="sym">${esc(name)}</div><div class="sub">${esc(sub)}</div></div>${q ? spark(q.closes) : ""}<div class="px">${right}</div>${note ? `<p class="wnote">${esc(note)}</p>` : ""}</li>`;
+  return `<li class="stock tap${note ? " stockWrap" : ""}" data-sym="${esc(sym)}" tabindex="0">${del ? `<button class="del" type="button" data-rm="${esc(sym)}" aria-label="Retirer ${esc(sym)}"></button>` : ""}<div class="nm"><div class="sym">${esc(name)}</div><div class="sub">${esc(sub)}</div></div>${q ? spark(q.closes) : ""}<div class="px">${right}</div>${note ? `<p class="wnote">${esc(note)}</p>` : ""}</li>`;
 }
 function ring(score) {
   const r = 46, C = 2 * Math.PI * r, f = Math.min(1, Math.max(0, score / 10));
@@ -82,7 +82,7 @@ function renderToday() {
 /* ---------- PARIS (carte partagée avec l'onglet Suisse) ---------- */
 function betCard(x) {
   const q = Q()[x.symbol], on = store.get("bb-stars").includes(x.symbol);
-  return `<article class="card bet"><div class="hd"><div><h3>${esc(x.name)}</h3><div class="tk">${esc(x.symbol)} · ${esc(x.exchange)} · ${esc(x.theme)}</div></div><div class="rk" style="background:${rcol(x.risk)}" aria-label="Risque ${esc(x.risk)} sur 10">${esc(x.risk)}</div></div>
+  return `<article class="card bet tap" data-sym="${esc(x.symbol)}"><div class="hd"><div><h3>${esc(x.name)}</h3><div class="tk">${esc(x.symbol)} · ${esc(x.exchange)} · ${esc(x.theme)}</div></div><div class="rk" style="background:${rcol(x.risk)}" aria-label="Risque ${esc(x.risk)} sur 10">${esc(x.risk)}</div></div>
     <div class="rule" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<span style="${i < x.risk ? "background:" + rcol(x.risk) : ""}"></span>`).join("")}</div>
     <p class="fact">${esc(x.fact)}</p>
     <div class="ud"><div class="a"><b>Si ça explose</b>${esc(x.upside)}</div><div class="b"><b>Si ça rate</b>${esc(x.downside)}</div></div>
@@ -102,7 +102,7 @@ function renderBets() {
     const q = Q()[sym], bet = allBets().find(x => x.symbol === sym);
     return {sym, t, q, bet, perf: q && t.first_price ? (q.last / t.first_price - 1) * 100 : null};
   }).sort((a, b) => (b.perf ?? -1e9) - (a.perf ?? -1e9));
-  $("track").innerHTML = rows.map(r => `<li class="stock"><div class="nm"><div class="sym">${esc(r.bet?.name || r.q?.name || r.sym)}</div><div class="sub">Signalée le ${esc(dShort(r.t.first_date))} à ${money(r.t.first_price, r.t.currency)}${r.bet ? " · risque " + esc(r.bet.risk) + "/10" : ""}</div></div><div class="px"><b>${r.q ? money(r.q.last, r.q.currency) : "—"}</b><span class="pill ${cls(r.perf)}">${pct(r.perf)}</span></div></li>`).join("")
+  $("track").innerHTML = rows.map(r => `<li class="stock tap" data-sym="${esc(r.sym)}" tabindex="0"><div class="nm"><div class="sym">${esc(r.bet?.name || r.q?.name || r.sym)}</div><div class="sub">Signalée le ${esc(dShort(r.t.first_date))} à ${money(r.t.first_price, r.t.currency)}${r.bet ? " · risque " + esc(r.bet.risk) + "/10" : ""}</div></div><div class="px"><b>${r.q ? money(r.q.last, r.q.currency) : "—"}</b><span class="pill ${cls(r.perf)}">${pct(r.perf)}</span></div></li>`).join("")
     || `<li class="empty">Le suivi démarre à la première mise à jour des cours.</li>`;
   $("trackNote").textContent = "Cours de clôture la veille du briefing où l'action est apparue, comparé au dernier cours. Gagnants et perdants restent affichés.";
 }
@@ -111,7 +111,7 @@ document.addEventListener("click", e => {
   const sym = s.dataset.star, st = store.get("bb-stars"), on = st.includes(sym);
   store.set("bb-stars", on ? st.filter(x => x !== sym) : [...st, sym]);
   toast(on ? "Retirée de ta watchlist" : "Ajoutée à ta watchlist");
-  renderBets(); renderSuisse(); renderWatchlist();
+  renderBets(); renderSuisse(); renderWatchlist(); if (SH.sym) fillSheet();
 });
 $("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.theme = b.dataset.t; renderBets(); });
 
@@ -128,7 +128,7 @@ function renderSuisse() {
   $("smiNote").textContent = m1 != null ? `Sur un mois : ${pct(m1)}` : "La courbe apparaît après la première mise à jour des cours.";
   drawSmi();
   $("bnsRate").textContent = C.bns.rate; $("bnsNext").textContent = C.bns.next; $("bnsText").textContent = C.bns.text;
-  $("fx").innerHTML = S.ch.fx.map(f => { const q = Q()[f.symbol]; return `<li class="stock"><div class="nm"><div class="sym">${esc(f.short)}</div><div class="sub">${esc(f.name)}</div></div>${q ? spark(q.closes) : ""}<div class="px"><b>${q ? nf(q.last, 4) : "—"}</b>${q ? `<span class="pill ${cls(q.change_pct)}">${pct(q.change_pct)}</span>` : ""}</div></li>`; }).join("");
+  $("fx").innerHTML = S.ch.fx.map(f => { const q = Q()[f.symbol]; return `<li class="stock tap" data-sym="${esc(f.symbol)}" tabindex="0"><div class="nm"><div class="sym">${esc(f.short)}</div><div class="sub">${esc(f.name)}</div></div>${q ? spark(q.closes) : ""}<div class="px"><b>${q ? nf(q.last, 4) : "—"}</b>${q ? `<span class="pill ${cls(q.change_pct)}">${pct(q.change_pct)}</span>` : ""}</div></li>`; }).join("");
   $("fxNote").textContent = C.fx_note || "";
 
   const syms = S.ch.stocks.map(s => s.symbol), fresh = freshest(syms);
@@ -239,6 +239,163 @@ $("kpis").addEventListener("click", e => {
   const t = b.dataset.term; $("q").value = t; renderGloss(t); location.hash = "lexique";
 });
 
+
+/* ---------- CONVERSION EN FRANCS ---------- */
+function chfRate(cur) {
+  if (cur === "CHF") return 1;
+  if (cur === "USD") return Q()["CHF=X"]?.last ?? null;
+  if (cur === "EUR") return Q()["EURCHF=X"]?.last ?? null;
+  return null;
+}
+const pxCHF = sym => { const q = Q()[sym]; if (!q) return null; const r = chfRate(q.currency); return r == null ? null : q.last * r; };
+const chf = v => nf(v, 2) + " CHF";
+
+/* ---------- PORTEFEUILLE FICTIF ---------- */
+const PF0 = () => ({start: 10000, cash: 10000, created: new Date().toISOString(), pos: {}, log: []});
+const pfGet = () => { try { return JSON.parse(localStorage.getItem("bb-pf")) || PF0(); } catch { return PF0(); } };
+const pfSet = pf => { try { localStorage.setItem("bb-pf", JSON.stringify(pf)); } catch {} };
+function pfValue(pf) {
+  let v = pf.cash;
+  for (const [sym, p] of Object.entries(pf.pos)) { const x = pxCHF(sym); v += x == null ? p.cost : p.qty * x; }
+  return v;
+}
+function renderPf() {
+  const pf = pfGet(), total = pfValue(pf), pnl = (total / pf.start - 1) * 100;
+  $("pfTotal").textContent = chf(total);
+  $("pfPnl").className = "pill " + cls(pnl); $("pfPnl").textContent = pct(pnl);
+  $("pfSub").textContent = `Départ : ${chf(pf.start)} le ${dShort(pf.created.slice(0, 10))} · Liquidités : ${chf(pf.cash)}`;
+  const pos = Object.entries(pf.pos);
+  $("pfPos").innerHTML = pos.map(([sym, p]) => {
+    const x = pxCHF(sym), val = x == null ? p.cost : p.qty * x, g = (val / p.cost - 1) * 100;
+    const bet = allBets().find(b => b.symbol === sym);
+    return `<li class="stock tap" data-sym="${esc(sym)}" tabindex="0"><div class="nm"><div class="sym">${esc(bet?.name || Q()[sym]?.name || sym)}</div><div class="sub">${esc(sym)} · investi ${chf(p.cost)}${bet ? " · risque " + esc(bet.risk) + "/10" : ""}</div></div><div class="px"><b>${chf(val)}</b><span class="pill ${cls(g)}">${pct(g)}</span></div></li>`;
+  }).join("") || `<li class="empty">Aucune position. Touche une action, puis « Acheter ».</li>`;
+  $("pfLog").innerHTML = pf.log.slice(-8).reverse().map(l => `<li><div class="nm grow"><div class="strong">${l.side === "buy" ? "Achat" : "Vente"} · ${esc(l.sym)}</div><div class="sec small">${esc(dShort(l.d.slice(0, 10)))} · ${nf(l.qty, 4)} action(s)</div></div><b class="${l.side === "buy" ? "" : "up"}">${l.side === "buy" ? "−" : "+"}${chf(l.chf)}</b></li>`).join("") || `<li class="empty">Pas encore d'ordre.</li>`;
+}
+let resetArm = 0;
+$("pfReset").addEventListener("click", () => {
+  if (Date.now() - resetArm > 4000) { resetArm = Date.now(); $("pfReset").textContent = "Touche encore pour confirmer"; return; }
+  pfSet(PF0()); resetArm = 0; $("pfReset").textContent = "Recommencer avec 10 000 CHF"; renderPf(); toast("Portefeuille remis à 10 000 CHF");
+});
+const W = {tab: (() => { try { return localStorage.getItem("bb-wtab") || "list"; } catch { return "list"; } })()};
+function showWTab() {
+  for (const b of $("wlTabs").children) b.setAttribute("aria-pressed", b.dataset.w === W.tab);
+  $("pfPane").hidden = W.tab !== "pf"; $("wlPane").hidden = W.tab === "pf"; $("editBtn").hidden = W.tab === "pf";
+}
+$("wlTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; W.tab = b.dataset.w; try { localStorage.setItem("bb-wtab", W.tab); } catch {} showWTab(); });
+showWTab();
+
+/* ---------- FICHE D'UNE ACTION ---------- */
+const SH = {sym: null, range: 22, back: null};
+function lineChart(svg, c) {
+  const W2 = svg.clientWidth, H = svg.clientHeight;
+  if (!W2 || !H) return;
+  if (!c || c.length < 2) { svg.innerHTML = `<text x="${W2 / 2}" y="${H / 2}" text-anchor="middle" font-size="14" fill="var(--sec)">Graphique après la prochaine mise à jour des cours</text>`; return; }
+  const mn = Math.min(...c), mx = Math.max(...c), rg = mx - mn || 1, n = c.length, T = 16, B = 20;
+  const x = i => i * W2 / (n - 1), y = v => T + (mx - v) / rg * (H - T - B);
+  const col = c[n - 1] >= c[0] ? "var(--green)" : "var(--red)", id = "g" + svg.id;
+  const line = c.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const d = mx >= 1000 ? 0 : 2;
+  svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="0,${H - B} ${line} ${W2},${H - B}" fill="url(#${id})"/>
+    <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="0" x2="${W2}" y1="${H - B}" y2="${H - B}" stroke="var(--sep)"/>
+    <text x="${W2}" y="${T - 4}" text-anchor="end" font-size="12" fill="var(--sec)">max ${nf(mx, d)}</text>
+    <text x="${W2}" y="${H - 5}" text-anchor="end" font-size="12" fill="var(--sec)">min ${nf(mn, d)}</text>`;
+}
+function fillSheet() {
+  const sym = SH.sym, q = Q()[sym], bet = allBets().find(b => b.symbol === sym);
+  const name = bet?.name || S.wl.find(x => x.symbol === sym)?.name || S.ch.stocks.find(x => x.symbol === sym)?.name || S.ch.fx.find(x => x.symbol === sym)?.short || q?.name || sym;
+  $("shName").textContent = name;
+  $("shSym").textContent = sym + (bet ? ` · ${bet.exchange} · ${bet.theme}` : "") + (q?.date ? ` · cours du ${dShort(q.date)}` : "");
+  $("shPx").textContent = q ? money(q.last, q.currency) : "—";
+  $("shCh").className = "pill " + cls(q?.change_pct); $("shCh").textContent = pct(q?.change_pct);
+  for (const b of $("shRange").children) b.setAttribute("aria-pressed", +b.dataset.r === SH.range);
+  const c = q?.closes?.slice(-SH.range);
+  $("shPerf").textContent = c?.length > 1 ? `Sur ${SH.range === 22 ? "1 mois" : "3 mois"} : ${pct((c.at(-1) / c[0] - 1) * 100)}` : "";
+  requestAnimationFrame(() => lineChart($("shChart"), c));
+  const note = S.b.watchlist_notes?.[sym], tr = S.P.tracking?.[sym];
+  $("shInfo").innerHTML = (bet ? `<div class="bet shBet"><div class="row-sb"><p class="fact">${esc(bet.fact)}</p><div class="rk" style="background:${rcol(bet.risk)}" aria-label="Risque ${esc(bet.risk)} sur 10">${esc(bet.risk)}</div></div><div class="ud"><div class="a"><b>Si ça explose</b>${esc(bet.upside)}</div><div class="b"><b>Si ça rate</b>${esc(bet.downside)}</div></div></div>` : "")
+    + (tr && q ? `<p class="small mt12">Signalée le ${esc(dShort(tr.first_date))} à ${money(tr.first_price, tr.currency)} : <b class="${cls(q.last / tr.first_price - 1)}">${pct((q.last / tr.first_price - 1) * 100)}</b> depuis.</p>` : "")
+    + (note ? `<p class="wnote mt12">${esc(note)}</p>` : "");
+  const pf = pfGet(), p = pf.pos[sym], x = pxCHF(sym), isFx = sym.endsWith("=X") || sym.startsWith("^");
+  $("shPos").textContent = isFx ? "Les indices et les devises ne s'achètent pas ici." :
+    x == null ? "Cours en francs indisponible pour le moment." :
+    p ? `Tu as ${nf(p.qty, 4)} action(s), valeur ${chf(p.qty * x)} (investi ${chf(p.cost)}, ${pct((p.qty * x / p.cost - 1) * 100)}). Liquidités : ${chf(pf.cash)}.`
+      : `1 action ≈ ${chf(x)}. Liquidités disponibles : ${chf(pf.cash)}.`;
+  const can = !isFx && x != null;
+  $("shBuy").disabled = !can; $("shAmt").disabled = !can; $("shPresets").hidden = !can;
+  $("shSell").hidden = !(p && x != null);
+  const on = store.get("bb-stars").includes(sym) || S.wl.some(w => w.symbol === sym) || store.get("bb-added").includes(sym);
+  $("shStar").hidden = isFx;
+  $("shStar").textContent = on ? "Dans ta watchlist" : "Ajouter à ma watchlist";
+  $("shStar").setAttribute("aria-pressed", on); $("shStar").disabled = S.wl.some(w => w.symbol === sym);
+}
+function openSheet(sym, from) {
+  SH.sym = sym; SH.range = 22; SH.back = from || document.activeElement;
+  $("shAmt").value = "";
+  $("sheetBg").hidden = false; $("sheet").hidden = false;
+  document.body.classList.add("noscroll");
+  requestAnimationFrame(() => { $("sheet").classList.add("open"); $("sheetBg").classList.add("open"); });
+  fillSheet(); $("sheet").scrollTop = 0; $("shClose").focus({preventScroll: true});
+}
+function closeSheet() {
+  if (!SH.sym) return;
+  $("sheet").classList.remove("open"); $("sheetBg").classList.remove("open");
+  document.body.classList.remove("noscroll");
+  const back = SH.back; SH.sym = null;
+  setTimeout(() => { if (!SH.sym) { $("sheet").hidden = true; $("sheetBg").hidden = true; } }, 280);
+  back?.focus?.({preventScroll: true});
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("button, a, input, .del")) return;
+  const t = e.target.closest("[data-sym]"); if (t) openSheet(t.dataset.sym, t);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeSheet();
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("li[data-sym]")) { e.preventDefault(); openSheet(e.target.dataset.sym, e.target); }
+});
+$("sheetBg").addEventListener("click", closeSheet);
+$("shClose").addEventListener("click", closeSheet);
+$("shRange").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; SH.range = +b.dataset.r; fillSheet(); });
+$("shPresets").addEventListener("click", e => { const b = e.target.closest("button"); if (b) $("shAmt").value = b.dataset.a; });
+$("shBuy").addEventListener("click", () => {
+  const amt = parseFloat(String($("shAmt").value).replace(",", ".")), x = pxCHF(SH.sym), pf = pfGet();
+  if (!(amt > 0)) { toast("Choisis un montant"); return; }
+  if (amt > pf.cash + 1e-6) { toast("Pas assez de liquidités fictives"); return; }
+  const qty = amt / x, p = pf.pos[SH.sym] || {qty: 0, cost: 0};
+  p.qty += qty; p.cost += amt; pf.pos[SH.sym] = p; pf.cash -= amt;
+  pf.log.push({d: new Date().toISOString(), side: "buy", sym: SH.sym, qty, chf: amt});
+  pfSet(pf); $("shAmt").value = ""; toast(`Achat fictif : ${chf(amt)}`); fillSheet(); renderPf();
+});
+$("shSell").addEventListener("click", () => {
+  const pf = pfGet(), p = pf.pos[SH.sym], x = pxCHF(SH.sym); if (!p || x == null) return;
+  const val = p.qty * x; pf.cash += val; delete pf.pos[SH.sym];
+  pf.log.push({d: new Date().toISOString(), side: "sell", sym: SH.sym, qty: p.qty, chf: val});
+  pfSet(pf); toast(`Vendu : ${chf(val)} (${pct((val / p.cost - 1) * 100)})`); fillSheet(); renderPf();
+});
+$("shStar").addEventListener("click", () => {
+  const s = SH.sym, st = store.get("bb-stars"), ad = store.get("bb-added"), on = st.includes(s) || ad.includes(s);
+  if (on) { store.set("bb-stars", st.filter(x => x !== s)); store.set("bb-added", ad.filter(x => x !== s)); }
+  else store.set("bb-stars", [...st, s]);
+  toast(on ? "Retirée de ta watchlist" : "Ajoutée à ta watchlist");
+  renderWatchlist(); renderBets(); renderSuisse(); fillSheet();
+});
+const shObs = new ResizeObserver(() => { if (SH.sym) lineChart($("shChart"), Q()[SH.sym]?.closes?.slice(-SH.range)); }); shObs.observe($("shChart"));
+
+/* ---------- RAFRAÎCHISSEMENT AUTOMATIQUE ---------- */
+async function refresh() {
+  try {
+    const [P, idx] = await Promise.all([get("data/prices.json"), get("data/briefings/index.json")]);
+    const wasLatest = isLatest(), newLatest = idx.briefings[0].date;
+    S.P = P; S.idx = idx.briefings;
+    if (newLatest !== S.latest) { S.latest = newLatest; if (wasLatest) { S.b = await get(`data/briefings/${newLatest}.json`); toast("Nouveau briefing disponible"); } }
+    renderAll(); S.loadedAt = Date.now();
+  } catch {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - (S.loadedAt || 0) > 60000) refresh(); });
+setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 5 * 60000);
+
 /* ---------- NAVIGATION ---------- */
 const views = ["aujourdhui", "suisse", "paris", "watchlist", "plus", "secteurs", "historique", "lexique"];
 const tabOf = v => ["secteurs", "historique", "lexique"].includes(v) ? "plus" : v;
@@ -255,7 +412,7 @@ async function openDate(date) {
   try { S.b = await get(`data/briefings/${date}.json`); renderAll(); location.hash = "aujourdhui"; route(); window.scrollTo(0, 0); }
   catch { toast("Impossible de charger ce briefing."); }
 }
-function renderAll() { renderToday(); renderSuisse(); renderBets(); renderWatchlist(); renderSectors(); renderHistory(); }
+function renderAll() { renderToday(); renderSuisse(); renderBets(); renderWatchlist(); renderPf(); renderSectors(); renderHistory(); if (SH.sym) fillSheet(); }
 
 async function boot() {
   try {
@@ -268,7 +425,7 @@ async function boot() {
     ]);
     S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss;
     S.b = await get(`data/briefings/${S.latest}.json`);
-    renderAll(); renderGloss(); route();
+    renderAll(); renderGloss(); route(); S.loadedAt = Date.now();
   } catch (err) {
     console.error(err);
     toast("Les données n'ont pas pu être chargées. Recharge la page.");

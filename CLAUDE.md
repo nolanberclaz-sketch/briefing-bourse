@@ -4,7 +4,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
 
 ## Structure
 
-- `index.html`, `style.css`, `app.js` : l'app, design inspiré des apps Apple (police système, listes groupées, barre d'onglets en bas, mode sombre). Onglets : Aujourd'hui, Suisse, Paris, Watchlist, Plus (→ Secteurs, Historique, Lexique). Garder ce style pour toute modification.
+- `index.html`, `style.css`, `app.js` : l'app, design inspiré des apps Apple (police système, listes groupées, barre d'onglets en bas, mode sombre). Onglets : Aujourd'hui, Suisse, Paris, Watchlist (+ Portefeuille fictif 10 000 CHF, stocké sur l'appareil), Plus (→ Secteurs, Historique, Lexique). Toucher une action ouvre sa fiche (graphique 1/3 mois, achat fictif, suivre). Les cours se rechargent quand l'app revient au premier plan. Garder ce style pour toute modification.
 - `data/briefings/AAAA-MM-JJ.json` : un briefing par jour. **Ne jamais modifier ceux des jours passés**, ils forment l'historique.
 - `data/briefings/index.json` : généré par `scripts/validate_briefing.py`, ne pas éditer à la main.
 - `data/prices.json` : généré par `scripts/fetch_prices.py` (GitHub Action toutes les 30 min), ne pas éditer à la main.
@@ -17,6 +17,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
 1. Recherche sur le web (sources datées et récentes uniquement) : clôtures S&P 500, Nasdaq, Dow, Russell 2000, SMI ; taux 10 ans US, VIX, Bitcoin, or, Brent ; taux de la Fed et probabilités (CME FedWatch) ; 4 à 6 news ; performance des secteurs depuis le 1er janvier ; état des 12 thèmes (Tech & IA, Énergie & pétrole, Santé & biotech, Consommation de base, Finance & banques, Nucléaire & uranium, Quantique, Espace, Défense européenne, Or & métaux, Crypto, Suisse) ; 10 à 14 paris risqués de niche répartis sur plusieurs thèmes ; nouvelles sur les actions de `config/watchlist.json` ; agenda des 2 prochaines semaines en heure suisse.
    **Suisse (priorité, Nolan est suisse)** : BNS (taux, prochaine décision, ce qu'on attend), franc (USD/CHF, EUR/CHF), clôture et actu du SMI, 3 à 5 news suisses, 3 à 6 paris risqués suisses (petites et moyennes capitalisations SIX : biotech, semi-conducteurs, fintech…) avec symbole `.SW`.
 2. Copie le dernier briefing vers `data/briefings/<date du jour>.json` et remplace tout son contenu, même structure. **Si le fichier du jour existe déjà** (préparé la veille au soir), remplace-le par ta version fraîche : seuls les jours passés sont figés. Règles :
+   - `label` : « <Jour> <date> · analyse de la séance d'hier (<jour> JJ.MM) » (le lundi : « de vendredi »), pour qu'on comprenne que la séance du jour n'est pas encore finie.
    - `risk.score` entier de 1 à 10 ; `scenarios[].prob` entiers qui totalisent 100 (présentés comme une estimation).
    - `trend` vaut `up`, `dn` ou `fl`.
    - `bets.items[]` : `symbol` = symbole Yahoo exact (sinon pas de cours), `risk` entier 1–10, `fact` chiffré et daté, `upside` et `downside` concrets. Garde un pari tant que son histoire est d'actualité ; remplace les autres ; ajoute les grosses surprises du jour.

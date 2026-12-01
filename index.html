@@ -100,6 +100,21 @@
 <!-- WATCHLIST -->
 <section class="view" id="v-watchlist" aria-labelledby="t-wl">
   <header class="lt"><div class="row-sb"><p class="cap">Mes actions</p><button class="link" type="button" id="editBtn">Modifier</button></div><h1 id="t-wl">Watchlist</h1></header>
+  <div class="segc" id="wlTabs" role="group" aria-label="Affichage"><button type="button" data-w="list" aria-pressed="true">Watchlist</button><button type="button" data-w="pf" aria-pressed="false">Portefeuille fictif</button></div>
+  <div id="pfPane" hidden>
+    <article class="card pf">
+      <p class="cap">Valeur totale · argent fictif</p>
+      <div class="row-sb"><p class="bigNum" id="pfTotal"></p><span class="pill" id="pfPnl"></span></div>
+      <p class="sec small" id="pfSub"></p>
+    </article>
+    <h2 class="sh">Positions</h2>
+    <ul class="list" id="pfPos"></ul>
+    <p class="foot">Pour acheter, touche une action n'importe où dans l'app (watchlist, paris, Suisse) puis « Acheter ». Les montants sont convertis en francs au cours du jour.</p>
+    <h2 class="sh">Derniers ordres</h2>
+    <ul class="list" id="pfLog"></ul>
+    <div class="center"><button class="link danger" type="button" id="pfReset">Recommencer avec 10 000 CHF</button></div>
+  </div>
+  <div id="wlPane">
   <form class="search" id="addForm" autocomplete="off">
     <svg aria-hidden="true"><use href="#i-search"/></svg>
     <label class="sr" for="addSym">Ajouter une action par son symbole</label>
@@ -108,6 +123,7 @@
   <p class="foot" id="addMsg" role="status"></p>
   <ul class="list" id="wl"></ul>
   <p class="foot">Les actions de base viennent de <code>config/watchlist.json</code>. Celles que tu ajoutes ici, ou avec « Suivre » sur un pari, restent sur cet appareil.</p>
+  </div>
 </section>
 
 <!-- PLUS -->
@@ -161,6 +177,24 @@
   <a href="#plus" data-tab="plus"><svg><use href="#i-more"/></svg><span>Plus</span></a>
 </nav>
 
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="row-sb shHead"><div><h2 id="shName"></h2><p class="sec small" id="shSym"></p></div><button class="x" type="button" id="shClose" aria-label="Fermer">✕</button></div>
+  <div class="row-sb"><p class="bigNum" id="shPx"></p><span class="pill" id="shCh"></span></div>
+  <div class="segc mt12" id="shRange" role="group" aria-label="Période"><button type="button" data-r="22" aria-pressed="true">1 mois</button><button type="button" data-r="66" aria-pressed="false">3 mois</button></div>
+  <div class="fig" id="shFig"><svg id="shChart" aria-label="Évolution du cours"></svg></div>
+  <p class="foot0" id="shPerf"></p>
+  <div id="shInfo"></div>
+  <div class="trade card2">
+    <p class="cap">Portefeuille fictif</p>
+    <p class="small mt4" id="shPos"></p>
+    <div class="presets" id="shPresets"><button type="button" data-a="100">100</button><button type="button" data-a="500">500</button><button type="button" data-a="1000">1 000</button><button type="button" data-a="2500">2 500</button></div>
+    <div class="addrow"><label class="sr" for="shAmt">Montant en CHF</label><input id="shAmt" type="number" inputmode="decimal" min="1" step="any" placeholder="Montant en CHF"><button class="btn" type="button" id="shBuy">Acheter</button></div>
+    <button class="link danger" type="button" id="shSell" hidden>Tout vendre</button>
+  </div>
+  <button class="tint wide" type="button" id="shStar"></button>
+</section>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="app.js"></script>
 </body>
