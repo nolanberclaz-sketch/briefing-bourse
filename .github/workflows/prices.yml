@@ -2,12 +2,13 @@ name: Mise à jour des cours
 
 on:
   schedule:
-    # Toutes les 30 minutes, du lundi au vendredi, de 8h à 22h30 heure suisse (horaire UTC)
-    - cron: "*/30 7-21 * * 1-5"
+    # Toutes les 30 minutes, du lundi au vendredi, de 7h à 22h30 heure suisse (horaire UTC ; minutes décalées car GitHub retarde les tâches lancées à l'heure pile)
+    - cron: "7,37 6-21 * * 1-5"
+  # à chaque modification du dépôt (sauf les fichiers écrits par les robots) : cours rafraîchis tout de suite
   push:
-    paths:
-      - "data/briefings/**"
-      - "config/watchlist.json"
+    paths-ignore:
+      - "data/prices.json"
+      - "icon-*.png"
   workflow_dispatch:
 
 permissions:
