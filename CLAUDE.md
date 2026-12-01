@@ -5,6 +5,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
 ## Structure
 
 - `index.html`, `style.css`, `app.js` : l'app, design inspiré des apps Apple (police système, listes groupées, barre d'onglets en bas, mode sombre). Onglets : Aujourd'hui, Suisse, Paris, Watchlist (+ Portefeuille fictif 10 000 CHF, stocké sur l'appareil), Plus (→ Secteurs, Historique, Lexique). Toucher une action ouvre sa fiche (graphique 1/3 mois, achat fictif, suivre). Les cours se rechargent quand l'app revient au premier plan. Garder ce style pour toute modification.
+- `sw.js` : service worker (démarrage instantané, hors ligne, mises à jour auto). **À chaque modification de l'app (HTML/CSS/JS), incrémenter `VERSION` dans `sw.js`**, sinon les téléphones gardent l'ancienne version.
 - `data/briefings/AAAA-MM-JJ.json` : un briefing par jour. **Ne jamais modifier ceux des jours passés**, ils forment l'historique.
 - `data/briefings/index.json` : généré par `scripts/validate_briefing.py`, ne pas éditer à la main.
 - `data/prices.json` : généré par `scripts/fetch_prices.py` (GitHub Action toutes les 30 min), ne pas éditer à la main.

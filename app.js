@@ -13,26 +13,33 @@ const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const get = async p => { const r = await fetch(p, {cache: "no-cache"}); if (!r.ok) throw new Error(p + " : " + r.status); return r.json(); };
+const get = async p => {
+  const r = await fetch(p, {cache: "no-cache"});
+  if (!r.ok) throw new Error(p + " : " + r.status);
+  if (r.headers.get("X-From-Cache")) S.offlineHit = true;
+  return r.json();
+};
 let toastT;
 const toast = m => { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); };
 
-const S = {idx: [], latest: null, b: null, P: {quotes: {}, tracking: {}}, wl: [], ch: {stocks: [], fx: []}, allCh: [], gloss: [], theme: "Tout", edit: false};
+const S = {prevPx: {}, offlineHit: false, idx: [], latest: null, b: null, P: {quotes: {}, tracking: {}}, wl: [], ch: {stocks: [], fx: []}, allCh: [], gloss: [], theme: "Tout", edit: false};
 const Q = () => S.P.quotes || {};
 const isLatest = () => S.b && S.b.date === S.latest;
 /* un cours n'est « frais » que s'il est aussi récent que le plus récent du groupe */
 const freshest = syms => syms.map(s => Q()[s]?.date || "").sort().at(-1) || "";
 
-function spark(closes, w = 64, h = 30) {
+function spark(all, w = 64, h = 30) {
+  const closes = all?.slice(-22);                 // mini-courbe = 1 mois
   if (!closes || closes.length < 2) return `<svg class="spark" aria-hidden="true"></svg>`;
   const mn = Math.min(...closes), mx = Math.max(...closes), rg = mx - mn || 1, n = closes.length;
   const pts = closes.map((c, i) => `${(i / (n - 1) * w).toFixed(1)},${(h - 3 - (c - mn) / rg * (h - 6)).toFixed(1)}`).join(" ");
   const col = closes[n - 1] >= closes[0] ? "var(--green)" : "var(--red)";
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
+const flash = (sym, q) => q && S.prevPx[sym] != null && S.prevPx[sym] !== q.last ? " flash" : "";
 function stockRow(sym, name, sub, {note = "", del = false, lvl = null} = {}) {
   const q = Q()[sym];
-  const right = q ? `<b>${lvl ?? money(q.last, q.currency)}</b><span class="pill ${cls(q.change_pct)}">${pct(q.change_pct)}</span>` : `<span class="sec small">Cours bientôt</span>`;
+  const right = q ? `<b>${lvl ?? money(q.last, q.currency)}</b><span class="pill ${cls(q.change_pct)}${flash(sym, q)}">${pct(q.change_pct)}</span>` : `<span class="sec small">Cours bientôt</span>`;
   return `<li class="stock tap${note ? " stockWrap" : ""}" data-sym="${esc(sym)}" tabindex="0">${del ? `<button class="del" type="button" data-rm="${esc(sym)}" aria-label="Retirer ${esc(sym)}"></button>` : ""}<div class="nm"><div class="sym">${esc(name)}</div><div class="sub">${esc(sub)}</div></div>${q ? spark(q.closes) : ""}<div class="px">${right}</div>${note ? `<p class="wnote">${esc(note)}</p>` : ""}</li>`;
 }
 function ring(score) {
@@ -124,7 +131,7 @@ function renderSuisse() {
   $("smiLvl").textContent = useLive ? nf(smi.last, 0) : (smiB?.level || "—");
   const ch = useLive ? smi.change_pct : smiB?.change;
   $("smiCh").className = "pill " + cls(ch); $("smiCh").textContent = pct(ch);
-  const m1 = smi?.closes?.length > 1 ? (smi.closes.at(-1) / smi.closes[0] - 1) * 100 : null;
+  const c1 = smi?.closes?.slice(-22), m1 = c1?.length > 1 ? (c1.at(-1) / c1[0] - 1) * 100 : null;
   $("smiNote").textContent = m1 != null ? `Sur un mois : ${pct(m1)}` : "La courbe apparaît après la première mise à jour des cours.";
   drawSmi();
   $("bnsRate").textContent = C.bns.rate; $("bnsNext").textContent = C.bns.next; $("bnsText").textContent = C.bns.text;
@@ -147,7 +154,7 @@ function renderSuisse() {
 }
 const smiSvg = $("smiChart");
 function drawSmi() {
-  const c = Q()["^SSMI"]?.closes, W = smiSvg.clientWidth, H = smiSvg.clientHeight;
+  const c = Q()["^SSMI"]?.closes?.slice(-22), W = smiSvg.clientWidth, H = smiSvg.clientHeight;
   if (!W || !H) return;
   if (!c || c.length < 2) { smiSvg.innerHTML = ""; $("smiFig").style.display = "none"; return; }
   $("smiFig").style.display = "";
@@ -448,15 +455,105 @@ const shObs = new ResizeObserver(() => { if (SH.sym) lineChart($("shChart"), Q()
 /* ---------- RAFRAÎCHISSEMENT AUTOMATIQUE ---------- */
 async function refresh() {
   try {
+    S.offlineHit = false;
+    S.prevPx = Object.fromEntries(Object.entries(Q()).map(([k, v]) => [k, v.last]));
     const [P, idx] = await Promise.all([get("data/prices.json"), get("data/briefings/index.json")]);
     const wasLatest = isLatest(), newLatest = idx.briefings[0].date;
     S.P = P; S.idx = idx.briefings;
     if (newLatest !== S.latest) { S.latest = newLatest; if (wasLatest) { S.b = await get(`data/briefings/${newLatest}.json`); toast("Nouveau briefing disponible"); } }
-    renderAll(); S.loadedAt = Date.now();
-  } catch {}
+    renderAll(); S.loadedAt = Date.now(); showOffline();
+    setTimeout(() => { S.prevPx = {}; }, 1500);
+    return true;
+  } catch { S.offlineHit = true; showOffline(); return false; }
 }
+function showOffline() { $("offline").hidden = !S.offlineHit && navigator.onLine !== false; }
+window.addEventListener("online", () => refresh());
+window.addEventListener("offline", showOffline);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - (S.loadedAt || 0) > 60000) refresh(); });
 setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 5 * 60000);
+
+
+/* ---------- BARRE DE TITRE COMPACTE ---------- */
+const titleObs = new IntersectionObserver(es => { for (const e of es) $("navbar").classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0); });
+function watchTitle(v) {
+  titleObs.disconnect();
+  const h1 = $("v-" + v)?.querySelector("h1"); if (!h1) return;
+  $("navTitle").textContent = h1.textContent.trim();
+  $("navbar").classList.remove("show");
+  titleObs.observe(h1);
+}
+
+/* ---------- STATUT DES BOURSES (heure suisse, jours fériés non pris en compte) ---------- */
+function zonedParts(tz, d = new Date()) {
+  const f = new Intl.DateTimeFormat("en-GB", {timeZone: tz, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
+  const o = Object.fromEntries(f.formatToParts(d).map(p => [p.type, p.value]));
+  return {wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), min: +o.hour * 60 + +o.minute};
+}
+const hm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
+function market(name, tz, open, close) {
+  const z = zonedParts("Europe/Zurich"), x = zonedParts(tz);
+  const shift = z.min - x.min;                      // décalage horaire avec Zurich, en minutes
+  const fix = m => ((m % 1440) + 1440) % 1440;
+  const o = fix(open + shift), c = fix(close + shift);
+  const wk = x.wd >= 1 && x.wd <= 5;
+  if (wk && x.min >= open && x.min < close) return {open: true, txt: `${name} ouverte · ferme à ${hm(c)}`};
+  if (wk && x.min < open) return {open: false, txt: `${name} ouvre à ${hm(o)}`};
+  const next = x.wd === 5 || x.wd === 6 ? "lundi" : x.wd === 0 ? "lundi" : "demain";
+  return {open: false, txt: `${name} fermée · ouvre ${next} à ${hm(o)}`};
+}
+function renderMarkets() {
+  const six = market("SIX", "Europe/Zurich", 9 * 60, 17 * 60 + 30), us = market("Wall Street", "America/New_York", 9 * 60 + 30, 16 * 60);
+  const pill = m => `<span class="mk${m.open ? " open" : ""}"><i></i>${esc(m.txt)}</span>`;
+  $("mkts").innerHTML = pill(six) + pill(us);
+  $("mktsCh").innerHTML = pill(six);
+}
+setInterval(renderMarkets, 30000);
+
+/* ---------- TIRER POUR ACTUALISER ---------- */
+{
+  let y0 = null, dy = 0, busy = false;
+  const ptr = $("ptr");
+  const set = (d, a) => { ptr.style.transform = `translateY(${Math.min(d, 90) - 50}px) rotate(${d * 3}deg)`; ptr.style.opacity = a; };
+  window.addEventListener("touchstart", e => { if (busy || SH.sym || window.scrollY > 0 || e.touches.length > 1) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; ptr.style.transition = "none"; }, {passive: true});
+  window.addEventListener("touchmove", e => { if (y0 == null) return; dy = (e.touches[0].clientY - y0) * 0.55; if (dy > 0 && window.scrollY <= 0) set(dy, Math.min(1, dy / 60)); }, {passive: true});
+  window.addEventListener("touchend", async () => {
+    if (y0 == null) return; y0 = null;
+    ptr.style.transition = "transform .3s var(--ease), opacity .3s";
+    if (dy < 65) { set(0, 0); return; }
+    busy = true; set(70, 1); ptr.classList.add("spin");
+    const ok = await refresh();
+    ptr.classList.remove("spin"); set(0, 0); busy = false;
+    toast(ok ? "À jour · " + new Date().toLocaleTimeString("fr-CH", {hour: "2-digit", minute: "2-digit"}) : "Hors ligne : rien de neuf");
+  });
+}
+
+/* ---------- FICHE : GLISSER VERS LE BAS POUR FERMER ---------- */
+{
+  let y0 = null, dy = 0;
+  const sh = $("sheet"), wide = () => window.matchMedia("(min-width:700px)").matches;
+  sh.addEventListener("touchstart", e => { if (wide() || sh.scrollTop > 0) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; }, {passive: true});
+  sh.addEventListener("touchmove", e => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (dy > 0) { sh.classList.add("drag"); sh.style.transform = `translateY(${dy}px)`; } }, {passive: true});
+  sh.addEventListener("touchend", () => {
+    if (y0 == null) return; y0 = null; sh.classList.remove("drag"); sh.style.transform = "";
+    if (dy > 110) closeSheet();
+  });
+}
+
+/* ---------- MISES À JOUR DE L'APP ---------- */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  let reloading = false;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloading) return;          // première installation : rien à recharger
+    reloading = true;
+    const go = () => location.reload();
+    if (SH.sym) { toast("Nouvelle version : rechargement à la fermeture de la fiche"); const t = setInterval(() => { if (!SH.sym) { clearInterval(t); go(); } }, 500); }
+    else go();
+  });
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+  }).catch(() => {});
+}
 
 /* ---------- NAVIGATION ---------- */
 const views = ["aujourdhui", "suisse", "paris", "watchlist", "plus", "secteurs", "historique", "lexique"];
@@ -465,6 +562,7 @@ function route() {
   const h = location.hash.slice(1), v = views.includes(h) ? h : "aujourdhui";
   for (const x of views) $("v-" + x).classList.toggle("on", x === v);
   for (const a of document.querySelectorAll(".tabbar a")) a.dataset.tab === tabOf(v) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  watchTitle(v);
   if (v === "historique") drawRisk();
   if (v === "suisse") drawSmi();
   if (v !== "watchlist" && S.edit) { S.edit = false; renderWatchlist(); }
@@ -488,7 +586,7 @@ async function boot() {
     ]);
     S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss; S.allCh = all.stocks || [];
     S.b = await get(`data/briefings/${S.latest}.json`);
-    renderAll(); renderGloss(); route(); S.loadedAt = Date.now();
+    renderAll(); renderGloss(); route(); S.loadedAt = Date.now(); showOffline(); renderMarkets();
   } catch (err) {
     console.error(err);
     toast("Les données n'ont pas pu être chargées. Recharge la page.");
@@ -496,7 +594,4 @@ async function boot() {
 }
 boot();
 
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-}
 }

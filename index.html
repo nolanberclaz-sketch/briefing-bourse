@@ -31,12 +31,15 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></symbol>
 </svg>
 
+<header class="navbar" id="navbar" aria-hidden="true"><span id="navTitle"></span></header>
+<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="42 60"/></svg></div>
+<div id="offline" class="offline" role="status" hidden>Hors ligne · dernières données enregistrées</div>
 <div id="past" class="past" hidden></div>
 
 <main id="main">
 <!-- AUJOURD'HUI -->
 <section class="view" id="v-aujourdhui" aria-labelledby="t-today">
-  <header class="lt"><p class="cap" id="date"></p><h1 id="t-today">Aujourd'hui</h1></header>
+  <header class="lt"><p class="cap" id="date"></p><h1 id="t-today">Aujourd'hui</h1><div class="mkts" id="mkts" aria-live="polite"></div></header>
   <article class="card hero">
     <h2 class="headline" id="headline"></h2>
     <p class="sec" id="lede"></p>
@@ -62,7 +65,7 @@
 
 <!-- SUISSE -->
 <section class="view" id="v-suisse" aria-labelledby="t-ch">
-  <header class="lt"><p class="cap">Bourse suisse</p><h1 id="t-ch"><svg class="flag" aria-hidden="true"><use href="#i-ch"/></svg>Suisse</h1></header>
+  <header class="lt"><p class="cap">Bourse suisse</p><h1 id="t-ch"><svg class="flag" aria-hidden="true"><use href="#i-ch"/></svg>Suisse</h1><div class="mkts" id="mktsCh"></div></header>
   <p class="intro sec" id="chIntro"></p>
   <article class="card smi">
     <div class="row-sb"><div><p class="cap">SMI</p><p class="bigNum" id="smiLvl"></p></div><span class="pill" id="smiCh"></span></div>
