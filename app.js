@@ -17,7 +17,7 @@ const get = async p => { const r = await fetch(p, {cache: "no-cache"}); if (!r.o
 let toastT;
 const toast = m => { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); };
 
-const S = {idx: [], latest: null, b: null, P: {quotes: {}, tracking: {}}, wl: [], ch: {stocks: [], fx: []}, gloss: [], theme: "Tout", edit: false};
+const S = {idx: [], latest: null, b: null, P: {quotes: {}, tracking: {}}, wl: [], ch: {stocks: [], fx: []}, allCh: [], gloss: [], theme: "Tout", edit: false};
 const Q = () => S.P.quotes || {};
 const isLatest = () => S.b && S.b.date === S.latest;
 /* un cours n'est « frais » que s'il est aussi récent que le plus récent du groupe */
@@ -81,7 +81,7 @@ function renderToday() {
 
 /* ---------- PARIS (carte partagée avec l'onglet Suisse) ---------- */
 function betCard(x) {
-  const q = Q()[x.symbol], on = store.get("bb-stars").includes(x.symbol);
+  const q = Q()[x.symbol], on = inWl(x.symbol);
   return `<article class="card bet tap" data-sym="${esc(x.symbol)}"><div class="hd"><div><h3>${esc(x.name)}</h3><div class="tk">${esc(x.symbol)} · ${esc(x.exchange)} · ${esc(x.theme)}</div></div><div class="rk" style="background:${rcol(x.risk)}" aria-label="Risque ${esc(x.risk)} sur 10">${esc(x.risk)}</div></div>
     <div class="rule" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<span style="${i < x.risk ? "background:" + rcol(x.risk) : ""}"></span>`).join("")}</div>
     <p class="fact">${esc(x.fact)}</p>
@@ -108,8 +108,8 @@ function renderBets() {
 }
 document.addEventListener("click", e => {
   const s = e.target.closest("[data-star]"); if (!s) return;
-  const sym = s.dataset.star, st = store.get("bb-stars"), on = st.includes(sym);
-  store.set("bb-stars", on ? st.filter(x => x !== sym) : [...st, sym]);
+  const sym = s.dataset.star, on = inWl(sym);
+  on ? removeFromWl(sym) : addToWl(sym);
   toast(on ? "Retirée de ta watchlist" : "Ajoutée à ta watchlist");
   renderBets(); renderSuisse(); renderWatchlist(); if (SH.sym) fillSheet();
 });
@@ -131,12 +131,15 @@ function renderSuisse() {
   $("fx").innerHTML = S.ch.fx.map(f => { const q = Q()[f.symbol]; return `<li class="stock tap" data-sym="${esc(f.symbol)}" tabindex="0"><div class="nm"><div class="sym">${esc(f.short)}</div><div class="sub">${esc(f.name)}</div></div>${q ? spark(q.closes) : ""}<div class="px"><b>${q ? nf(q.last, 4) : "—"}</b>${q ? `<span class="pill ${cls(q.change_pct)}">${pct(q.change_pct)}</span>` : ""}</div></li>`; }).join("");
   $("fxNote").textContent = C.fx_note || "";
 
-  const syms = S.ch.stocks.map(s => s.symbol), fresh = freshest(syms);
-  const live = S.ch.stocks.map(s => ({...s, q: Q()[s.symbol]})).filter(s => s.q && s.q.date === fresh && s.q.change_pct != null);
+  const pool = S.allCh.length ? S.allCh : S.ch.stocks;
+  const syms = pool.map(s => s.symbol), fresh = freshest(syms);
+  const live = pool.map(s => ({...s, q: Q()[s.symbol]})).filter(s => s.q && s.q.date === fresh && s.q.change_pct != null);
   const sorted = [...live].sort((a, b) => b.q.change_pct - a.q.change_pct);
-  const row = s => stockRow(s.symbol, s.name, s.sector);
-  $("chUp").innerHTML = sorted.slice(0, 3).map(row).join("") || `<li class="empty">Après la prochaine mise à jour des cours.</li>`;
-  $("chDn").innerHTML = sorted.slice(-3).reverse().map(row).join("") || `<li class="empty">Après la prochaine mise à jour des cours.</li>`;
+  const row = s => stockRow(s.symbol, s.name, s.sector || "Bourse suisse");
+  $("h-up").textContent = `Plus fortes hausses`; $("h-dn").textContent = `Plus fortes baisses`;
+  $("chMovNote").textContent = live.length ? `Parmi les ${live.length} actions suisses cotées aujourd'hui. Les petites sociétés peuvent bouger fort sur peu d'échanges.` : "";
+  $("chUp").innerHTML = sorted.slice(0, 5).map(row).join("") || `<li class="empty">Après la prochaine mise à jour des cours.</li>`;
+  $("chDn").innerHTML = sorted.slice(-5).reverse().map(row).join("") || `<li class="empty">Après la prochaine mise à jour des cours.</li>`;
   $("chAll").innerHTML = [...S.ch.stocks].sort((a, b) => a.name.localeCompare(b.name, "fr")).map(row).join("");
   $("chNews").innerHTML = C.news.map(n => `<li><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></li>`).join("");
   $("chBets").innerHTML = [...C.bets].sort((a, b) => b.risk - a.risk).map(betCard).join("");
@@ -163,32 +166,92 @@ function drawSmi() {
 const smiObs = new ResizeObserver(drawSmi); smiObs.observe(smiSvg);
 
 /* ---------- WATCHLIST ---------- */
+/* index de recherche : toutes les actions suisses + paris + watchlist + tout ce qui a un cours */
+function searchIndex() {
+  const m = new Map();
+  const add = (sym, name, sub) => { if (!m.has(sym)) m.set(sym, {sym, name, sub: sub || ""}); };
+  for (const x of S.wl) add(x.symbol, x.name, "");
+  for (const x of S.ch.stocks) add(x.symbol, x.name, x.sector);
+  for (const x of S.allCh) add(x.symbol, x.name, x.sector || "Bourse suisse");
+  for (const x of allBets()) add(x.symbol, x.name, x.theme);
+  for (const [sym, q] of Object.entries(Q())) if (!sym.startsWith("^") && !sym.endsWith("=X")) add(sym, q.name || sym, "");
+  return [...m.values()];
+}
+const nameOf = sym => S.wl.find(x => x.symbol === sym)?.name || S.allCh.find(x => x.symbol === sym)?.name || S.ch.stocks.find(x => x.symbol === sym)?.name || allBets().find(x => x.symbol === sym)?.name || Q()[sym]?.name || sym;
+const WL = {sort: (() => { try { return localStorage.getItem("bb-sort") || "perso"; } catch { return "perso"; } })()};
+function wlSymbols() {
+  const hidden = store.get("bb-hidden");
+  return [...new Set([...S.wl.map(x => x.symbol), ...store.get("bb-added"), ...store.get("bb-stars")])].filter(s => !hidden.includes(s));
+}
+const inWl = sym => wlSymbols().includes(sym);
+function addToWl(sym) {
+  store.set("bb-hidden", store.get("bb-hidden").filter(x => x !== sym));
+  if (!inWl(sym)) { const a = store.get("bb-added"); a.push(sym); store.set("bb-added", a); }
+}
+function removeFromWl(sym) {
+  store.set("bb-added", store.get("bb-added").filter(x => x !== sym));
+  store.set("bb-stars", store.get("bb-stars").filter(x => x !== sym));
+  if (S.wl.some(w => w.symbol === sym)) store.set("bb-hidden", [...new Set([...store.get("bb-hidden"), sym])]);
+}
 function renderWatchlist() {
-  const base = S.wl.map(x => x.symbol), added = store.get("bb-added"), stars = store.get("bb-stars");
-  const list = [...new Set([...base, ...added, ...stars])], notes = S.b.watchlist_notes || {};
-  const nameOf = sym => S.wl.find(x => x.symbol === sym)?.name || S.ch.stocks.find(x => x.symbol === sym)?.name || allBets().find(x => x.symbol === sym)?.name || Q()[sym]?.name || sym;
+  const notes = S.b.watchlist_notes || {};
+  let list = wlSymbols();
+  if (WL.sort === "var") list = [...list].sort((a, b) => (Q()[b]?.change_pct ?? -1e9) - (Q()[a]?.change_pct ?? -1e9));
+  if (WL.sort === "nom") list = [...list].sort((a, b) => nameOf(a).localeCompare(nameOf(b), "fr"));
   $("wl").innerHTML = list.map(sym => {
     const bet = allBets().find(x => x.symbol === sym);
-    return stockRow(sym, nameOf(sym), sym + (bet ? ` · pari ${bet.risk}/10` : ""), {note: notes[sym], del: S.edit && !base.includes(sym)});
-  }).join("") || `<li class="empty">Ta watchlist est vide.</li>`;
+    return stockRow(sym, nameOf(sym), sym + (bet ? ` · pari ${bet.risk}/10` : ""), {note: notes[sym], del: S.edit});
+  }).join("") || `<li class="empty">Ta watchlist est vide. Cherche une action ci-dessus.</li>`;
+  for (const b of $("wlSort").children) b.setAttribute("aria-pressed", b.dataset.s === WL.sort);
+  $("wlCount").textContent = `${list.length} action${list.length > 1 ? "s" : ""}`;
   $("editBtn").textContent = S.edit ? "OK" : "Modifier";
   $("editBtn").style.fontWeight = S.edit ? "600" : "400";
+  // résumé du jour
+  const ch = list.map(s => Q()[s]?.change_pct).filter(v => v != null);
+  const up = ch.filter(v => v > 0.005).length, dn = ch.filter(v => v < -0.005).length, avg = ch.length ? ch.reduce((a, b) => a + b, 0) / ch.length : null;
+  const best = [...list].filter(s => Q()[s]?.change_pct != null).sort((a, b) => Q()[b].change_pct - Q()[a].change_pct);
+  $("wlSum").innerHTML = ch.length ? `<div class="row-sb"><div><p class="cap">Ta watchlist aujourd'hui</p><p class="bigNum ${cls(avg)}">${pct(avg)}</p><p class="sec small">en moyenne · <span class="up">${up} en hausse</span> · <span class="dn">${dn} en baisse</span></p></div>
+    <div class="bars" aria-hidden="true"><span style="flex:${up || 0.001};background:var(--green)"></span><span style="flex:${dn || 0.001};background:var(--red)"></span></div></div>
+    <p class="small mt12">Meilleure : <b class="tap" data-sym="${esc(best[0])}">${esc(nameOf(best[0]))}</b> <span class="up">${pct(Q()[best[0]].change_pct)}</span> · Pire : <b class="tap" data-sym="${esc(best.at(-1))}">${esc(nameOf(best.at(-1)))}</b> <span class="${cls(Q()[best.at(-1)].change_pct)}">${pct(Q()[best.at(-1)].change_pct)}</span></p>`
+    : `<p class="sec small">Le résumé du jour apparaît dès que les cours de tes actions sont disponibles.</p>`;
 }
-$("editBtn").addEventListener("click", () => { S.edit = !S.edit; renderWatchlist(); });
+function renderSugg() {
+  const q = norm($("addSym").value.trim());
+  const box = $("sugg");
+  if (!q) { box.hidden = true; box.innerHTML = ""; return; }
+  const res = searchIndex().map(x => {
+    const n = norm(x.name), sy = norm(x.sym);
+    const score = sy === q || sy.split(".")[0] === q ? 0 : n.startsWith(q) ? 1 : sy.startsWith(q) ? 2 : n.split(/[\s\-+&]/).some(w => w.startsWith(q)) ? 3 : n.includes(q) ? 4 : 9;
+    return {...x, score};
+  }).filter(x => x.score < 9).sort((a, b) => a.score - b.score || a.name.localeCompare(b.name, "fr")).slice(0, 8);
+  const raw = $("addSym").value.trim().toUpperCase();
+  const rawOk = /^[A-Z0-9.^=\-]{1,16}$/.test(raw) && !res.some(r => r.sym === raw) && (!res.length || raw.includes("."));
+  box.innerHTML = res.map(r => {
+    const q2 = Q()[r.sym], has = inWl(r.sym);
+    return `<li class="stock tap" data-sym="${esc(r.sym)}" tabindex="0"><div class="nm"><div class="sym">${esc(r.name)}</div><div class="sub">${esc(r.sym)}${r.sub ? " · " + esc(r.sub) : ""}</div></div>${q2 ? `<div class="px"><b>${money(q2.last, q2.currency)}</b><span class="pill ${cls(q2.change_pct)}">${pct(q2.change_pct)}</span></div>` : ""}<button class="addb${has ? " on" : ""}" type="button" data-add="${esc(r.sym)}" aria-label="${has ? "Déjà dans" : "Ajouter à"} ta watchlist : ${esc(r.name)}">${has ? "✓" : "+"}</button></li>`;
+  }).join("") + (rawOk ? `<li class="stock"><div class="nm"><div class="sym">Ajouter « ${esc(raw)} »</div><div class="sub">Symbole Yahoo Finance (ex. AAPL, RHM.DE)</div></div><button class="addb" type="button" data-add="${esc(raw)}" aria-label="Ajouter ${esc(raw)}">+</button></li>` : "")
+    || `<li class="empty">Aucune action trouvée.</li>`;
+  box.hidden = false;
+}
+$("addSym").addEventListener("input", renderSugg);
 $("addForm").addEventListener("submit", e => {
   e.preventDefault();
-  const v = $("addSym").value.trim().toUpperCase();
-  if (!/^[A-Z0-9.^=\-]{1,16}$/.test(v)) { $("addMsg").textContent = "Symbole invalide. Exemples : AAPL, NESN.SW, RHM.DE"; return; }
-  const a = store.get("bb-added"); if (!a.includes(v)) a.push(v); store.set("bb-added", a);
-  $("addSym").value = ""; $("addMsg").textContent = Q()[v] ? "" : `${v} ajouté. Si son cours n'apparaît pas, ajoute-le aussi dans config/watchlist.json (ou demande-le à Claude).`;
-  toast(v + " ajouté"); renderWatchlist();
+  const first = $("sugg").querySelector("[data-add]");
+  if (first) first.click();
 });
+$("sugg").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const sym = b.dataset.add;
+  if (inWl(sym)) { toast("Déjà dans ta watchlist"); return; }
+  addToWl(sym); toast(nameOf(sym) + " ajouté");
+  $("addMsg").textContent = Q()[sym] ? "" : `${sym} ajouté. Son cours sera récupéré si c'est un symbole Yahoo valide (ajoute-le à config/watchlist.json ou demande-le à Claude).`;
+  renderWatchlist(); renderSugg(); renderBets(); if (SH.sym) fillSheet();
+});
+$("editBtn").addEventListener("click", () => { S.edit = !S.edit; renderWatchlist(); });
+$("wlSort").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; WL.sort = b.dataset.s; try { localStorage.setItem("bb-sort", WL.sort); } catch {} renderWatchlist(); });
 $("wl").addEventListener("click", e => {
   const b = e.target.closest("[data-rm]"); if (!b) return;
-  const s = b.dataset.rm;
-  store.set("bb-added", store.get("bb-added").filter(x => x !== s));
-  store.set("bb-stars", store.get("bb-stars").filter(x => x !== s));
-  toast(s + " retiré"); renderWatchlist(); renderBets(); renderSuisse();
+  removeFromWl(b.dataset.rm); toast(nameOf(b.dataset.rm) + " retiré"); renderWatchlist(); renderBets(); renderSuisse();
 });
 
 /* ---------- SECTEURS ---------- */
@@ -326,10 +389,10 @@ function fillSheet() {
   const can = !isFx && x != null;
   $("shBuy").disabled = !can; $("shAmt").disabled = !can; $("shPresets").hidden = !can;
   $("shSell").hidden = !(p && x != null);
-  const on = store.get("bb-stars").includes(sym) || S.wl.some(w => w.symbol === sym) || store.get("bb-added").includes(sym);
+  const on = inWl(sym);
   $("shStar").hidden = isFx;
   $("shStar").textContent = on ? "Dans ta watchlist" : "Ajouter à ma watchlist";
-  $("shStar").setAttribute("aria-pressed", on); $("shStar").disabled = S.wl.some(w => w.symbol === sym);
+  $("shStar").setAttribute("aria-pressed", on); $("shStar").disabled = false;
 }
 function openSheet(sym, from) {
   SH.sym = sym; SH.range = 22; SH.back = from || document.activeElement;
@@ -375,9 +438,8 @@ $("shSell").addEventListener("click", () => {
   pfSet(pf); toast(`Vendu : ${chf(val)} (${pct((val / p.cost - 1) * 100)})`); fillSheet(); renderPf();
 });
 $("shStar").addEventListener("click", () => {
-  const s = SH.sym, st = store.get("bb-stars"), ad = store.get("bb-added"), on = st.includes(s) || ad.includes(s);
-  if (on) { store.set("bb-stars", st.filter(x => x !== s)); store.set("bb-added", ad.filter(x => x !== s)); }
-  else store.set("bb-stars", [...st, s]);
+  const s = SH.sym, on = inWl(s);
+  on ? removeFromWl(s) : addToWl(s);
   toast(on ? "Retirée de ta watchlist" : "Ajoutée à ta watchlist");
   renderWatchlist(); renderBets(); renderSuisse(); fillSheet();
 });
@@ -416,14 +478,15 @@ function renderAll() { renderToday(); renderSuisse(); renderBets(); renderWatchl
 
 async function boot() {
   try {
-    const [idx, P, wl, ch, gloss] = await Promise.all([
+    const [idx, P, wl, ch, gloss, all] = await Promise.all([
       get("data/briefings/index.json"),
       get("data/prices.json").catch(() => ({quotes: {}, tracking: {}})),
       get("config/watchlist.json").catch(() => ({stocks: []})),
       get("config/suisse.json").catch(() => ({stocks: [], fx: []})),
-      get("data/glossary.json").catch(() => [])
+      get("data/glossary.json").catch(() => []),
+      get("config/actions-suisses.json").catch(() => ({stocks: []}))
     ]);
-    S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss;
+    S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss; S.allCh = all.stocks || [];
     S.b = await get(`data/briefings/${S.latest}.json`);
     renderAll(); renderGloss(); route(); S.loadedAt = Date.now();
   } catch (err) {

@@ -9,6 +9,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
 - `data/briefings/index.json` : généré par `scripts/validate_briefing.py`, ne pas éditer à la main.
 - `data/prices.json` : généré par `scripts/fetch_prices.py` (GitHub Action toutes les 30 min), ne pas éditer à la main.
 - `config/watchlist.json` : la watchlist de base (symboles Yahoo Finance : `NESN.SW`, `RHM.DE`, `AAPL`…).
+- `config/actions-suisses.json` : les ~205 actions du SPI (toute la bourse suisse), cherchables par nom dans la watchlist ; leurs cours sont récupérés et l'onglet Suisse en tire les plus fortes hausses/baisses.
 - `config/suisse.json` : grandes valeurs suisses et paires de change du franc suivies dans l'onglet Suisse (hausses/baisses calculées automatiquement).
 - `data/glossary.json` : le lexique pour débutant.
 

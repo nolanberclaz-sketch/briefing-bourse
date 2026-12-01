@@ -117,6 +117,8 @@ class FetchTests(Sandbox):
         self.assertEqual(out["quotes"]["NOVN.SW"]["currency"], "CHF")
         self.assertIn("IDIA.SW", out["tracking"])          # pari suisse suivi
         self.assertIn("EURCHF=X", out["quotes"])           # change du franc
+        self.assertIn("VACN.SW", out["quotes"])            # toutes les actions suisses
+        self.assertEqual(out["quotes"]["VACN.SW"]["currency"], "CHF")
         # le suivi ne doit jamais être réécrit lors d'une mise à jour suivante
         out["tracking"]["SMMT"]["first_price"] = 1.0
         (self.tmp / "data/prices.json").write_text(json.dumps(out))

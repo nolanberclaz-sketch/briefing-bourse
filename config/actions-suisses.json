@@ -1,0 +1,849 @@
+{
+ "_comment": "Toutes les actions de l'indice SPI (bourse suisse SIX), symboles Yahoo Finance. Source : liste des composants du SPI sur Wikipédia (juillet 2026). Ajoute ou retire une ligne si une société entre ou sort de la bourse.",
+ "stocks": [
+  {
+   "symbol": "ABBN.SW",
+   "name": "ABB",
+   "sector": "Industrie"
+  },
+  {
+   "symbol": "ACLN.SW",
+   "name": "Accelleron"
+  },
+  {
+   "symbol": "ADEN.SW",
+   "name": "Adecco"
+  },
+  {
+   "symbol": "ADVN.SW",
+   "name": "Adval Tech"
+  },
+  {
+   "symbol": "ADXN.SW",
+   "name": "Addex Therapeutics"
+  },
+  {
+   "symbol": "AERO.SW",
+   "name": "Montana Aerospace"
+  },
+  {
+   "symbol": "AEVS.SW",
+   "name": "Aevis Victoria"
+  },
+  {
+   "symbol": "ALC.SW",
+   "name": "Alcon",
+   "sector": "Medtech"
+  },
+  {
+   "symbol": "ALLN.SW",
+   "name": "Allreal"
+  },
+  {
+   "symbol": "ALSN.SW",
+   "name": "ALSO Holding"
+  },
+  {
+   "symbol": "AMRZ.SW",
+   "name": "Amrize",
+   "sector": "Construction"
+  },
+  {
+   "symbol": "AMS.SW",
+   "name": "ams OSRAM"
+  },
+  {
+   "symbol": "APGN.SW",
+   "name": "APG SGA"
+  },
+  {
+   "symbol": "ARBN.SW",
+   "name": "Arbonia"
+  },
+  {
+   "symbol": "ARYN.SW",
+   "name": "Aryzta"
+  },
+  {
+   "symbol": "ASCN.SW",
+   "name": "Ascom"
+  },
+  {
+   "symbol": "ASWN.SW",
+   "name": "ASmallWorld"
+  },
+  {
+   "symbol": "AUTN.SW",
+   "name": "Autoneum"
+  },
+  {
+   "symbol": "AVOL.SW",
+   "name": "Avolta"
+  },
+  {
+   "symbol": "BAER.SW",
+   "name": "Julius Bär"
+  },
+  {
+   "symbol": "BANB.SW",
+   "name": "Bachem"
+  },
+  {
+   "symbol": "BARN.SW",
+   "name": "Barry Callebaut"
+  },
+  {
+   "symbol": "BBN.SW",
+   "name": "Bellevue Group"
+  },
+  {
+   "symbol": "BCGE.SW",
+   "name": "Banque Cantonale de Genève"
+  },
+  {
+   "symbol": "BCHN.SW",
+   "name": "Burckhardt Compression"
+  },
+  {
+   "symbol": "BCJ.SW",
+   "name": "Banque Cantonale du Jura"
+  },
+  {
+   "symbol": "BCVN.SW",
+   "name": "Banque Cantonale Vaudoise"
+  },
+  {
+   "symbol": "BEAN.SW",
+   "name": "Belimo"
+  },
+  {
+   "symbol": "BELL.SW",
+   "name": "Bell Food Group"
+  },
+  {
+   "symbol": "BEKN.SW",
+   "name": "Berner Kantonalbank"
+  },
+  {
+   "symbol": "BION.SW",
+   "name": "BB Biotech"
+  },
+  {
+   "symbol": "BIOV.SW",
+   "name": "Bioversys"
+  },
+  {
+   "symbol": "BKW.SW",
+   "name": "BKW"
+  },
+  {
+   "symbol": "BLKB.SW",
+   "name": "Basellandschaftliche Kantonalbank"
+  },
+  {
+   "symbol": "BMAG.SW",
+   "name": "Bajaj Mobility"
+  },
+  {
+   "symbol": "BOSN.SW",
+   "name": "Bossard"
+  },
+  {
+   "symbol": "BRKN.SW",
+   "name": "Burkhalter"
+  },
+  {
+   "symbol": "BSKP.SW",
+   "name": "Basler Kantonalbank"
+  },
+  {
+   "symbol": "BSLN.SW",
+   "name": "Basilea Pharmaceutica"
+  },
+  {
+   "symbol": "BUCN.SW",
+   "name": "Bucher Industries"
+  },
+  {
+   "symbol": "BVZN.SW",
+   "name": "BVZ Holding"
+  },
+  {
+   "symbol": "BYS.SW",
+   "name": "Bystronic"
+  },
+  {
+   "symbol": "CALN.SW",
+   "name": "Calida"
+  },
+  {
+   "symbol": "CFR.SW",
+   "name": "Richemont",
+   "sector": "Luxe"
+  },
+  {
+   "symbol": "CFT.SW",
+   "name": "Compagnie Financière Tradition"
+  },
+  {
+   "symbol": "CHAM.SW",
+   "name": "Cham Swiss Properties"
+  },
+  {
+   "symbol": "CICN.SW",
+   "name": "Cicor Technologies"
+  },
+  {
+   "symbol": "CLN.SW",
+   "name": "Clariant"
+  },
+  {
+   "symbol": "CLTN.SW",
+   "name": "Coltene"
+  },
+  {
+   "symbol": "CMBN.SW",
+   "name": "Cembra Money Bank"
+  },
+  {
+   "symbol": "CNTL.SW",
+   "name": "Centiel"
+  },
+  {
+   "symbol": "COPN.SW",
+   "name": "Cosmo Pharmaceuticals"
+  },
+  {
+   "symbol": "COTN.SW",
+   "name": "Comet"
+  },
+  {
+   "symbol": "CPHN.SW",
+   "name": "CPH Group"
+  },
+  {
+   "symbol": "CURN.SW",
+   "name": "Curatis"
+  },
+  {
+   "symbol": "DAE.SW",
+   "name": "Dätwyler"
+  },
+  {
+   "symbol": "DESN.SW",
+   "name": "Dottikon ES"
+  },
+  {
+   "symbol": "DKSH.SW",
+   "name": "DKSH"
+  },
+  {
+   "symbol": "DOCM.SW",
+   "name": "DocMorris"
+  },
+  {
+   "symbol": "DOKA.SW",
+   "name": "Dormakaba"
+  },
+  {
+   "symbol": "DSFIR.SW",
+   "name": "DSM-Firmenich"
+  },
+  {
+   "symbol": "EFGN.SW",
+   "name": "EFG International"
+  },
+  {
+   "symbol": "ELMN.SW",
+   "name": "Elma Electronic"
+  },
+  {
+   "symbol": "EMMN.SW",
+   "name": "Emmi"
+  },
+  {
+   "symbol": "EMSN.SW",
+   "name": "Ems-Chemie"
+  },
+  {
+   "symbol": "EPIC.SW",
+   "name": "Epic Suisse"
+  },
+  {
+   "symbol": "ESUN.SW",
+   "name": "Edisun Power"
+  },
+  {
+   "symbol": "EVE.SW",
+   "name": "Evonext"
+  },
+  {
+   "symbol": "FHZN.SW",
+   "name": "Flughafen Zürich"
+  },
+  {
+   "symbol": "FORN.SW",
+   "name": "Forbo"
+  },
+  {
+   "symbol": "FREN.SW",
+   "name": "Fundamenta Real Estate"
+  },
+  {
+   "symbol": "FTON.SW",
+   "name": "Feintool"
+  },
+  {
+   "symbol": "GALD.SW",
+   "name": "Galderma",
+   "sector": "Dermatologie"
+  },
+  {
+   "symbol": "GALE.SW",
+   "name": "Galenica"
+  },
+  {
+   "symbol": "GAM.SW",
+   "name": "GAM"
+  },
+  {
+   "symbol": "GAV.SW",
+   "name": "Carlo Gavazzi"
+  },
+  {
+   "symbol": "GEBN.SW",
+   "name": "Geberit",
+   "sector": "Construction"
+  },
+  {
+   "symbol": "GF.SW",
+   "name": "Georg Fischer"
+  },
+  {
+   "symbol": "GIVN.SW",
+   "name": "Givaudan",
+   "sector": "Arômes"
+  },
+  {
+   "symbol": "GLKBN.SW",
+   "name": "Glarner Kantonalbank"
+  },
+  {
+   "symbol": "GMI.SW",
+   "name": "Groupe Minoteries"
+  },
+  {
+   "symbol": "GRKP.SW",
+   "name": "Graubündner Kantonalbank"
+  },
+  {
+   "symbol": "GURN.SW",
+   "name": "Gurit"
+  },
+  {
+   "symbol": "HBAN.SW",
+   "name": "Helvetia Bâloise"
+  },
+  {
+   "symbol": "HBLN.SW",
+   "name": "Hypothekarbank Lenzburg"
+  },
+  {
+   "symbol": "HIAG.SW",
+   "name": "HIAG Immobilien"
+  },
+  {
+   "symbol": "HLEE.SW",
+   "name": "Highlight Event and Entertainment"
+  },
+  {
+   "symbol": "HOLN.SW",
+   "name": "Holcim",
+   "sector": "Construction"
+  },
+  {
+   "symbol": "HUBN.SW",
+   "name": "Huber+Suhner"
+  },
+  {
+   "symbol": "IDIA.SW",
+   "name": "Idorsia"
+  },
+  {
+   "symbol": "IFCN.SW",
+   "name": "Inficon"
+  },
+  {
+   "symbol": "IMPN.SW",
+   "name": "Implenia"
+  },
+  {
+   "symbol": "INFRAC.SW",
+   "name": "Infracore"
+  },
+  {
+   "symbol": "INRN.SW",
+   "name": "Interroll"
+  },
+  {
+   "symbol": "IREN.SW",
+   "name": "Investis"
+  },
+  {
+   "symbol": "ISN.SW",
+   "name": "Intershop"
+  },
+  {
+   "symbol": "JFN.SW",
+   "name": "Jungfraubahn"
+  },
+  {
+   "symbol": "KARN.SW",
+   "name": "Kardex"
+  },
+  {
+   "symbol": "KLIN.SW",
+   "name": "Klingelnberg"
+  },
+  {
+   "symbol": "KNIN.SW",
+   "name": "Kuehne+Nagel"
+  },
+  {
+   "symbol": "KOMN.SW",
+   "name": "Komax"
+  },
+  {
+   "symbol": "KUD.SW",
+   "name": "Kudelski"
+  },
+  {
+   "symbol": "KURN.SW",
+   "name": "Kuros Biosciences"
+  },
+  {
+   "symbol": "LAND.SW",
+   "name": "Landis+Gyr"
+  },
+  {
+   "symbol": "LECN.SW",
+   "name": "Leclanché"
+  },
+  {
+   "symbol": "LEHN.SW",
+   "name": "LEM"
+  },
+  {
+   "symbol": "LEON.SW",
+   "name": "Leonteq"
+  },
+  {
+   "symbol": "LISN.SW",
+   "name": "Lindt & Sprüngli (nominative)",
+   "sector": "Alimentation"
+  },
+  {
+   "symbol": "LISP.SW",
+   "name": "Lindt & Sprüngli (bon de participation)"
+  },
+  {
+   "symbol": "LLBN.SW",
+   "name": "Liechtensteinische Landesbank"
+  },
+  {
+   "symbol": "LMN.SW",
+   "name": "lastminute.com"
+  },
+  {
+   "symbol": "LOGN.SW",
+   "name": "Logitech",
+   "sector": "Tech"
+  },
+  {
+   "symbol": "LONN.SW",
+   "name": "Lonza",
+   "sector": "Pharma"
+  },
+  {
+   "symbol": "LUKN.SW",
+   "name": "Luzerner Kantonalbank"
+  },
+  {
+   "symbol": "MCHN.SW",
+   "name": "MCH Group"
+  },
+  {
+   "symbol": "MED.SW",
+   "name": "Medartis"
+  },
+  {
+   "symbol": "MEDX.SW",
+   "name": "medmix"
+  },
+  {
+   "symbol": "METN.SW",
+   "name": "Metall Zug"
+  },
+  {
+   "symbol": "MIKN.SW",
+   "name": "Mikron"
+  },
+  {
+   "symbol": "MMTX.SW",
+   "name": "MindMaze Therapeutics"
+  },
+  {
+   "symbol": "MOBN.SW",
+   "name": "Mobimo"
+  },
+  {
+   "symbol": "MOLN.SW",
+   "name": "Molecular Partners"
+  },
+  {
+   "symbol": "MOVE.SW",
+   "name": "Medacta"
+  },
+  {
+   "symbol": "MOZN.SW",
+   "name": "Mobilezone"
+  },
+  {
+   "symbol": "MTG.SW",
+   "name": "Meier Tobler"
+  },
+  {
+   "symbol": "NESN.SW",
+   "name": "Nestlé",
+   "sector": "Alimentation"
+  },
+  {
+   "symbol": "NOVN.SW",
+   "name": "Novartis",
+   "sector": "Pharma"
+  },
+  {
+   "symbol": "NREN.SW",
+   "name": "Novavest Real Estate"
+  },
+  {
+   "symbol": "NWRN.SW",
+   "name": "Newron Pharmaceuticals"
+  },
+  {
+   "symbol": "OERL.SW",
+   "name": "OC Oerlikon"
+  },
+  {
+   "symbol": "OFN.SW",
+   "name": "Orell Füssli"
+  },
+  {
+   "symbol": "ORON.SW",
+   "name": "Orior"
+  },
+  {
+   "symbol": "PEAN.SW",
+   "name": "Peach Property"
+  },
+  {
+   "symbol": "PEDU.SW",
+   "name": "Perrot Duval"
+  },
+  {
+   "symbol": "PEHN.SW",
+   "name": "Private Equity Holding"
+  },
+  {
+   "symbol": "PGHN.SW",
+   "name": "Partners Group",
+   "sector": "Finance"
+  },
+  {
+   "symbol": "PLAN.SW",
+   "name": "Plazza"
+  },
+  {
+   "symbol": "PMN.SW",
+   "name": "Phoenix Mecano"
+  },
+  {
+   "symbol": "PPGN.SW",
+   "name": "PolyPeptide"
+  },
+  {
+   "symbol": "PSPN.SW",
+   "name": "PSP Swiss Property"
+  },
+  {
+   "symbol": "REHN.SW",
+   "name": "Romande Énergie"
+  },
+  {
+   "symbol": "RIEN.SW",
+   "name": "Rieter"
+  },
+  {
+   "symbol": "RO.SW",
+   "name": "Roche (porteur)"
+  },
+  {
+   "symbol": "ROG.SW",
+   "name": "Roche (bon de jouissance)",
+   "sector": "Pharma"
+  },
+  {
+   "symbol": "RSGN.SW",
+   "name": "R&S Group"
+  },
+  {
+   "symbol": "SANN.SW",
+   "name": "Santhera"
+  },
+  {
+   "symbol": "SCHN.SW",
+   "name": "Schindler (nominative)"
+  },
+  {
+   "symbol": "SCHP.SW",
+   "name": "Schindler (bon de participation)"
+  },
+  {
+   "symbol": "SCMN.SW",
+   "name": "Swisscom",
+   "sector": "Télécom"
+  },
+  {
+   "symbol": "SDZ.SW",
+   "name": "Sandoz",
+   "sector": "Pharma"
+  },
+  {
+   "symbol": "SENS.SW",
+   "name": "Sensirion"
+  },
+  {
+   "symbol": "SFPN.SW",
+   "name": "SF Urban Properties"
+  },
+  {
+   "symbol": "SFSN.SW",
+   "name": "SFS Group"
+  },
+  {
+   "symbol": "SFZN.SW",
+   "name": "Siegfried"
+  },
+  {
+   "symbol": "SGKN.SW",
+   "name": "St.Galler Kantonalbank"
+  },
+  {
+   "symbol": "SGSN.SW",
+   "name": "SGS"
+  },
+  {
+   "symbol": "SHLTN.SW",
+   "name": "SHL Telemedicine"
+  },
+  {
+   "symbol": "SIGN.SW",
+   "name": "SIG Group"
+  },
+  {
+   "symbol": "SIKA.SW",
+   "name": "Sika",
+   "sector": "Chimie"
+  },
+  {
+   "symbol": "SKAN.SW",
+   "name": "Skan"
+  },
+  {
+   "symbol": "SLHN.SW",
+   "name": "Swiss Life",
+   "sector": "Assurance"
+  },
+  {
+   "symbol": "SMG.SW",
+   "name": "Swiss Marketplace Group"
+  },
+  {
+   "symbol": "SNBN.SW",
+   "name": "Banque nationale suisse"
+  },
+  {
+   "symbol": "SOON.SW",
+   "name": "Sonova",
+   "sector": "Medtech"
+  },
+  {
+   "symbol": "SPSN.SW",
+   "name": "Swiss Prime Site"
+  },
+  {
+   "symbol": "SQN.SW",
+   "name": "Swissquote"
+  },
+  {
+   "symbol": "SRAIL.SW",
+   "name": "Stadler Rail"
+  },
+  {
+   "symbol": "SREN.SW",
+   "name": "Swiss Re",
+   "sector": "Assurance"
+  },
+  {
+   "symbol": "STGN.SW",
+   "name": "StarragTornos"
+  },
+  {
+   "symbol": "STMN.SW",
+   "name": "Straumann"
+  },
+  {
+   "symbol": "STRN.SW",
+   "name": "Schlatter"
+  },
+  {
+   "symbol": "SUN.SW",
+   "name": "Sulzer"
+  },
+  {
+   "symbol": "SUNN.SW",
+   "name": "Sunrise"
+  },
+  {
+   "symbol": "SWON.SW",
+   "name": "SoftwareOne"
+  },
+  {
+   "symbol": "SWTQ.SW",
+   "name": "Schweiter Technologies"
+  },
+  {
+   "symbol": "TECN.SW",
+   "name": "Tecan"
+  },
+  {
+   "symbol": "TEMN.SW",
+   "name": "Temenos"
+  },
+  {
+   "symbol": "TIBN.SW",
+   "name": "Titlis Bergbahnen"
+  },
+  {
+   "symbol": "TKBP.SW",
+   "name": "Thurgauer Kantonalbank"
+  },
+  {
+   "symbol": "TXGN.SW",
+   "name": "TX Group"
+  },
+  {
+   "symbol": "UBSG.SW",
+   "name": "UBS",
+   "sector": "Banque"
+  },
+  {
+   "symbol": "UHR.SW",
+   "name": "Swatch Group (porteur)",
+   "sector": "Horlogerie"
+  },
+  {
+   "symbol": "UHRN.SW",
+   "name": "Swatch Group (nominative)"
+  },
+  {
+   "symbol": "VACN.SW",
+   "name": "VAT Group"
+  },
+  {
+   "symbol": "VAHN.SW",
+   "name": "Vaudoise Assurances"
+  },
+  {
+   "symbol": "VARN.SW",
+   "name": "Varia US Properties"
+  },
+  {
+   "symbol": "VATN.SW",
+   "name": "Valiant"
+  },
+  {
+   "symbol": "VBSN.SW",
+   "name": "IVF Hartmann"
+  },
+  {
+   "symbol": "VETN.SW",
+   "name": "Vetropack"
+  },
+  {
+   "symbol": "VILN.SW",
+   "name": "Villars"
+  },
+  {
+   "symbol": "VLRT.SW",
+   "name": "Valartis"
+  },
+  {
+   "symbol": "VONN.SW",
+   "name": "Vontobel"
+  },
+  {
+   "symbol": "VPBN.SW",
+   "name": "VP Bank"
+  },
+  {
+   "symbol": "VZN.SW",
+   "name": "VZ Holding"
+  },
+  {
+   "symbol": "VZUG.SW",
+   "name": "V-Zug"
+  },
+  {
+   "symbol": "WARN.SW",
+   "name": "Warteck Invest"
+  },
+  {
+   "symbol": "WIHN.SW",
+   "name": "WISeKey"
+  },
+  {
+   "symbol": "WKB.SW",
+   "name": "Walliser Kantonalbank"
+  },
+  {
+   "symbol": "XLS.SW",
+   "name": "Xlife Sciences"
+  },
+  {
+   "symbol": "YPSN.SW",
+   "name": "Ypsomed"
+  },
+  {
+   "symbol": "ZEHN.SW",
+   "name": "Zehnder"
+  },
+  {
+   "symbol": "ZUBN.SW",
+   "name": "Züblin Immobilien"
+  },
+  {
+   "symbol": "ZUGER.SW",
+   "name": "Zuger Kantonalbank"
+  },
+  {
+   "symbol": "ZUGN.SW",
+   "name": "Zug Estates"
+  },
+  {
+   "symbol": "ZURN.SW",
+   "name": "Zurich Insurance",
+   "sector": "Assurance"
+  }
+ ]
+}

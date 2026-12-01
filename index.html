@@ -81,6 +81,7 @@
     <section aria-labelledby="h-up"><h2 class="sh" id="h-up">Plus fortes hausses</h2><ul class="list" id="chUp"></ul></section>
     <section aria-labelledby="h-dn"><h2 class="sh" id="h-dn">Plus fortes baisses</h2><ul class="list" id="chDn"></ul></section>
   </div>
+  <p class="foot" id="chMovNote"></p>
   <section aria-labelledby="h-chn"><h2 class="sh" id="h-chn">L'actu suisse</h2><ul class="list rich" id="chNews"></ul></section>
   <section aria-labelledby="h-chb"><h2 class="sh" id="h-chb">Paris risqués suisses</h2><div class="cards" id="chBets"></div><p class="foot" id="chNote"></p></section>
   <section aria-labelledby="h-chall"><h2 class="sh" id="h-chall">Les grandes valeurs suisses</h2><ul class="list" id="chAll"></ul></section>
@@ -115,14 +116,17 @@
     <div class="center"><button class="link danger" type="button" id="pfReset">Recommencer avec 10 000 CHF</button></div>
   </div>
   <div id="wlPane">
-  <form class="search" id="addForm" autocomplete="off">
+  <article class="card wlsum" id="wlSum"></article>
+  <form class="search mt12" id="addForm" autocomplete="off" role="search">
     <svg aria-hidden="true"><use href="#i-search"/></svg>
-    <label class="sr" for="addSym">Ajouter une action par son symbole</label>
-    <input id="addSym" placeholder="Ajouter un symbole (ex. NESN.SW)" maxlength="16" autocapitalize="characters" enterkeyhint="done">
+    <label class="sr" for="addSym">Rechercher une action par nom ou symbole</label>
+    <input id="addSym" type="search" placeholder="Rechercher une action (Nestlé, VAT, NVDA…)" maxlength="40" enterkeyhint="search" aria-controls="sugg">
   </form>
+  <ul class="list sugg" id="sugg" hidden aria-label="Résultats de recherche"></ul>
   <p class="foot" id="addMsg" role="status"></p>
+  <div class="row-sb wlbar"><h2 class="sh0" id="wlCount"></h2><div class="segc mini" id="wlSort" role="group" aria-label="Trier"><button type="button" data-s="perso">Perso</button><button type="button" data-s="var">Variation</button><button type="button" data-s="nom">Nom</button></div></div>
   <ul class="list" id="wl"></ul>
-  <p class="foot">Les actions de base viennent de <code>config/watchlist.json</code>. Celles que tu ajoutes ici, ou avec « Suivre » sur un pari, restent sur cet appareil.</p>
+  <p class="foot">Les ~200 actions de la bourse suisse sont toutes disponibles dans la recherche, avec leurs cours. Pour une action étrangère, tape son symbole Yahoo (ex. AAPL, RHM.DE). Ta liste est enregistrée sur cet appareil.</p>
   </div>
 </section>
 

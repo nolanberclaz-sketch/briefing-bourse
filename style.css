@@ -226,3 +226,16 @@ body.noscroll{overflow:hidden}
   .grab{display:none}
 }
 @media(prefers-reduced-motion:reduce){.sheet,.sheet-bg{transition:none}}
+
+/* watchlist améliorée */
+.wlsum .bigNum{font-size:30px}
+.bars{display:flex;width:90px;height:8px;border-radius:4px;overflow:hidden;gap:2px;flex:none}
+.bars span{display:block;height:100%}
+.sugg{margin-top:8px}
+.addb{width:32px;height:32px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;font-weight:600;line-height:1;cursor:pointer;flex:none;display:grid;place-items:center}
+.addb.on{background:var(--fill);color:var(--green);font-size:16px}
+.wlbar{padding:22px 4px 10px;flex-wrap:wrap}
+.sh0{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.segc.mini{width:auto;margin:0;max-width:none}
+.segc.mini button{padding:5px 10px;font-size:13px;min-height:30px}
+b.tap{color:var(--blue);font-weight:600}

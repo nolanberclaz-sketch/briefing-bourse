@@ -43,7 +43,8 @@ def collect() -> tuple[dict[str, str], dict[str, str]]:
     for s in load_json(ROOT / "config" / "watchlist.json", {}).get("stocks", []):
         names[s["symbol"]] = s.get("name", s["symbol"])
     ch = load_json(ROOT / "config" / "suisse.json", {})
-    for s in ch.get("stocks", []) + ch.get("fx", []):
+    allch = load_json(ROOT / "config" / "actions-suisses.json", {})
+    for s in ch.get("stocks", []) + ch.get("fx", []) + allch.get("stocks", []):
         names.setdefault(s["symbol"], s.get("name", s["symbol"]))
     first_seen: dict[str, str] = {}
     for p in sorted(BRIEF_DIR.glob("????-??-??.json")):
@@ -118,11 +119,15 @@ def main() -> int:
         if not series:
             missing.append(sym)
             continue
-        currency = None
-        try:
-            currency = yf.Ticker(sym).fast_info.get("currency")
-        except Exception:  # noqa: BLE001 — la devise est un bonus
-            pass
+        # devise : déjà connue, ou franc pour les actions cotées à Zurich, sinon on la demande à Yahoo
+        currency = (old.get("quotes", {}).get(sym) or {}).get("currency")
+        if not currency and (sym.endswith(".SW") or sym.endswith("CHF=X")):
+            currency = "CHF"
+        if not currency:
+            try:
+                currency = yf.Ticker(sym).fast_info.get("currency")
+            except Exception:  # noqa: BLE001 — la devise est un bonus
+                pass
         q = build_quote(names[sym], currency, series)
         if q:
             quotes[sym] = q
@@ -136,7 +141,8 @@ def main() -> int:
         "quotes": quotes,
         "tracking": tracking,
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # JSON compact : ~270 symboles × 3 mois de cours, le fichier doit rester léger pour le téléphone
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(quotes)} cours écrits, {len(tracking)} paris suivis.")
     if missing:
         print("Sans données :", ", ".join(missing), file=sys.stderr)
