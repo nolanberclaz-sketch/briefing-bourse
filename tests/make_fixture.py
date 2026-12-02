@@ -31,6 +31,10 @@ ch = json.loads((SITE / "config/suisse.json").read_text())
 syms = ({s["symbol"]: s["name"] for s in wl} | {x["symbol"]: x["name"] for x in b["bets"]["items"]} | {i["symbol"]: i["name"] for i in b["indices"]}
         | {s["symbol"]: s["name"] for s in ch["stocks"] + ch["fx"]} | {x["symbol"]: x["name"] for x in b["suisse"]["bets"]}
         | {s["symbol"]: s["name"] for s in json.loads((SITE / "config/actions-suisses.json").read_text())["stocks"]})
+tr = json.loads((SITE / "config/tendances.json").read_text())
+for t in tr["trends"]:
+    syms[t["etf"]["symbol"]] = t["etf"]["name"]
+    for x in t["stocks"] + t["swiss"]: syms.setdefault(x, tr["names"].get(x, x))
 quotes, tracking = {}, {}
 for s, n in syms.items():
     p = random.uniform(2000, 25000) if s.startswith("^") else random.uniform(0.8, 1.0) if s.endswith("=X") else random.uniform(5, 300)

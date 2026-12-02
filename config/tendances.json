@@ -1,0 +1,315 @@
+{
+ "_comment": "Grandes tendances d'investissement affichées dans l'onglet Investir > Tendances. L'élan (1 mois / 3 mois) est calculé automatiquement sur le cours de l'ETF de chaque tendance. Les textes décrivent la tendance, pas une recommandation. Mettre à jour quand le contexte change (Claude le fait pendant le briefing du matin via `tendances_notes` dans le briefing).",
+ "trends": [
+  {
+   "id": "ia-puces",
+   "name": "Puces et infrastructure de l'IA",
+   "short": "Puces IA",
+   "risk": 7,
+   "horizon": "3 à 10 ans",
+   "etf": {
+    "symbol": "SMH",
+    "name": "VanEck Semiconductor ETF",
+    "where": "Nasdaq (USD)"
+   },
+   "stocks": [
+    "NVDA",
+    "AMD",
+    "MU",
+    "CBRS"
+   ],
+   "swiss": [
+    "VACN.SW",
+    "COTN.SW"
+   ],
+   "why": "Les géants de la tech dépensent des centaines de milliards par an en data centers pour l'IA. Les fabricants de puces, de mémoire et d'équipements en profitent en premier.",
+   "drivers": "Dépenses IA des géants (Microsoft, Google, Amazon, Meta), nouvelles générations de puces, demande en mémoire.",
+   "dangers": "Valorisations élevées, doutes sur la rentabilité de l'IA, restrictions d'exportation vers la Chine, taux d'intérêt hauts. Novembre 2026 a montré qu'une baisse de 10 % en un mois est possible."
+  },
+  {
+   "id": "electricite-datacenters",
+   "name": "Électricité et refroidissement des data centers",
+   "short": "Énergie de l'IA",
+   "risk": 6,
+   "horizon": "5 à 10 ans",
+   "etf": {
+    "symbol": "GRID",
+    "name": "First Trust Smart Grid Infrastructure ETF",
+    "where": "Nasdaq (USD)"
+   },
+   "stocks": [
+    "VRT",
+    "BE",
+    "OKLO"
+   ],
+   "swiss": [
+    "ABBN.SW",
+    "HUBN.SW",
+    "ACLN.SW"
+   ],
+   "why": "L'IA consomme énormément d'électricité. Il faut des réseaux, des transformateurs, du refroidissement et de nouvelles centrales : les « pelles et pioches » de l'IA, souvent moins chères que les puces.",
+   "drivers": "Construction de data centers, modernisation des réseaux électriques, contrats d'électricité de long terme avec les géants de la tech.",
+   "dangers": "Si les investissements IA ralentissent, ces actions chutent aussi. Retards de chantiers, hausse des coûts."
+  },
+  {
+   "id": "cybersecurite",
+   "name": "Cybersécurité",
+   "short": "Cyber",
+   "risk": 6,
+   "horizon": "3 à 10 ans",
+   "etf": {
+    "symbol": "CIBR",
+    "name": "First Trust Nasdaq Cybersecurity ETF",
+    "where": "Nasdaq (USD)"
+   },
+   "stocks": [
+    "PANW",
+    "CRWD",
+    "NET"
+   ],
+   "swiss": [
+    "WIHN.SW"
+   ],
+   "why": "Plus il y a d'IA et de données en ligne, plus les attaques sont nombreuses et sophistiquées. Les entreprises et les États ne peuvent pas couper ce budget.",
+   "drivers": "Piratages majeurs, nouvelles règles de sécurité, IA utilisée par les attaquants comme par les défenseurs.",
+   "dangers": "Actions souvent chères ; une déception sur les résultats fait vite −15 à −20 % (Rubrik −13,6 % le 1.12 malgré de bons chiffres)."
+  },
+  {
+   "id": "energie-petrole",
+   "name": "Pétrole et énergie traditionnelle",
+   "short": "Pétrole",
+   "risk": 6,
+   "horizon": "1 à 3 ans",
+   "etf": {
+    "symbol": "XLE",
+    "name": "Energy Select Sector SPDR",
+    "where": "NYSE (USD)"
+   },
+   "stocks": [
+    "XOM",
+    "CVX"
+   ],
+   "swiss": [],
+   "why": "Meilleur secteur de 2026 à Wall Street (≈ +37 % depuis janvier fin novembre). Les tensions au Moyen-Orient et dans le détroit d'Ormuz maintiennent le pétrole cher.",
+   "drivers": "Tensions dans le Golfe, décisions de l'OPEP+, dividendes élevés.",
+   "dangers": "Un accord de paix ou une hausse de production peut faire chuter le pétrole très vite (≈ −12 % pour le secteur en novembre)."
+  },
+  {
+   "id": "defensifs",
+   "name": "Valeurs refuges : santé et consommation",
+   "short": "Refuges",
+   "risk": 3,
+   "horizon": "Long terme",
+   "etf": {
+    "symbol": "XLV",
+    "name": "Health Care Select Sector SPDR",
+    "where": "NYSE (USD)"
+   },
+   "stocks": [
+    "LLY",
+    "PG"
+   ],
+   "swiss": [
+    "NESN.SW",
+    "NOVN.SW",
+    "ROP.SW"
+   ],
+   "why": "Quand les taux montent et que la tech tremble, l'argent se réfugie dans les sociétés qui vendent toujours (médicaments, alimentation). Santé ≈ +19 % et consommation de base ≈ +21 % en 2026 à fin novembre.",
+   "drivers": "Incertitude économique, hausses de taux, besoin de dividendes stables.",
+   "dangers": "Monte moins fort que le reste quand le marché repart. Risque politique sur le prix des médicaments aux États-Unis."
+  },
+  {
+   "id": "suisse-qualite",
+   "name": "La bourse suisse « qualité »",
+   "short": "Suisse",
+   "risk": 3,
+   "horizon": "Long terme",
+   "etf": {
+    "symbol": "CSSMI.SW",
+    "name": "iShares SMI ETF",
+    "where": "SIX (CHF)"
+   },
+   "stocks": [],
+   "swiss": [
+    "NESN.SW",
+    "NOVN.SW",
+    "ROP.SW",
+    "UBSG.SW",
+    "ABBN.SW"
+   ],
+   "why": "Le SMI gagne ≈ 13 % en 2026, avec des sociétés mondiales, rentables et versant des dividendes. Pas de risque de change pour un investisseur en francs.",
+   "drivers": "Pharma, assurance, alimentation ; un franc plus faible aide les exportateurs.",
+   "dangers": "Croissance plus lente que la tech ; une hausse du franc pèse sur les résultats ; peu exposé à l'IA."
+  },
+  {
+   "id": "biotech",
+   "name": "Biotech et nouveaux médicaments",
+   "short": "Biotech",
+   "risk": 8,
+   "horizon": "2 à 5 ans",
+   "etf": {
+    "symbol": "XBI",
+    "name": "SPDR S&P Biotech ETF",
+    "where": "NYSE (USD)"
+   },
+   "stocks": [
+    "SMMT",
+    "PRAX",
+    "MLYS"
+   ],
+   "swiss": [
+    "IDIA.SW",
+    "MOLN.SW",
+    "BSLN.SW"
+   ],
+   "why": "Une seule bonne étude clinique peut doubler une action (Summit +92 % le 30.11). Les grands labos rachètent des biotechs pour remplacer leurs médicaments qui perdent leur brevet.",
+   "drivers": "Décisions de la FDA, résultats d'essais, rachats par les grands labos, baisse des taux.",
+   "dangers": "Un échec = −50 % à −80 % en un jour. Les taux hauts pénalisent les biotechs qui brûlent du cash."
+  },
+  {
+   "id": "nucleaire",
+   "name": "Nucléaire et uranium",
+   "short": "Nucléaire",
+   "risk": 8,
+   "horizon": "5 à 15 ans",
+   "etf": {
+    "symbol": "URA",
+    "name": "Global X Uranium ETF",
+    "where": "NYSE (USD)"
+   },
+   "stocks": [
+    "OKLO",
+    "SMR",
+    "UUUU"
+   ],
+   "swiss": [],
+   "why": "L'IA a relancé l'intérêt pour une électricité sans CO₂ disponible 24 h/24. Mais le secteur s'est effondré en 2026 (jusqu'à −74 % pour certaines actions) : un pari « à contre-courant ».",
+   "drivers": "Contrats avec les data centers, soutien politique, prix de l'uranium.",
+   "dangers": "Beaucoup d'entreprises n'ont encore aucun revenu ; projets de plusieurs années, souvent en retard."
+  },
+  {
+   "id": "quantique",
+   "name": "Informatique quantique",
+   "short": "Quantique",
+   "risk": 9,
+   "horizon": "5 à 15 ans",
+   "etf": {
+    "symbol": "QTUM",
+    "name": "Defiance Quantum ETF",
+    "where": "Nasdaq (USD)"
+   },
+   "stocks": [
+    "IONQ",
+    "RGTI"
+   ],
+   "swiss": [],
+   "why": "Une technologie qui pourrait révolutionner la chimie, la finance et la cryptographie. IonQ voit déjà ses revenus exploser (+336 % au 3e trimestre).",
+   "drivers": "Progrès techniques, contrats publics, partenariats avec les géants de la tech.",
+   "dangers": "Usage commercial encore lointain, valorisations délirantes, mouvements de ±15 % par jour (Rigetti −62 % depuis janvier à mi-novembre)."
+  },
+  {
+   "id": "espace",
+   "name": "Espace et satellites",
+   "short": "Espace",
+   "risk": 8,
+   "horizon": "5 à 10 ans",
+   "etf": {
+    "symbol": "UFO",
+    "name": "Procure Space ETF",
+    "where": "Nasdaq (USD)"
+   },
+   "stocks": [
+    "RKLB",
+    "ASTS"
+   ],
+   "swiss": [],
+   "why": "L'entrée en bourse de SpaceX (≈ 1 850 milliards $) a mis le secteur sous les projecteurs : lancements, internet par satellite, défense.",
+   "drivers": "Contrats militaires, constellations de satellites, nouveaux lanceurs (Neutron de Rocket Lab).",
+   "dangers": "Retards techniques, besoin de beaucoup de capitaux, volatilité ≈ 3 fois celle du marché."
+  },
+  {
+   "id": "defense-europe",
+   "name": "Défense européenne",
+   "short": "Défense",
+   "risk": 7,
+   "horizon": "3 à 10 ans",
+   "etf": {
+    "symbol": "ITA",
+    "name": "iShares U.S. Aerospace & Defense ETF",
+    "where": "NYSE (USD)"
+   },
+   "stocks": [
+    "RHM.DE"
+   ],
+   "swiss": [],
+   "why": "L'Europe augmente fortement ses budgets militaires. Après un énorme parcours, le secteur a chuté en 2026 (Rheinmetall ≈ −50 %) : intéressant pour ceux qui parient sur un rebond. L'ETF suivi ici est américain, faute d'ETF européen disponible dans les données.",
+   "drivers": "Budgets OTAN, commandes de munitions et de blindés.",
+   "dangers": "Un accord de paix en Ukraine, des baisses de prévisions (déjà deux chez Rheinmetall)."
+  },
+  {
+   "id": "or",
+   "name": "Or et mines d'or",
+   "short": "Or",
+   "risk": 7,
+   "horizon": "1 à 5 ans",
+   "etf": {
+    "symbol": "GDX",
+    "name": "VanEck Gold Miners ETF",
+    "where": "NYSE (USD)"
+   },
+   "stocks": [],
+   "swiss": [],
+   "why": "L'or a chuté d'environ 35 % depuis son record de janvier (5 595 $). Les mines d'or amplifient les mouvements de l'or, dans les deux sens.",
+   "drivers": "Baisse des taux réels, dollar plus faible, achats des banques centrales, crises.",
+   "dangers": "Tant que les taux restent hauts et le dollar fort, l'or peut continuer de baisser."
+  },
+  {
+   "id": "crypto",
+   "name": "Bitcoin et crypto",
+   "short": "Crypto",
+   "risk": 9,
+   "horizon": "Très spéculatif",
+   "etf": {
+    "symbol": "IBIT",
+    "name": "iShares Bitcoin Trust",
+    "where": "Nasdaq (USD)"
+   },
+   "stocks": [
+    "MSTR"
+   ],
+   "swiss": [
+    "SQN.SW"
+   ],
+   "why": "Le Bitcoin a perdu ≈ 23 % en novembre et tente un rebond autour de 60 000 $. Les ETF Bitcoin ont rendu l'accès plus simple.",
+   "drivers": "Afflux dans les ETF, baisse des taux, adoption par les institutions.",
+   "dangers": "Chutes de 20 à 30 % en un mois fréquentes, piratages (Binance), régulation."
+  }
+ ],
+ "names": {
+  "NVDA": "Nvidia",
+  "AMD": "AMD",
+  "MU": "Micron",
+  "CBRS": "Cerebras",
+  "VRT": "Vertiv",
+  "BE": "Bloom Energy",
+  "OKLO": "Oklo",
+  "PANW": "Palo Alto Networks",
+  "CRWD": "CrowdStrike",
+  "NET": "Cloudflare",
+  "XOM": "ExxonMobil",
+  "CVX": "Chevron",
+  "LLY": "Eli Lilly",
+  "PG": "Procter & Gamble",
+  "SMMT": "Summit Therapeutics",
+  "PRAX": "Praxis Precision",
+  "MLYS": "Mineralys",
+  "SMR": "NuScale",
+  "UUUU": "Energy Fuels",
+  "IONQ": "IonQ",
+  "RGTI": "Rigetti",
+  "RKLB": "Rocket Lab",
+  "ASTS": "AST SpaceMobile",
+  "RHM.DE": "Rheinmetall",
+  "MSTR": "Strategy"
+ }
+}

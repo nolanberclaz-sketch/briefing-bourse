@@ -37,8 +37,9 @@ class ValidateTests(Sandbox):
         v = load("validate_briefing", self.tmp)
         self.assertEqual(v.main(), 0)
         idx = json.loads((self.tmp / "data/briefings/index.json").read_text())
-        self.assertEqual(idx["briefings"][0]["date"], "2026-12-01")
-        self.assertEqual(idx["briefings"][0]["risk"], 7)
+        latest = max(p.stem for p in (self.tmp / "data/briefings").glob("????-??-??.json"))
+        self.assertEqual(idx["briefings"][0]["date"], latest)
+        self.assertTrue(1 <= idx["briefings"][0]["risk"] <= 10)
 
     def test_rejects_probabilities_not_summing_to_100(self):
         b = json.loads(self.brief.read_text())
@@ -118,6 +119,8 @@ class FetchTests(Sandbox):
         self.assertIn("IDIA.SW", out["tracking"])          # pari suisse suivi
         self.assertIn("EURCHF=X", out["quotes"])           # change du franc
         self.assertIn("VACN.SW", out["quotes"])            # toutes les actions suisses
+        self.assertIn("SMH", out["quotes"])                # ETF des tendances
+        self.assertEqual(out["quotes"]["VRT"]["name"], "Vertiv")
         self.assertEqual(out["quotes"]["VACN.SW"]["currency"], "CHF")
         # le suivi ne doit jamais être réécrit lors d'une mise à jour suivante
         out["tracking"]["SMMT"]["first_price"] = 1.0

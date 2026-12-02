@@ -280,3 +280,27 @@ img,svg{-webkit-user-drag:none}
 
 /* fiche : glisser vers le bas */
 .sheet.drag{transition:none}
+
+/* ===== Tendances ===== */
+.segnav{margin:0 0 14px}
+.segnav a{display:grid;place-items:center;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600;min-height:34px;color:var(--label)}
+.segnav a[aria-current=page]{background:light-dark(#fff,#636366);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.mom{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+.mom li{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:15px;border-radius:8px;padding:2px 4px}
+.mom .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.mom .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mbar{position:relative;height:10px;border-radius:5px;background:var(--fill)}
+.mbar i{position:absolute;top:0;bottom:0;border-radius:5px}
+.mbar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ter)}
+@media(prefers-reduced-motion:no-preference){.mbar i{transition:width .7s var(--ease)}}
+.trend{display:grid;gap:12px;align-content:start}
+.trend .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.trend h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.trm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.how{border-top:.5px solid var(--sep);padding-top:10px}
+.etf{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:6px;cursor:pointer;color:var(--label)}
+.etf .px{text-align:right;flex:none}.etf .px b{display:block;font-size:15px}.etf .pill{font-size:13px;min-width:62px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chipbtn{border:0;background:var(--fill);border-radius:99px;padding:6px 11px;font-size:14px;font-weight:500;cursor:pointer;min-height:32px;color:var(--label)}
+.chipbtn span{font-weight:600}
+.trend .tk{font-size:13px;color:var(--sec);margin-top:2px}

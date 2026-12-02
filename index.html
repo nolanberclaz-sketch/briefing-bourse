@@ -93,12 +93,28 @@
 <!-- PARIS -->
 <section class="view" id="v-paris" aria-labelledby="t-paris">
   <header class="lt"><p class="cap">Ça explose ou ça s'effondre</p><h1 id="t-paris">Paris risqués</h1></header>
+  <nav class="segc segnav" aria-label="Investir"><a href="#tendances">Tendances</a><a href="#paris" aria-current="page">Paris risqués</a></nav>
   <p class="intro sec" id="betIntro"></p>
   <div class="seg" id="filters" role="group" aria-label="Filtrer par thème"></div>
   <div class="legend"><span><i style="background:var(--green)"></i>1–4 contenu</span><span><i style="background:var(--orange)"></i>5–7 peut perdre 50 %</span><span><i style="background:var(--red)"></i>8–10 ×3 ou presque zéro</span></div>
   <div class="cards" id="bets"></div>
   <p class="foot" id="betNote"></p>
   <section aria-labelledby="h-track"><h2 class="sh" id="h-track">Depuis qu'on en parle</h2><ul class="list" id="track"></ul><p class="foot" id="trackNote"></p></section>
+</section>
+
+<!-- TENDANCES -->
+<section class="view" id="v-tendances" aria-labelledby="t-tr">
+  <header class="lt"><p class="cap">Où va l'argent</p><h1 id="t-tr">Tendances</h1></header>
+  <nav class="segc segnav" aria-label="Investir"><a href="#tendances" aria-current="page">Tendances</a><a href="#paris">Paris risqués</a></nav>
+  <p class="intro sec">Les grands thèmes dans lesquels les investisseurs placent leur argent, du plus sûr au plus spéculatif. L'élan est calculé chaque jour sur le cours d'un ETF (un panier d'actions) qui représente la tendance.</p>
+  <article class="card">
+    <div class="row-sb"><p class="cap">Élan des tendances</p><div class="segc mini" id="trRange" role="group" aria-label="Période"><button type="button" data-r="1">1 mois</button><button type="button" data-r="3">3 mois</button></div></div>
+    <ul class="mom" id="trMom"></ul>
+    <p class="foot0" id="trMomNote"></p>
+  </article>
+  <div class="seg mt12" id="trFilter" role="group" aria-label="Filtrer par risque"><button type="button" data-f="all" aria-pressed="true">Toutes</button><button type="button" data-f="low">Risque faible</button><button type="button" data-f="mid">Moyen</button><button type="button" data-f="high">Spéculatif</button></div>
+  <div class="cards" id="trCards"></div>
+  <p class="foot">Une tendance qui monte fort peut déjà être chère, et une tendance en chute peut encore baisser. Les ETF permettent d'investir dans tout un thème d'un coup, ce qui est moins risqué qu'une seule action. Information, pas conseil financier.</p>
 </section>
 
 <!-- WATCHLIST -->
@@ -179,7 +195,7 @@
 <nav class="tabbar" aria-label="Navigation">
   <a href="#aujourdhui" data-tab="aujourdhui"><svg><use href="#i-today"/></svg><span>Aujourd'hui</span></a>
   <a href="#suisse" data-tab="suisse"><svg><use href="#i-ch"/></svg><span>Suisse</span></a>
-  <a href="#paris" data-tab="paris"><svg><use href="#i-bolt"/></svg><span>Paris</span></a>
+  <a href="#tendances" data-tab="investir"><svg><use href="#i-bolt"/></svg><span>Investir</span></a>
   <a href="#watchlist" data-tab="watchlist"><svg><use href="#i-star"/></svg><span>Watchlist</span></a>
   <a href="#plus" data-tab="plus"><svg><use href="#i-more"/></svg><span>Plus</span></a>
 </nav>

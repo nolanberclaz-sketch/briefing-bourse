@@ -548,5 +548,14 @@
       }
     ],
     "note": "La Suisse est plus stable que les États-Unis, mais ses petites capitalisations (biotech, semi-conducteurs) peuvent bouger aussi fort que n'importe quelle action américaine."
+  },
+  "tendances_notes": {
+    "ia-puces": "Le 1.12 : AMD +8 %, Micron +6 %, Nvidia +2,7 %. Mais les contrats à terme du Nasdaq reculent ce matin avec le taux à 10 ans au-dessus de 5 %.",
+    "electricite-datacenters": "Le 1.12 : Vertiv +7,5 % et Bloom Energy +20 %, portés par la demande d'électricité des data centers.",
+    "cybersecurite": "Le 1.12 : Rubrik −13,6 % malgré des résultats meilleurs que prévu. Le secteur ne pardonne pas la moindre prévision prudente.",
+    "energie-petrole": "Le 1.12 : Brent +4,8 % à 94,79 $ après des mines touchant trois pétroliers dans le détroit d'Ormuz.",
+    "crypto": "Le 1.12 : Bitcoin remonte vers 60 900 $ (+4,5 %), les mineurs comme American Bitcoin s'envolent (+45 %).",
+    "or": "Le 1.12 : l'or recule encore à 3 628 $ face à un dollar au plus haut depuis mars 2025.",
+    "suisse-qualite": "Le 1.12 : SMI +0,77 % à 14 976 points, +13 % depuis janvier."
   }
 }

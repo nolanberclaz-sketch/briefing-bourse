@@ -22,7 +22,7 @@ const get = async p => {
 let toastT;
 const toast = m => { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); };
 
-const S = {prevPx: {}, offlineHit: false, idx: [], latest: null, b: null, P: {quotes: {}, tracking: {}}, wl: [], ch: {stocks: [], fx: []}, allCh: [], gloss: [], theme: "Tout", edit: false};
+const S = {tr: {trends: [], names: {}}, trRange: 1, trF: "all", prevPx: {}, offlineHit: false, idx: [], latest: null, b: null, P: {quotes: {}, tracking: {}}, wl: [], ch: {stocks: [], fx: []}, allCh: [], gloss: [], theme: "Tout", edit: false};
 const Q = () => S.P.quotes || {};
 const isLatest = () => S.b && S.b.date === S.latest;
 /* un cours n'est « frais » que s'il est aussi récent que le plus récent du groupe */
@@ -181,10 +181,11 @@ function searchIndex() {
   for (const x of S.ch.stocks) add(x.symbol, x.name, x.sector);
   for (const x of S.allCh) add(x.symbol, x.name, x.sector || "Bourse suisse");
   for (const x of allBets()) add(x.symbol, x.name, x.theme);
+  for (const t of S.tr.trends) { add(t.etf.symbol, t.etf.name, "ETF · " + t.short); for (const sym of t.stocks) add(sym, S.tr.names[sym] || sym, t.short); }
   for (const [sym, q] of Object.entries(Q())) if (!sym.startsWith("^") && !sym.endsWith("=X")) add(sym, q.name || sym, "");
   return [...m.values()];
 }
-const nameOf = sym => S.wl.find(x => x.symbol === sym)?.name || S.allCh.find(x => x.symbol === sym)?.name || S.ch.stocks.find(x => x.symbol === sym)?.name || allBets().find(x => x.symbol === sym)?.name || Q()[sym]?.name || sym;
+const nameOf = sym => S.wl.find(x => x.symbol === sym)?.name || S.tr.names[sym] || S.tr.trends.find(t => t.etf.symbol === sym)?.etf.name || S.allCh.find(x => x.symbol === sym)?.name || S.ch.stocks.find(x => x.symbol === sym)?.name || allBets().find(x => x.symbol === sym)?.name || Q()[sym]?.name || sym;
 const WL = {sort: (() => { try { return localStorage.getItem("bb-sort") || "perso"; } catch { return "perso"; } })()};
 function wlSymbols() {
   const hidden = store.get("bb-hidden");
@@ -260,6 +261,55 @@ $("wl").addEventListener("click", e => {
   const b = e.target.closest("[data-rm]"); if (!b) return;
   removeFromWl(b.dataset.rm); toast(nameOf(b.dataset.rm) + " retiré"); renderWatchlist(); renderBets(); renderSuisse();
 });
+
+
+/* ---------- TENDANCES ---------- */
+function perf(sym, months) {
+  const c = Q()[sym]?.closes; if (!c || c.length < 2) return null;
+  const n = months === 1 ? 22 : 63;
+  if (c.length < Math.min(n, 15)) return null;
+  const base = c[Math.max(0, c.length - 1 - n)];
+  return (c.at(-1) / base - 1) * 100;
+}
+function momentum(t) {
+  const m1 = perf(t.etf.symbol, 1), m3 = perf(t.etf.symbol, 3);
+  if (m1 == null) return {label: "Pas encore de données", cls: "c-fl", score: null, m1, m3};
+  const sc = m3 == null ? m1 : 0.6 * m1 + 0.4 * (m3 / 3);
+  const [label, c] = sc > 6 ? ["En forte hausse", "c-up"] : sc > 1.5 ? ["En hausse", "c-up"] : sc > -1.5 ? ["Stable", "c-fl"] : sc > -6 ? ["En baisse", "c-dn"] : ["En forte baisse", "c-dn"];
+  return {label, cls: c, score: sc, m1, m3};
+}
+const riskTxt = r => r <= 4 ? "faible" : r <= 7 ? "moyen" : "spéculatif";
+function chips(list) {
+  return list.map(sym => { const q = Q()[sym]; return `<button class="chipbtn" type="button" data-open="${esc(sym)}">${esc(S.tr.names[sym] || nameOf(sym))}${q?.change_pct != null ? ` <span class="${cls(q.change_pct)}">${pct(q.change_pct)}</span>` : ""}</button>`; }).join("");
+}
+function renderTrends() {
+  const T = S.tr.trends; if (!T.length) return;
+  for (const b of $("trRange").children) b.setAttribute("aria-pressed", +b.dataset.r === S.trRange);
+  const rows = T.map(t => ({t, v: perf(t.etf.symbol, S.trRange)})).filter(r => r.v != null).sort((a, b) => b.v - a.v);
+  const mx = Math.max(2, ...rows.map(r => Math.abs(r.v)));
+  $("trMom").innerHTML = rows.map(r => `<li class="tap" data-open="${esc(r.t.etf.symbol)}"><span class="nm">${esc(r.t.short)}</span><span class="mbar"><i style="${r.v >= 0 ? "left:50%" : "right:50%"};width:${Math.abs(r.v) / mx * 50}%;background:var(${r.v >= 0 ? "--green" : "--red"})"></i></span><span class="v ${cls(r.v)}">${pct(r.v, 1)}</span></li>`).join("")
+    || `<li class="empty">L'élan apparaît après la prochaine mise à jour des cours.</li>`;
+  $("trMomNote").textContent = rows.length ? `Variation de l'ETF de chaque tendance sur ${S.trRange === 1 ? "1 mois" : "3 mois"}. Touche une barre pour voir le graphique.` : "";
+  const notes = S.b.tendances_notes || {};
+  const keep = t => S.trF === "all" || (S.trF === "low" && t.risk <= 4) || (S.trF === "mid" && t.risk >= 5 && t.risk <= 7) || (S.trF === "high" && t.risk >= 8);
+  $("trCards").innerHTML = T.filter(keep).map(t => {
+    const m = momentum(t), q = Q()[t.etf.symbol];
+    return `<article class="card trend" id="tr-${esc(t.id)}">
+      <div class="hd"><div><h3>${esc(t.name)}</h3><div class="tk">Horizon : ${esc(t.horizon)} · risque ${riskTxt(t.risk)}</div></div><div class="rk" style="background:${rcol(t.risk)}" aria-label="Risque ${esc(t.risk)} sur 10">${esc(t.risk)}</div></div>
+      <div class="trm"><span class="chip ${m.cls}">${esc(m.label)}</span><span class="small">1 mois <b class="${cls(m.m1)}">${pct(m.m1, 1)}</b> · 3 mois <b class="${cls(m.m3)}">${pct(m.m3, 1)}</b></span></div>
+      ${notes[t.id] ? `<p class="wnote">${esc(notes[t.id])}</p>` : ""}
+      <p class="small">${esc(t.why)}</p>
+      <div class="ud"><div class="a"><b>Ce qui la pousse</b>${esc(t.drivers)}</div><div class="b"><b>Ce qui peut la casser</b>${esc(t.dangers)}</div></div>
+      <div class="how"><p class="cap">Comment y investir</p>
+        <button class="etf tap" type="button" data-open="${esc(t.etf.symbol)}"><span><b>${esc(t.etf.symbol)}</b> · ${esc(t.etf.name)}<br><span class="sec small">ETF · ${esc(t.etf.where)}</span></span>${q ? `<span class="px"><b>${money(q.last, q.currency)}</b><span class="pill ${cls(q.change_pct)}">${pct(q.change_pct)}</span></span>` : ""}</button>
+        ${t.stocks.length ? `<p class="sec small mt4">Actions liées</p><div class="chips">${chips(t.stocks)}</div>` : ""}
+        ${t.swiss.length ? `<p class="sec small mt4">Côté suisse</p><div class="chips">${chips(t.swiss)}</div>` : ""}
+      </div></article>`;
+  }).join("");
+}
+$("trRange").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.trRange = +b.dataset.r; renderTrends(); });
+$("trFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.trF = b.dataset.f; for (const x of $("trFilter").children) x.setAttribute("aria-pressed", x === b); renderTrends(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openSheet(b.dataset.open, b); });
 
 /* ---------- SECTEURS ---------- */
 function renderSectors() {
@@ -375,9 +425,10 @@ function lineChart(svg, c) {
 }
 function fillSheet() {
   const sym = SH.sym, q = Q()[sym], bet = allBets().find(b => b.symbol === sym);
-  const name = bet?.name || S.wl.find(x => x.symbol === sym)?.name || S.ch.stocks.find(x => x.symbol === sym)?.name || S.ch.fx.find(x => x.symbol === sym)?.short || q?.name || sym;
+  const trEtf = S.tr.trends.find(t => t.etf.symbol === sym);
+  const name = bet?.name || trEtf?.etf.name || S.tr.names[sym] || S.wl.find(x => x.symbol === sym)?.name || S.ch.stocks.find(x => x.symbol === sym)?.name || S.ch.fx.find(x => x.symbol === sym)?.short || q?.name || sym;
   $("shName").textContent = name;
-  $("shSym").textContent = sym + (bet ? ` · ${bet.exchange} · ${bet.theme}` : "") + (q?.date ? ` · cours du ${dShort(q.date)}` : "");
+  $("shSym").textContent = sym + (bet ? ` · ${bet.exchange} · ${bet.theme}` : trEtf ? ` · ETF « ${trEtf.short} » · ${trEtf.etf.where}` : "") + (q?.date ? ` · cours du ${dShort(q.date)}` : "");
   $("shPx").textContent = q ? money(q.last, q.currency) : "—";
   $("shCh").className = "pill " + cls(q?.change_pct); $("shCh").textContent = pct(q?.change_pct);
   for (const b of $("shRange").children) b.setAttribute("aria-pressed", +b.dataset.r === SH.range);
@@ -556,13 +607,14 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 
 /* ---------- NAVIGATION ---------- */
-const views = ["aujourdhui", "suisse", "paris", "watchlist", "plus", "secteurs", "historique", "lexique"];
-const tabOf = v => ["secteurs", "historique", "lexique"].includes(v) ? "plus" : v;
+const views = ["aujourdhui", "suisse", "tendances", "paris", "watchlist", "plus", "secteurs", "historique", "lexique"];
+const tabOf = v => ["secteurs", "historique", "lexique"].includes(v) ? "plus" : ["tendances", "paris"].includes(v) ? "investir" : v;
 function route() {
   const h = location.hash.slice(1), v = views.includes(h) ? h : "aujourdhui";
   for (const x of views) $("v-" + x).classList.toggle("on", x === v);
   for (const a of document.querySelectorAll(".tabbar a")) a.dataset.tab === tabOf(v) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   watchTitle(v);
+  if (v === "tendances" || v === "paris") { const tab = document.querySelector('.tabbar a[data-tab="investir"]'); if (tab) tab.setAttribute("href", "#" + v); }
   if (v === "historique") drawRisk();
   if (v === "suisse") drawSmi();
   if (v !== "watchlist" && S.edit) { S.edit = false; renderWatchlist(); }
@@ -572,19 +624,20 @@ async function openDate(date) {
   try { S.b = await get(`data/briefings/${date}.json`); renderAll(); location.hash = "aujourdhui"; route(); window.scrollTo(0, 0); }
   catch { toast("Impossible de charger ce briefing."); }
 }
-function renderAll() { renderToday(); renderSuisse(); renderBets(); renderWatchlist(); renderPf(); renderSectors(); renderHistory(); if (SH.sym) fillSheet(); }
+function renderAll() { renderToday(); renderSuisse(); renderTrends(); renderBets(); renderWatchlist(); renderPf(); renderSectors(); renderHistory(); if (SH.sym) fillSheet(); }
 
 async function boot() {
   try {
-    const [idx, P, wl, ch, gloss, all] = await Promise.all([
+    const [idx, P, wl, ch, gloss, all, tr] = await Promise.all([
       get("data/briefings/index.json"),
       get("data/prices.json").catch(() => ({quotes: {}, tracking: {}})),
       get("config/watchlist.json").catch(() => ({stocks: []})),
       get("config/suisse.json").catch(() => ({stocks: [], fx: []})),
       get("data/glossary.json").catch(() => []),
-      get("config/actions-suisses.json").catch(() => ({stocks: []}))
+      get("config/actions-suisses.json").catch(() => ({stocks: []})),
+      get("config/tendances.json").catch(() => ({trends: [], names: {}}))
     ]);
-    S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss; S.allCh = all.stocks || [];
+    S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss; S.allCh = all.stocks || []; S.tr = {trends: tr.trends || [], names: tr.names || {}};
     S.b = await get(`data/briefings/${S.latest}.json`);
     renderAll(); renderGloss(); route(); S.loadedAt = Date.now(); showOffline(); renderMarkets();
   } catch (err) {

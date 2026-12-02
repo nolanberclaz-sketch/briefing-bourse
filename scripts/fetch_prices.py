@@ -44,6 +44,11 @@ def collect() -> tuple[dict[str, str], dict[str, str]]:
         names[s["symbol"]] = s.get("name", s["symbol"])
     ch = load_json(ROOT / "config" / "suisse.json", {})
     allch = load_json(ROOT / "config" / "actions-suisses.json", {})
+    tr = load_json(ROOT / "config" / "tendances.json", {})
+    for t in tr.get("trends", []):
+        names.setdefault(t["etf"]["symbol"], t["etf"]["name"])
+        for sym in t.get("stocks", []) + t.get("swiss", []):
+            names.setdefault(sym, tr.get("names", {}).get(sym, sym))
     for s in ch.get("stocks", []) + ch.get("fx", []) + allch.get("stocks", []):
         names.setdefault(s["symbol"], s.get("name", s["symbol"]))
     first_seen: dict[str, str] = {}

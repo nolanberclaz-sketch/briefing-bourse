@@ -4,7 +4,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
 
 ## Structure
 
-- `index.html`, `style.css`, `app.js` : l'app, design inspiré des apps Apple (police système, listes groupées, barre d'onglets en bas, mode sombre). Onglets : Aujourd'hui, Suisse, Paris, Watchlist (+ Portefeuille fictif 10 000 CHF, stocké sur l'appareil), Plus (→ Secteurs, Historique, Lexique). Toucher une action ouvre sa fiche (graphique 1/3 mois, achat fictif, suivre). Les cours se rechargent quand l'app revient au premier plan. Garder ce style pour toute modification.
+- `index.html`, `style.css`, `app.js` : l'app, design inspiré des apps Apple (police système, listes groupées, barre d'onglets en bas, mode sombre). Onglets : Aujourd'hui, Suisse, Investir (Tendances | Paris risqués), Watchlist (+ Portefeuille fictif 10 000 CHF, stocké sur l'appareil), Plus (→ Secteurs, Historique, Lexique). Toucher une action ouvre sa fiche (graphique 1/3 mois, achat fictif, suivre). Les cours se rechargent quand l'app revient au premier plan. Garder ce style pour toute modification.
 - `sw.js` : service worker (démarrage instantané, hors ligne, mises à jour auto). **À chaque modification de l'app (HTML/CSS/JS), incrémenter `VERSION` dans `sw.js`**, sinon les téléphones gardent l'ancienne version.
 - `data/briefings/AAAA-MM-JJ.json` : un briefing par jour. **Ne jamais modifier ceux des jours passés**, ils forment l'historique.
 - `data/briefings/index.json` : généré par `scripts/validate_briefing.py`, ne pas éditer à la main.
@@ -12,6 +12,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
 - `config/watchlist.json` : la watchlist de base (symboles Yahoo Finance : `NESN.SW`, `RHM.DE`, `AAPL`…).
 - `config/actions-suisses.json` : les ~205 actions du SPI (toute la bourse suisse), cherchables par nom dans la watchlist ; leurs cours sont récupérés et l'onglet Suisse en tire les plus fortes hausses/baisses.
 - `config/suisse.json` : grandes valeurs suisses et paires de change du franc suivies dans l'onglet Suisse (hausses/baisses calculées automatiquement).
+- `config/tendances.json` : les grandes tendances d'investissement (onglet Investir > Tendances) avec ETF, actions liées (dont suisses), risque, horizon. L'élan 1/3 mois est calculé sur le cours de l'ETF. À mettre à jour quand le contexte d'une tendance change vraiment.
 - `data/glossary.json` : le lexique pour débutant.
 
 ## Rédiger le briefing du jour
@@ -24,6 +25,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
    - `trend` vaut `up`, `dn` ou `fl`.
    - `bets.items[]` : `symbol` = symbole Yahoo exact (sinon pas de cours), `risk` entier 1–10, `fact` chiffré et daté, `upside` et `downside` concrets. Garde un pari tant que son histoire est d'actualité ; remplace les autres ; ajoute les grosses surprises du jour.
    - `suisse` : `intro`, `bns` {`rate`, `next`, `text`}, `fx_note`, `news[]`, `bets[]` (même format que `bets.items`, symboles jamais en double avec les paris généraux), `note`.
+   - `tendances_notes` : {id de tendance → 1 phrase datée sur ce qui a bougé la veille}, seulement pour les tendances concernées par l'actu (ids dans `config/tendances.json`).
    - `watchlist_notes` : seulement pour les actions de la watchlist dont il y a vraiment une nouvelle.
    - Aucun chiffre inventé : si une donnée manque, dis-le dans la note correspondante.
 3. `python3 scripts/validate_briefing.py` doit afficher `OK`. Corrige jusqu'à ce que ce soit le cas.
