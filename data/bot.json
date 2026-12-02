@@ -113,7 +113,7 @@
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-02",
+ "last_run": null,
  "analysis": {
   "d": "2026-12-02",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
