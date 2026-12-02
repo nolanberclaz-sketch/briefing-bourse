@@ -6,7 +6,7 @@
   "PRAX": {
    "qty": 6.057352,
    "entry": 389.36,
-   "peak": 389.36,
+   "peak": 401.71,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "USD"
@@ -14,7 +14,7 @@
   "MED.SW": {
    "qty": 16.750419,
    "entry": 119.4,
-   "peak": 119.4,
+   "peak": 119.8,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "CHF"
@@ -30,7 +30,7 @@
   "TECN.SW": {
    "qty": 8.019246,
    "entry": 249.4,
-   "peak": 249.4,
+   "peak": 251.4,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "CHF"
@@ -104,77 +104,77 @@
  "history": [
   {
    "d": "2026-12-02",
-   "v": 9980.04,
-   "smi": 14996.71,
-   "spx": 7404.2002
+   "v": 10048.65,
+   "smi": 15157.2197,
+   "spx": 7401.2598
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": null,
+ "last_run": "2026-12-02",
  "analysis": {
   "d": "2026-12-02",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
-  "breadth": 47,
+  "breadth": 49,
   "radar": [
    {
-    "sym": "BARN.SW",
-    "name": "Barry Callebaut",
-    "r21": 5.3,
-    "r63": 16.3,
-    "vol": 1.9
+    "sym": "LAND.SW",
+    "name": "Landis+Gyr",
+    "r21": 2.8,
+    "r63": 30.6,
+    "vol": 2.2
+   },
+   {
+    "sym": "BION.SW",
+    "name": "BB Biotech",
+    "r21": 16.5,
+    "r63": 9.1,
+    "vol": 1.7
    },
    {
     "sym": "YPSN.SW",
     "name": "Ypsomed",
-    "r21": 9.9,
-    "r63": 9.1,
+    "r21": 12.0,
+    "r63": 11.3,
     "vol": 2.1
    },
    {
     "sym": "ALC.SW",
     "name": "Alcon",
-    "r21": 7.6,
-    "r63": 12.4,
-    "vol": 1.5
+    "r21": 8.9,
+    "r63": 13.7,
+    "vol": 1.6
+   },
+   {
+    "sym": "BARN.SW",
+    "name": "Barry Callebaut",
+    "r21": 6.3,
+    "r63": 17.4,
+    "vol": 1.9
    },
    {
     "sym": "DSFIR.SW",
     "name": "DSM-Firmenich",
-    "r21": 4.2,
-    "r63": 15.2,
+    "r21": 5.6,
+    "r63": 16.7,
     "vol": 1.7
    },
    {
-    "sym": "SUN.SW",
-    "name": "Sulzer",
-    "r21": 1.6,
-    "r63": 17.8,
-    "vol": 1.6
+    "sym": "GALD.SW",
+    "name": "Galderma",
+    "r21": 1.9,
+    "r63": 21.4,
+    "vol": 1.5
    },
    {
-    "sym": "DESN.SW",
-    "name": "Dottikon ES",
-    "r21": 5.5,
-    "r63": 12.0,
-    "vol": 2.6
-   },
-   {
-    "sym": "GF.SW",
-    "name": "Georg Fischer",
-    "r21": 6.4,
-    "r63": 8.8,
+    "sym": "SDZ.SW",
+    "name": "Sandoz",
+    "r21": 0.7,
+    "r63": 21.9,
     "vol": 1.7
-   },
-   {
-    "sym": "IMPN.SW",
-    "name": "Implenia",
-    "r21": 4.5,
-    "r63": 10.2,
-    "vol": 2.2
    }
   ]
  },
