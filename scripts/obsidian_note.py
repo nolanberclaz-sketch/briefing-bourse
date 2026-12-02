@@ -4,7 +4,8 @@
     python3 scripts/obsidian_note.py <dossier du coffre>
 
 Écrit <coffre>/Perso/Bourse/Briefings/AAAA-MM-JJ.md pour chaque briefing de data/briefings/
-(ne réécrit que si le contenu change) et met à jour la note d'accueil <coffre>/Perso/Bourse/Bourse.md.
+(ne réécrit que si le contenu change), met à jour la note d'accueil <coffre>/Perso/Bourse/Bourse.md
+et l'état des deux bots fictifs dans <coffre>/Perso/Bourse/Bots de trading.md.
 """
 from __future__ import annotations
 
@@ -29,6 +30,10 @@ def date_fr(iso: str) -> str:
 def pct(v: float) -> str:
     s = f"{abs(v):.2f}".replace(".", ",")
     return ("+" if v >= 0 else "−") + s + " %"
+
+
+def chf(v: float) -> str:
+    return f"{v:,.2f}".replace(",", "'") + " CHF"
 
 
 def cell(s: str) -> str:
@@ -106,6 +111,39 @@ def note(b: dict, trends: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def bots_note() -> str | None:
+    L = ["---", "tags: [bourse, bot]", "---", "# Bots de trading (argent fictif)", "",
+         f"Deux bots qui suivent la tendance avec 10 000 CHF fictifs chacun. Mis à jour automatiquement. App : [onglet Bot]({APP}#bot)", ""]
+    found = False
+    for f, emo in (("bot.json", "🔥"), ("bot-prudent.json", "🛡️")):
+        p = ROOT / "data" / f
+        if not p.exists():
+            continue
+        found = True
+        b = json.loads(p.read_text(encoding="utf-8"))
+        h = b["history"][-1]
+        perf = (h["v"] / b["start"] - 1) * 100
+        L += [f"## {emo} {b.get('style', f)}", "",
+              f"**Valeur : {chf(h['v'])} ({pct(perf)})** au {date_fr(h['d'])} · départ le {date_fr(b['created'])} · liquidités {chf(b['cash'])}", ""]
+        if b.get("analysis", {}).get("regime"):
+            L += [f"> {b['analysis']['regime']}", ""]
+        L += ["**Positions**", ""]
+        if b["positions"]:
+            L += ["| Action | Achat | Le | Investi |", "| --- | ---: | --- | ---: |"]
+            names = {t["sym"]: t["name"] for t in b["trades"]}
+            for sym, x in b["positions"].items():
+                L.append(f"| {cell(names.get(sym, sym))} ({sym}) | {x['entry']} {x['ccy']} | {x['d']} | {x['cost']:.0f} CHF |")
+        else:
+            L.append("100 % en cash.")
+        L += ["", "**Derniers ordres**", ""]
+        for t in b["trades"][-8:][::-1]:
+            res = f" ({pct(t['pnl'])})" if "pnl" in t else ""
+            L.append(f"- {t['d']} · {'Achat' if t['side'] == 'buy' else 'Vente'} {t['name']}{res} : {t['why']}")
+        L += ["", "**Règles**", ""] + [f"- **{r[0]}** : {r[1]}" for r in b.get("rules", [])] + [""]
+    L.append("*Tout est fictif : aucun ordre réel, pas un conseil financier.*")
+    return "\n".join(L) + "\n" if found else None
+
+
 HUB_START, HUB_END = "<!-- briefings:debut -->", "<!-- briefings:fin -->"
 
 
@@ -116,7 +154,7 @@ def hub(existing: str | None, dates: list[str], risks: dict) -> str:
         return re.sub(re.escape(HUB_START) + r".*?" + re.escape(HUB_END), lambda _: block, existing, flags=re.S)
     return (
         "---\ntags: [bourse]\n---\n# Bourse\n\n"
-        f"Mon briefing bourse du matin, ajouté automatiquement chaque jour ouvrable. App : [Briefing Bourse]({APP})\n\n"
+        f"Mon briefing bourse du matin, ajouté automatiquement chaque jour ouvrable. App : [Briefing Bourse]({APP}). Mes bots fictifs : [[Bots de trading]]\n\n"
         "Tu peux écrire tes propres notes ici (idées d'investissement, actions à surveiller) : Claude ne modifie que la liste ci-dessous.\n\n"
         "## Briefings\n" + block + "\n"
     )
@@ -139,6 +177,9 @@ def main() -> int:
             target.write_text(md, encoding="utf-8"); written += 1
     h = vault / "Perso" / "Bourse" / "Bourse.md"
     h.write_text(hub(h.read_text(encoding="utf-8") if h.exists() else None, sorted(dates, reverse=True), risks), encoding="utf-8")
+    bn = bots_note()
+    if bn:
+        (vault / "Perso" / "Bourse" / "Bots de trading.md").write_text(bn, encoding="utf-8")
     print(f"{written} note(s) écrite(s), {len(dates)} briefing(s) dans {out}")
     return 0
 

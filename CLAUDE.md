@@ -31,7 +31,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
    - Aucun chiffre inventé : si une donnée manque, dis-le dans la note correspondante.
 3. `python3 scripts/validate_briefing.py` doit afficher `OK`. Corrige jusqu'à ce que ce soit le cas.
 4. Commit (`Briefing du AAAA-MM-JJ`) et push sur `main`. L'Action met les cours à jour et GitHub Pages republie le site.
-5. **Obsidian** : le coffre « Cerveau » de Nolan est le dépôt privé `nolanberclaz-sketch/obsidian-vault` (cloné dans `/home/claude/obsidian-vault`, sinon `add_repo` puis clone). `git pull`, puis `python3 scripts/obsidian_note.py /home/claude/obsidian-vault` (écrit `Perso/Bourse/Briefings/AAAA-MM-JJ.md` et met à jour `Perso/Bourse/Bourse.md`), commit (`Briefing du AAAA-MM-JJ`) et push. Ne touche à rien d'autre dans le coffre : `École/` (une sous-dossier par matière) et `Perso/` sont les notes de Nolan.
+5. **Obsidian** : le coffre « Cerveau » de Nolan est le dépôt privé `nolanberclaz-sketch/obsidian-vault` (cloné dans `/home/claude/obsidian-vault`, sinon `add_repo` puis clone). `git pull`, puis `python3 scripts/obsidian_note.py /home/claude/obsidian-vault` (écrit `Perso/Bourse/Briefings/AAAA-MM-JJ.md`, met à jour `Perso/Bourse/Bourse.md` et `Perso/Bourse/Bots de trading.md`), commit (`Briefing du AAAA-MM-JJ`) et push. Ne touche à rien d'autre dans le coffre sauf demande ; son rangement est décrit dans le `CLAUDE.md` du coffre.
 
 ## Modifier la watchlist
 
