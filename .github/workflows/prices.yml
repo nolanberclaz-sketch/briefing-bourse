@@ -8,6 +8,7 @@ on:
   push:
     paths-ignore:
       - "data/prices.json"
+      - "data/bot.json"
       - "icon-*.png"
   workflow_dispatch:
 
@@ -29,11 +30,13 @@ jobs:
       - run: pip install yfinance
       - run: python scripts/validate_briefing.py
       - run: python scripts/fetch_prices.py
+      # bot fictif : décide une fois par jour, après la clôture de Wall Street
+      - run: python scripts/bot.py
       - name: Enregistrer les cours
         run: |
           git config user.name "briefing-bot"
           git config user.email "briefing-bot@users.noreply.github.com"
-          git add data/prices.json data/briefings/index.json
+          git add data/prices.json data/briefings/index.json data/bot.json
           if git diff --cached --quiet; then echo "Rien de neuf"; exit 0; fi
           git commit -m "Cours mis à jour"
           git pull --rebase

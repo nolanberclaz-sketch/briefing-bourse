@@ -93,7 +93,7 @@
 <!-- PARIS -->
 <section class="view" id="v-paris" aria-labelledby="t-paris">
   <header class="lt"><p class="cap">Ça explose ou ça s'effondre</p><h1 id="t-paris">Paris risqués</h1></header>
-  <nav class="segc segnav" aria-label="Investir"><a href="#tendances">Tendances</a><a href="#paris" aria-current="page">Paris risqués</a></nav>
+  <nav class="segc segnav seg3" aria-label="Investir"><a href="#tendances">Tendances</a><a href="#paris" aria-current="page">Paris risqués</a><a href="#bot">Bot</a></nav>
   <p class="intro sec" id="betIntro"></p>
   <div class="seg" id="filters" role="group" aria-label="Filtrer par thème"></div>
   <div class="legend"><span><i style="background:var(--green)"></i>1–4 contenu</span><span><i style="background:var(--orange)"></i>5–7 peut perdre 50 %</span><span><i style="background:var(--red)"></i>8–10 ×3 ou presque zéro</span></div>
@@ -105,7 +105,7 @@
 <!-- TENDANCES -->
 <section class="view" id="v-tendances" aria-labelledby="t-tr">
   <header class="lt"><p class="cap">Où va l'argent</p><h1 id="t-tr">Tendances</h1></header>
-  <nav class="segc segnav" aria-label="Investir"><a href="#tendances" aria-current="page">Tendances</a><a href="#paris">Paris risqués</a></nav>
+  <nav class="segc segnav seg3" aria-label="Investir"><a href="#tendances" aria-current="page">Tendances</a><a href="#paris">Paris risqués</a><a href="#bot">Bot</a></nav>
   <p class="intro sec">Les grands thèmes dans lesquels les investisseurs placent leur argent, du plus sûr au plus spéculatif. L'élan est calculé chaque jour sur le cours d'un ETF (un panier d'actions) qui représente la tendance.</p>
   <article class="card">
     <div class="row-sb"><p class="cap">Élan des tendances</p><div class="segc mini" id="trRange" role="group" aria-label="Période"><button type="button" data-r="1">1 mois</button><button type="button" data-r="3">3 mois</button></div></div>
@@ -115,6 +115,41 @@
   <div class="seg mt12" id="trFilter" role="group" aria-label="Filtrer par risque"><button type="button" data-f="all" aria-pressed="true">Toutes</button><button type="button" data-f="low">Risque faible</button><button type="button" data-f="mid">Moyen</button><button type="button" data-f="high">Spéculatif</button></div>
   <div class="cards" id="trCards"></div>
   <p class="foot">Une tendance qui monte fort peut déjà être chère, et une tendance en chute peut encore baisser. Les ETF permettent d'investir dans tout un thème d'un coup, ce qui est moins risqué qu'une seule action. Information, pas conseil financier.</p>
+</section>
+
+<!-- BOT -->
+<section class="view" id="v-bot" aria-labelledby="t-bot">
+  <header class="lt"><p class="cap">Argent fictif · agressif et tendance</p><h1 id="t-bot">Bot de trading</h1></header>
+  <nav class="segc segnav seg3" aria-label="Investir"><a href="#tendances">Tendances</a><a href="#paris">Paris risqués</a><a href="#bot" aria-current="page">Bot</a></nav>
+  <article class="card pf">
+    <p class="cap">Valeur du bot · départ 10 000 CHF</p>
+    <div class="row-sb"><p class="bigNum" id="botTotal"></p><span class="pill" id="botPnl"></span></div>
+    <div class="vs" id="botVs"></div>
+    <svg class="chart botc" id="botChart" role="img" aria-label="Évolution du bot comparée au SMI et au S&amp;P 500"></svg>
+    <div class="legend l0"><span><i style="background:var(--blue)"></i>Bot</span><span><i style="background:var(--red)"></i>SMI</span><span><i style="background:var(--sec)"></i>S&amp;P 500</span></div>
+    <p class="sec small" id="botSub"></p>
+  </article>
+  <article class="card mt12">
+    <p class="cap">Lecture du marché par le bot</p>
+    <p class="small mt4" id="botRegime"></p>
+  </article>
+  <h2 class="sh">Positions</h2>
+  <ul class="list" id="botPos"></ul>
+  <h2 class="sh">Derniers ordres</h2>
+  <ul class="list" id="botLog"></ul>
+  <h2 class="sh">Radar : achats possibles</h2>
+  <ul class="list" id="botRadar"></ul>
+  <p class="foot">Actions en tendance haussière qui passent tous les filtres, classées par force. Le bot achète les premières dès qu'une place se libère.</p>
+  <h2 class="sh">Les règles du bot</h2>
+  <ul class="list rules">
+    <li><div class="nm grow"><div class="strong">Quand il décide</div><div class="sec small">Une fois par jour ouvrable, vers 22 h, après la clôture de Wall Street. Il ne regarde que les chiffres, jamais les news.</div></div></li>
+    <li><div class="nm grow"><div class="strong">Ce qu'il achète</div><div class="sec small">Paris risqués, actions des tendances, toute la bourse suisse. Seulement si le cours est au-dessus de ses moyennes 20 et 50 jours, en hausse sur 1 et 3 mois, et bouge d'au moins 1,5 % par jour (style agressif).</div></div></li>
+    <li><div class="nm grow"><div class="strong">Combien</div><div class="sec small">5 positions au plus, environ 20 % de l'argent chacune. Jamais deux titres de la même entreprise.</div></div></li>
+    <li><div class="nm grow"><div class="strong">Quand il vend</div><div class="sec small">Stop-loss à −15 % sous le prix d'achat, stop suiveur à −20 % sous le plus haut atteint, ou tendance cassée (cours 3 % sous sa moyenne 20 jours).</div></div></li>
+    <li><div class="nm grow"><div class="strong">Marché dangereux</div><div class="sec small">Si le S&amp;P 500 et le SMI sont tous les deux sous leur moyenne 50 jours, il n'achète plus rien et garde le cash.</div></div></li>
+    <li><div class="nm grow"><div class="strong">Frais</div><div class="sec small">0,2 % par ordre, comme chez un courtier en ligne.</div></div></li>
+  </ul>
+  <p class="foot">Un bot qui suit la tendance gagne gros quand le marché monte longtemps et perd souvent quand il zigzague. Laisse-le tourner plusieurs semaines avant de juger. Tout est fictif : ce n'est pas un conseil financier et aucun ordre réel n'est passé.</p>
 </section>
 
 <!-- WATCHLIST -->

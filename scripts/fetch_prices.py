@@ -51,6 +51,8 @@ def collect() -> tuple[dict[str, str], dict[str, str]]:
             names.setdefault(sym, tr.get("names", {}).get(sym, sym))
     for s in ch.get("stocks", []) + ch.get("fx", []) + allch.get("stocks", []):
         names.setdefault(s["symbol"], s.get("name", s["symbol"]))
+    for sym, pos in load_json(ROOT / "data" / "bot.json", {}).get("positions", {}).items():
+        names.setdefault(sym, sym)  # actions détenues par le bot fictif : toujours suivies
     first_seen: dict[str, str] = {}
     for p in sorted(BRIEF_DIR.glob("????-??-??.json")):
         b = load_json(p, {})

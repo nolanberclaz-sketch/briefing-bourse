@@ -1,0 +1,181 @@
+{
+ "start": 10000.0,
+ "created": "2026-12-02",
+ "cash": 0.0,
+ "positions": {
+  "PRAX": {
+   "qty": 6.057352,
+   "entry": 389.36,
+   "peak": 389.36,
+   "d": "2026-12-02",
+   "cost": 2000.0,
+   "ccy": "USD"
+  },
+  "MED.SW": {
+   "qty": 16.750419,
+   "entry": 119.4,
+   "peak": 119.4,
+   "d": "2026-12-02",
+   "cost": 2000.0,
+   "ccy": "CHF"
+  },
+  "UHR.SW": {
+   "qty": 9.328358,
+   "entry": 214.4,
+   "peak": 214.4,
+   "d": "2026-12-02",
+   "cost": 2000.0,
+   "ccy": "CHF"
+  },
+  "TECN.SW": {
+   "qty": 8.019246,
+   "entry": 249.4,
+   "peak": 249.4,
+   "d": "2026-12-02",
+   "cost": 2000.0,
+   "ccy": "CHF"
+  },
+  "RSGN.SW": {
+   "qty": 93.046989,
+   "entry": 21.28,
+   "peak": 21.28,
+   "d": "2026-12-02",
+   "cost": 1980.04,
+   "ccy": "CHF"
+  }
+ },
+ "trades": [
+  {
+   "d": "2026-12-02",
+   "side": "buy",
+   "sym": "PRAX",
+   "name": "Praxis Precision",
+   "qty": 6.057352,
+   "price": 389.36,
+   "ccy": "USD",
+   "chf": 2000.0,
+   "why": "Tendance forte : +36,2 % sur 1 mois, +10,2 % sur 3 mois, au-dessus de ses moyennes 20 et 50 jours, bouge de 6,0 % par jour en moyenne. C'est un pari risqué du briefing."
+  },
+  {
+   "d": "2026-12-02",
+   "side": "buy",
+   "sym": "MED.SW",
+   "name": "Medartis",
+   "qty": 16.750419,
+   "price": 119.4,
+   "ccy": "CHF",
+   "chf": 2000.0,
+   "why": "Tendance forte : +12,0 % sur 1 mois, +35,5 % sur 3 mois, au-dessus de ses moyennes 20 et 50 jours, bouge de 1,7 % par jour en moyenne."
+  },
+  {
+   "d": "2026-12-02",
+   "side": "buy",
+   "sym": "UHR.SW",
+   "name": "Swatch Group (porteur)",
+   "qty": 9.328358,
+   "price": 214.4,
+   "ccy": "CHF",
+   "chf": 2000.0,
+   "why": "Tendance forte : +17,7 % sur 1 mois, +15,8 % sur 3 mois, au-dessus de ses moyennes 20 et 50 jours, bouge de 2,2 % par jour en moyenne."
+  },
+  {
+   "d": "2026-12-02",
+   "side": "buy",
+   "sym": "TECN.SW",
+   "name": "Tecan",
+   "qty": 8.019246,
+   "price": 249.4,
+   "ccy": "CHF",
+   "chf": 2000.0,
+   "why": "Tendance forte : +1,1 % sur 1 mois, +28,0 % sur 3 mois, au-dessus de ses moyennes 20 et 50 jours, bouge de 2,8 % par jour en moyenne."
+  },
+  {
+   "d": "2026-12-02",
+   "side": "buy",
+   "sym": "RSGN.SW",
+   "name": "R&S Group",
+   "qty": 93.046989,
+   "price": 21.28,
+   "ccy": "CHF",
+   "chf": 1980.04,
+   "why": "Tendance forte : +9,3 % sur 1 mois, +13,2 % sur 3 mois, au-dessus de ses moyennes 20 et 50 jours, bouge de 3,5 % par jour en moyenne."
+  }
+ ],
+ "history": [
+  {
+   "d": "2026-12-02",
+   "v": 9980.04,
+   "smi": 14996.71,
+   "spx": 7404.2002
+  }
+ ],
+ "bench0": {
+  "^SSMI": 14996.71,
+  "^GSPC": 7404.2002
+ },
+ "last_run": "2026-12-02",
+ "analysis": {
+  "d": "2026-12-02",
+  "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
+  "can_buy": true,
+  "breadth": 47,
+  "radar": [
+   {
+    "sym": "PRAX",
+    "name": "Praxis Precision",
+    "r21": 36.2,
+    "r63": 10.2,
+    "vol": 6.0
+   },
+   {
+    "sym": "MED.SW",
+    "name": "Medartis",
+    "r21": 12.0,
+    "r63": 35.5,
+    "vol": 1.7
+   },
+   {
+    "sym": "UHR.SW",
+    "name": "Swatch Group (porteur)",
+    "r21": 17.7,
+    "r63": 15.8,
+    "vol": 2.2
+   },
+   {
+    "sym": "UHRN.SW",
+    "name": "Swatch Group (nominative)",
+    "r21": 16.0,
+    "r63": 11.7,
+    "vol": 2.1
+   },
+   {
+    "sym": "TECN.SW",
+    "name": "Tecan",
+    "r21": 1.1,
+    "r63": 28.0,
+    "vol": 2.8
+   },
+   {
+    "sym": "RSGN.SW",
+    "name": "R&S Group",
+    "r21": 9.3,
+    "r63": 13.2,
+    "vol": 3.5
+   },
+   {
+    "sym": "BARN.SW",
+    "name": "Barry Callebaut",
+    "r21": 5.3,
+    "r63": 16.3,
+    "vol": 1.9
+   },
+   {
+    "sym": "YPSN.SW",
+    "name": "Ypsomed",
+    "r21": 9.9,
+    "r63": 9.1,
+    "vol": 2.1
+   }
+  ]
+ }
+}

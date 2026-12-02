@@ -405,6 +405,49 @@ function showWTab() {
 $("wlTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; W.tab = b.dataset.w; try { localStorage.setItem("bb-wtab", W.tab); } catch {} showWTab(); });
 showWTab();
 
+/* ---------- BOT DE TRADING FICTIF ---------- */
+function botChart(svg, hist, bench0) {
+  const W2 = svg.clientWidth, H = svg.clientHeight;
+  if (!W2 || !H) return;
+  if (!hist || hist.length < 2) { svg.innerHTML = `<text x="${W2 / 2}" y="${H / 2}" text-anchor="middle" font-size="14" fill="var(--sec)">La courbe apparaît après le 2e jour de trading</text>`; return; }
+  const ser = [
+    {k: "spx", col: "var(--sec)", v: hist.map(h => h.spx && bench0["^GSPC"] ? h.spx / bench0["^GSPC"] * 100 : null)},
+    {k: "smi", col: "var(--red)", v: hist.map(h => h.smi && bench0["^SSMI"] ? h.smi / bench0["^SSMI"] * 100 : null)},
+    {k: "bot", col: "var(--blue)", v: hist.map(h => h.v / 100)}
+  ];
+  const all = ser.flatMap(x => x.v).filter(v => v != null);
+  const mn = Math.min(...all, 100), mx = Math.max(...all, 100), rg = mx - mn || 1, n = hist.length, T = 8, B = 8;
+  const x = i => i * W2 / (n - 1), y = v => T + (mx - v) / rg * (H - T - B);
+  svg.innerHTML = `<line x1="0" x2="${W2}" y1="${y(100)}" y2="${y(100)}" stroke="var(--sep)" stroke-dasharray="4 4"/>` +
+    ser.map(z => `<polyline points="${z.v.map((v, i) => v == null ? "" : `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${z.col}" stroke-width="${z.k === "bot" ? 2.6 : 1.6}" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+}
+function renderBot() {
+  const B = S.bot;
+  if (!B) { $("botTotal").textContent = "—"; $("botRegime").textContent = "Le bot démarre ce soir, après la clôture de Wall Street."; return; }
+  const pos = Object.entries(B.positions || {});
+  const live = sym => { const q = Q()[sym], r = q && chfRate(q.currency); return q && r ? {last: q.last, chf: q.last * r} : null; };
+  const total = B.cash + pos.reduce((a, [sym, p]) => { const l = live(sym); return a + (l ? p.qty * l.chf : p.cost); }, 0);
+  const pnl = (total / B.start - 1) * 100;
+  $("botTotal").textContent = chf(total);
+  $("botPnl").className = "pill " + cls(pnl); $("botPnl").textContent = pct(pnl);
+  const bm = (sym) => { const q = Q()[sym], b0 = B.bench0?.[sym]; return q && b0 ? (q.last / b0 - 1) * 100 : null; };
+  const smi = bm("^SSMI"), spx = bm("^GSPC");
+  $("botVs").innerHTML = `<span>Même période : SMI <b class="${cls(smi)}">${pct(smi)}</b></span><span>S&amp;P 500 <b class="${cls(spx)}">${pct(spx)}</b></span>`;
+  $("botSub").textContent = `Démarré le ${dShort(B.created)} · liquidités ${chf(B.cash)} · dernière décision le ${dShort(B.last_run)}`;
+  botChart($("botChart"), B.history, B.bench0 || {});
+  const a = B.analysis || {};
+  $("botRegime").textContent = (a.regime || "") + (a.breadth != null ? ` ${a.breadth} % des actions qu'il surveille sont au-dessus de leur moyenne 50 jours.` : "");
+  $("botPos").innerHTML = pos.map(([sym, p]) => {
+    const l = live(sym), g = l ? (l.last / p.entry - 1) * 100 : null, val = l ? p.qty * l.chf : p.cost;
+    const nm = B.trades.findLast?.(t => t.sym === sym)?.name || sym;
+    const stop = Math.max(p.entry * 0.85, p.peak * 0.8);
+    return `<li class="stock tap" data-sym="${esc(sym)}" tabindex="0"><div class="nm"><div class="sym">${esc(nm)}</div><div class="sub">achat ${money(p.entry, p.ccy)} · stop ${nf(stop)}</div></div><div class="px"><b>${chf(val)}</b><span class="pill ${cls(g)}">${pct(g)}</span></div></li>`;
+  }).join("") || `<li class="empty">Aucune position : le bot est 100 % en cash.</li>`;
+  $("botLog").innerHTML = (B.trades || []).slice(-10).reverse().map(t => `<li class="tap" data-sym="${esc(t.sym)}"><div class="nm grow"><div class="strong"><span class="${t.side === "buy" ? "bbuy" : "bsell"}">${t.side === "buy" ? "Achat" : "Vente"}</span> · ${esc(t.name)}${t.pnl != null ? ` <span class="${cls(t.pnl)}">${pct(t.pnl, 1)}</span>` : ""}</div><div class="sec small">${esc(dShort(t.d))} · ${chf(t.chf)} à ${money(t.price, t.ccy)}</div><div class="why">${esc(t.why)}</div></div></li>`).join("") || `<li class="empty">Pas encore d'ordre.</li>`;
+  const firm = n => String(n).split(" (")[0].toLowerCase(), held = new Set(pos.map(([sym]) => firm(B.trades.findLast?.(t => t.sym === sym)?.name || sym)));
+  $("botRadar").innerHTML = (a.radar || []).filter(r => !B.positions?.[r.sym] && !held.has(firm(r.name))).slice(0, 6).map(r => stockRow(r.sym, r.name, `${pct(r.r21, 1)} en 1 mois · ${pct(r.r63, 1)} en 3`)).join("") || `<li class="empty">Aucune action ne passe les filtres en ce moment.</li>`;
+}
+
 /* ---------- FICHE D'UNE ACTION ---------- */
 const SH = {sym: null, range: 22, back: null};
 function lineChart(svg, c) {
@@ -508,9 +551,9 @@ async function refresh() {
   try {
     S.offlineHit = false;
     S.prevPx = Object.fromEntries(Object.entries(Q()).map(([k, v]) => [k, v.last]));
-    const [P, idx] = await Promise.all([get("data/prices.json"), get("data/briefings/index.json")]);
+    const [P, idx, bot] = await Promise.all([get("data/prices.json"), get("data/briefings/index.json"), get("data/bot.json").catch(() => S.bot)]);
     const wasLatest = isLatest(), newLatest = idx.briefings[0].date;
-    S.P = P; S.idx = idx.briefings;
+    S.P = P; S.idx = idx.briefings; S.bot = bot;
     if (newLatest !== S.latest) { S.latest = newLatest; if (wasLatest) { S.b = await get(`data/briefings/${newLatest}.json`); toast("Nouveau briefing disponible"); } }
     renderAll(); S.loadedAt = Date.now(); showOffline();
     setTimeout(() => { S.prevPx = {}; }, 1500);
@@ -607,16 +650,17 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 
 /* ---------- NAVIGATION ---------- */
-const views = ["aujourdhui", "suisse", "tendances", "paris", "watchlist", "plus", "secteurs", "historique", "lexique"];
-const tabOf = v => ["secteurs", "historique", "lexique"].includes(v) ? "plus" : ["tendances", "paris"].includes(v) ? "investir" : v;
+const views = ["aujourdhui", "suisse", "tendances", "paris", "bot", "watchlist", "plus", "secteurs", "historique", "lexique"];
+const tabOf = v => ["secteurs", "historique", "lexique"].includes(v) ? "plus" : ["tendances", "paris", "bot"].includes(v) ? "investir" : v;
 function route() {
   const h = location.hash.slice(1), v = views.includes(h) ? h : "aujourdhui";
   for (const x of views) $("v-" + x).classList.toggle("on", x === v);
   for (const a of document.querySelectorAll(".tabbar a")) a.dataset.tab === tabOf(v) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   watchTitle(v);
-  if (v === "tendances" || v === "paris") { const tab = document.querySelector('.tabbar a[data-tab="investir"]'); if (tab) tab.setAttribute("href", "#" + v); }
+  if (v === "tendances" || v === "paris" || v === "bot") { const tab = document.querySelector('.tabbar a[data-tab="investir"]'); if (tab) tab.setAttribute("href", "#" + v); }
   if (v === "historique") drawRisk();
   if (v === "suisse") drawSmi();
+  if (v === "bot") renderBot();
   if (v !== "watchlist" && S.edit) { S.edit = false; renderWatchlist(); }
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
@@ -624,20 +668,21 @@ async function openDate(date) {
   try { S.b = await get(`data/briefings/${date}.json`); renderAll(); location.hash = "aujourdhui"; route(); window.scrollTo(0, 0); }
   catch { toast("Impossible de charger ce briefing."); }
 }
-function renderAll() { renderToday(); renderSuisse(); renderTrends(); renderBets(); renderWatchlist(); renderPf(); renderSectors(); renderHistory(); if (SH.sym) fillSheet(); }
+function renderAll() { renderToday(); renderSuisse(); renderTrends(); renderBets(); renderWatchlist(); renderPf(); renderBot(); renderSectors(); renderHistory(); if (SH.sym) fillSheet(); }
 
 async function boot() {
   try {
-    const [idx, P, wl, ch, gloss, all, tr] = await Promise.all([
+    const [idx, P, wl, ch, gloss, all, tr, bot] = await Promise.all([
       get("data/briefings/index.json"),
       get("data/prices.json").catch(() => ({quotes: {}, tracking: {}})),
       get("config/watchlist.json").catch(() => ({stocks: []})),
       get("config/suisse.json").catch(() => ({stocks: [], fx: []})),
       get("data/glossary.json").catch(() => []),
       get("config/actions-suisses.json").catch(() => ({stocks: []})),
-      get("config/tendances.json").catch(() => ({trends: [], names: {}}))
+      get("config/tendances.json").catch(() => ({trends: [], names: {}})),
+      get("data/bot.json").catch(() => null)
     ]);
-    S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss; S.allCh = all.stocks || []; S.tr = {trends: tr.trends || [], names: tr.names || {}};
+    S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss; S.allCh = all.stocks || []; S.tr = {trends: tr.trends || [], names: tr.names || {}}; S.bot = bot;
     S.b = await get(`data/briefings/${S.latest}.json`);
     renderAll(); renderGloss(); route(); S.loadedAt = Date.now(); showOffline(); renderMarkets();
   } catch (err) {
