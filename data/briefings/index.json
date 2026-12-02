@@ -1,6 +1,11 @@
 {
   "briefings": [
     {
+      "date": "2026-12-02",
+      "headline": "Bon début de décembre, mais le taux à 10 ans repasse 5 % et le pétrole bondit",
+      "risk": 7
+    },
+    {
       "date": "2026-12-01",
       "headline": "La tech sauve la fin de mois, mais la Fed va remonter ses taux",
       "risk": 7
