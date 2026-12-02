@@ -14,7 +14,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
 - `config/suisse.json` : grandes valeurs suisses et paires de change du franc suivies dans l'onglet Suisse (hausses/baisses calculées automatiquement).
 - `config/tendances.json` : les grandes tendances d'investissement (onglet Investir > Tendances) avec ETF, actions liées (dont suisses), risque, horizon. L'élan 1/3 mois est calculé sur le cours de l'ETF. À mettre à jour quand le contexte d'une tendance change vraiment.
 - `data/glossary.json` : le lexique pour débutant.
-- **Bot de trading fictif** (onglet Investir > Bot) : `scripts/bot.py` décide seul une fois par jour ouvrable après la clôture de Wall Street (lancé par l'Action des cours) et écrit `data/bot.json` (10 000 CHF fictifs, style agressif et tendance ; règles en tête du script et dans l'app). Ne jamais éditer `data/bot.json` à la main ni le remettre à zéro sans demande de Nolan. Aucun ordre réel : pas de courtier branché.
+- **Deux bots de trading fictifs** (onglet Investir > Bot, bascule Agressif | Prudent) : `scripts/bot.py` les fait décider seuls une fois par jour ouvrable après la clôture de Wall Street (lancé par l'Action des cours) et écrit `data/bot.json` (agressif) et `data/bot-prudent.json` (prudent), 10 000 CHF fictifs chacun ; règles dans `PROFILES` du script, recopiées dans le JSON et affichées dans l'app. Ne jamais éditer ces JSON à la main ni les remettre à zéro sans demande de Nolan. Aucun ordre réel : pas de courtier branché.
 
 ## Rédiger le briefing du jour
 

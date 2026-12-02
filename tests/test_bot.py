@@ -27,9 +27,14 @@ class BotTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         d = Path(self.tmp.name)
-        bot.PRICES, bot.OUT = d / "prices.json", d / "bot.json"
+        bot.PRICES = d / "prices.json"
+        for k in bot.PROFILES:
+            bot.PROFILES[k]["out"] = d / f"{k}.json"
+        bot.OUT = bot.PROFILES["agressif"]["out"]
         self.names = {"AAA": "Alpha", "BBB": "Beta", "CCC": "Gamma (porteur)", "CCD": "Gamma (nominative)"}
-        bot.names_and_universe = lambda: (self.names, set(self.names), set())
+        grp = {k: set() for k in ("bets", "trend_stocks", "spi", "watch", "etfs", "bluechips")}
+        grp["spi"] = set(self.names); grp["etfs"] = set(self.names)
+        bot.names_and_groups = lambda: (self.names, grp)
         self.now = datetime(2026, 12, 2, 21, 10, tzinfo=timezone.utc)
 
     def tearDown(self):
@@ -77,6 +82,22 @@ class BotTest(unittest.TestCase):
         sell = [t for t in st["trades"] if t["side"] == "sell"][0]
         self.assertTrue(sell["why"].startswith("Stop-loss"))
         self.assertLess(sell["pnl"], -15)
+
+    def test_prudent_skips_wild_stock_and_keeps_calm_one(self):
+        self.write({"AAA": q(wiggle(rising())), "BBB": q(rising())})
+        bot.run(now=self.now, profile="prudent")
+        st = json.loads(bot.PROFILES["prudent"]["out"].read_text())
+        self.assertEqual(set(st["positions"]), {"BBB"})  # AAA bouge trop pour le prudent
+        self.assertEqual(st["style"], "Prudent")
+
+    def test_prudent_tighter_stop(self):
+        self.write({"BBB": q(rising())})
+        bot.run(now=self.now, profile="prudent")
+        c = rising(); self.write({"BBB": q(c[:-1] + [c[-1] * 0.91])})
+        bot.run(force=True, now=self.now.replace(day=3), profile="prudent")
+        st = json.loads(bot.PROFILES["prudent"]["out"].read_text())
+        self.assertEqual(st["positions"], {})
+        self.assertIn("−8 %", st["trades"][-1]["why"])
 
     def test_once_per_day_and_waits_for_close(self):
         self.write({"AAA": q(wiggle(rising()))})

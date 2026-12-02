@@ -3,7 +3,7 @@
 //   À CHAQUE modification de l'app, change VERSION ci-dessous : les téléphones téléchargent la nouvelle
 //   version en arrière-plan et l'app se recharge toute seule.
 // - Les données (briefings, cours) passent par le réseau d'abord ; sans réseau (ou après 4 s), la dernière copie.
-const VERSION = "bb-v7";
+const VERSION = "bb-v8";
 const SHELL = ["./", "index.html", "style.css", "app.js", "icon.svg", "icon-180.png", "icon-192.png", "manifest.webmanifest"];
 const DATA = "bb-data";
 

@@ -119,10 +119,12 @@
 
 <!-- BOT -->
 <section class="view" id="v-bot" aria-labelledby="t-bot">
-  <header class="lt"><p class="cap">Argent fictif · agressif et tendance</p><h1 id="t-bot">Bot de trading</h1></header>
+  <header class="lt"><p class="cap">Argent fictif · suit la tendance</p><h1 id="t-bot">Bots de trading</h1></header>
   <nav class="segc segnav seg3" aria-label="Investir"><a href="#tendances">Tendances</a><a href="#paris">Paris risqués</a><a href="#bot" aria-current="page">Bot</a></nav>
+  <div class="segc" id="botTabs" role="group" aria-label="Choisir le bot"><button type="button" data-b="agressif">🔥 Agressif</button><button type="button" data-b="prudent">🛡️ Prudent</button></div>
+  <p class="sec small vsb" id="botDuel"></p>
   <article class="card pf">
-    <p class="cap">Valeur du bot · départ 10 000 CHF</p>
+    <p class="cap" id="botCap">Valeur du bot · départ 10 000 CHF</p>
     <div class="row-sb"><p class="bigNum" id="botTotal"></p><span class="pill" id="botPnl"></span></div>
     <div class="vs" id="botVs"></div>
     <svg class="chart botc" id="botChart" role="img" aria-label="Évolution du bot comparée au SMI et au S&amp;P 500"></svg>
@@ -141,15 +143,8 @@
   <ul class="list" id="botRadar"></ul>
   <p class="foot">Actions en tendance haussière qui passent tous les filtres, classées par force. Le bot achète les premières dès qu'une place se libère.</p>
   <h2 class="sh">Les règles du bot</h2>
-  <ul class="list rules">
-    <li><div class="nm grow"><div class="strong">Quand il décide</div><div class="sec small">Une fois par jour ouvrable, vers 22 h, après la clôture de Wall Street. Il ne regarde que les chiffres, jamais les news.</div></div></li>
-    <li><div class="nm grow"><div class="strong">Ce qu'il achète</div><div class="sec small">Paris risqués, actions des tendances, toute la bourse suisse. Seulement si le cours est au-dessus de ses moyennes 20 et 50 jours, en hausse sur 1 et 3 mois, et bouge d'au moins 1,5 % par jour (style agressif).</div></div></li>
-    <li><div class="nm grow"><div class="strong">Combien</div><div class="sec small">5 positions au plus, environ 20 % de l'argent chacune. Jamais deux titres de la même entreprise.</div></div></li>
-    <li><div class="nm grow"><div class="strong">Quand il vend</div><div class="sec small">Stop-loss à −15 % sous le prix d'achat, stop suiveur à −20 % sous le plus haut atteint, ou tendance cassée (cours 3 % sous sa moyenne 20 jours).</div></div></li>
-    <li><div class="nm grow"><div class="strong">Marché dangereux</div><div class="sec small">Si le S&amp;P 500 et le SMI sont tous les deux sous leur moyenne 50 jours, il n'achète plus rien et garde le cash.</div></div></li>
-    <li><div class="nm grow"><div class="strong">Frais</div><div class="sec small">0,2 % par ordre, comme chez un courtier en ligne.</div></div></li>
-  </ul>
-  <p class="foot">Un bot qui suit la tendance gagne gros quand le marché monte longtemps et perd souvent quand il zigzague. Laisse-le tourner plusieurs semaines avant de juger. Tout est fictif : ce n'est pas un conseil financier et aucun ordre réel n'est passé.</p>
+  <ul class="list rules" id="botRules"></ul>
+  <p class="foot">Un bot qui suit la tendance gagne quand le marché monte longtemps et perd souvent quand il zigzague. L'agressif peut gagner ou perdre beaucoup plus vite que le prudent. Laisse-les tourner plusieurs semaines avant de juger. Tout est fictif : ce n'est pas un conseil financier et aucun ordre réel n'est passé.</p>
 </section>
 
 <!-- WATCHLIST -->

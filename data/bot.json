@@ -121,48 +121,6 @@
   "breadth": 47,
   "radar": [
    {
-    "sym": "PRAX",
-    "name": "Praxis Precision",
-    "r21": 36.2,
-    "r63": 10.2,
-    "vol": 6.0
-   },
-   {
-    "sym": "MED.SW",
-    "name": "Medartis",
-    "r21": 12.0,
-    "r63": 35.5,
-    "vol": 1.7
-   },
-   {
-    "sym": "UHR.SW",
-    "name": "Swatch Group (porteur)",
-    "r21": 17.7,
-    "r63": 15.8,
-    "vol": 2.2
-   },
-   {
-    "sym": "UHRN.SW",
-    "name": "Swatch Group (nominative)",
-    "r21": 16.0,
-    "r63": 11.7,
-    "vol": 2.1
-   },
-   {
-    "sym": "TECN.SW",
-    "name": "Tecan",
-    "r21": 1.1,
-    "r63": 28.0,
-    "vol": 2.8
-   },
-   {
-    "sym": "RSGN.SW",
-    "name": "R&S Group",
-    "r21": 9.3,
-    "r63": 13.2,
-    "vol": 3.5
-   },
-   {
     "sym": "BARN.SW",
     "name": "Barry Callebaut",
     "r21": 5.3,
@@ -175,7 +133,76 @@
     "r21": 9.9,
     "r63": 9.1,
     "vol": 2.1
+   },
+   {
+    "sym": "ALC.SW",
+    "name": "Alcon",
+    "r21": 7.6,
+    "r63": 12.4,
+    "vol": 1.5
+   },
+   {
+    "sym": "DSFIR.SW",
+    "name": "DSM-Firmenich",
+    "r21": 4.2,
+    "r63": 15.2,
+    "vol": 1.7
+   },
+   {
+    "sym": "SUN.SW",
+    "name": "Sulzer",
+    "r21": 1.6,
+    "r63": 17.8,
+    "vol": 1.6
+   },
+   {
+    "sym": "DESN.SW",
+    "name": "Dottikon ES",
+    "r21": 5.5,
+    "r63": 12.0,
+    "vol": 2.6
+   },
+   {
+    "sym": "GF.SW",
+    "name": "Georg Fischer",
+    "r21": 6.4,
+    "r63": 8.8,
+    "vol": 1.7
+   },
+   {
+    "sym": "IMPN.SW",
+    "name": "Implenia",
+    "r21": 4.5,
+    "r63": 10.2,
+    "vol": 2.2
    }
   ]
- }
+ },
+ "style": "Agressif",
+ "rules": [
+  [
+   "Quand il décide",
+   "Une fois par jour ouvrable, vers 22 h, après la clôture de Wall Street. Il ne regarde que les chiffres, jamais les news."
+  ],
+  [
+   "Ce qu'il achète",
+   "Paris risqués, actions des tendances, toute la bourse suisse. Seulement si le cours est au-dessus de ses moyennes 20 et 50 jours, en hausse sur 1 et 3 mois, et bouge d'au moins 1,5 % par jour."
+  ],
+  [
+   "Combien",
+   "5 positions au plus, environ 20 % de l'argent chacune. Jamais deux titres de la même entreprise."
+  ],
+  [
+   "Quand il vend",
+   "Stop-loss à −15 % sous le prix d'achat, stop suiveur à −20 % sous le plus haut atteint, ou tendance cassée (cours 3 % sous sa moyenne 20 jours)."
+  ],
+  [
+   "Marché dangereux",
+   "Si le S&P 500 et le SMI sont tous les deux sous leur moyenne 50 jours, il n'achète plus rien et garde le cash."
+  ],
+  [
+   "Frais",
+   "0,2 % par ordre, comme chez un courtier en ligne."
+  ]
+ ]
 }

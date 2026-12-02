@@ -1,23 +1,14 @@
 #!/usr/bin/env python3
-"""Bot de trading FICTIF (10 000 CHF), style agressif et suiveur de tendance.
+"""Deux bots de trading FICTIFS (10 000 CHF chacun) qui suivent la tendance : un agressif, un prudent.
 
-Lit data/prices.json, décide une fois par jour (après la clôture de Wall Street)
-et écrit data/bot.json. Aucun argent réel, aucun courtier.
+Lisent data/prices.json, décident une fois par jour (après la clôture de Wall Street)
+et écrivent data/bot.json (agressif) et data/bot-prudent.json (prudent). Aucun argent réel, aucun courtier.
 
     python3 scripts/bot.py            # décide si l'heure est venue et pas encore fait aujourd'hui
     python3 scripts/bot.py --force    # décide maintenant (premier lancement, tests)
 
-Règles (affichées aussi dans l'app) :
-- Univers : paris risqués du briefing, actions des tendances, toute la bourse suisse, watchlist (CHF, USD, EUR).
-- Achat : cours au-dessus des moyennes 20 et 50 jours, en hausse sur 1 et 3 mois.
-  Style agressif : seulement les actions qui bougent d'au moins 1,5 % par jour en moyenne (volatilité 20 jours).
-  Classement : 60 % perf 1 mois + 40 % perf 3 mois (+5 points si c'est un pari risqué du jour).
-- Jamais deux titres de la même entreprise (ex. Swatch porteur et nominative).
-- Au plus 5 positions de ~20 % chacune.
-- Vente : stop-loss −15 % sous le prix d'achat, stop suiveur −20 % sous le plus haut atteint,
-  ou tendance cassée (cours 3 % sous la moyenne 20 jours).
-- Marché dangereux (S&P 500 ET SMI sous leur moyenne 50 jours) : aucun nouvel achat.
-- Frais simulés : 0,2 % par ordre.
+Les règles de chaque bot sont dans PROFILES ci-dessous ; elles sont aussi recopiées dans le JSON
+(champ "rules") et affichées telles quelles dans l'app.
 """
 from __future__ import annotations
 
@@ -27,15 +18,50 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PRICES, OUT = ROOT / "data" / "prices.json", ROOT / "data" / "bot.json"
+PRICES = ROOT / "data" / "prices.json"
 
 START = 10_000.0
-MAX_POS = 5
 FEE = 0.002
-STOP, TRAIL, BREAK = 0.15, 0.20, 0.03
-BET_BONUS = 5.0
-MIN_VOL = 1.5  # agressif : seulement des actions qui bougent d'au moins 1,5 % par jour en moyenne
 RUN_HOUR_UTC = 21  # Wall Street ferme à 21h00 UTC en hiver (20h00 en été)
+
+PROFILES = {
+    "agressif": {
+        "out": ROOT / "data" / "bot.json",
+        "label": "Agressif",
+        "universe": ("bets", "trend_stocks", "spi", "watch"),
+        "max_pos": 5, "stop": 0.15, "trail": 0.20,
+        "break_ma": 20, "break_pct": 0.03,       # vend si le cours passe 3 % sous la moyenne 20 jours
+        "need_r21": True,                        # doit monter sur 1 ET 3 mois
+        "min_vol": 1.5, "max_vol": None,         # seulement des actions qui bougent beaucoup
+        "w21": 0.6, "w63": 0.4, "bet_bonus": 5.0,
+        "rules": [
+            ["Quand il décide", "Une fois par jour ouvrable, vers 22 h, après la clôture de Wall Street. Il ne regarde que les chiffres, jamais les news."],
+            ["Ce qu'il achète", "Paris risqués, actions des tendances, toute la bourse suisse. Seulement si le cours est au-dessus de ses moyennes 20 et 50 jours, en hausse sur 1 et 3 mois, et bouge d'au moins 1,5 % par jour."],
+            ["Combien", "5 positions au plus, environ 20 % de l'argent chacune. Jamais deux titres de la même entreprise."],
+            ["Quand il vend", "Stop-loss à −15 % sous le prix d'achat, stop suiveur à −20 % sous le plus haut atteint, ou tendance cassée (cours 3 % sous sa moyenne 20 jours)."],
+            ["Marché dangereux", "Si le S&P 500 et le SMI sont tous les deux sous leur moyenne 50 jours, il n'achète plus rien et garde le cash."],
+            ["Frais", "0,2 % par ordre, comme chez un courtier en ligne."],
+        ],
+    },
+    "prudent": {
+        "out": ROOT / "data" / "bot-prudent.json",
+        "label": "Prudent",
+        "universe": ("etfs", "bluechips"),
+        "max_pos": 6, "stop": 0.08, "trail": 0.10,
+        "break_ma": 50, "break_pct": 0.0,        # vend si le cours passe sous la moyenne 50 jours
+        "need_r21": False,                       # une hausse régulière sur 3 mois suffit
+        "min_vol": None, "max_vol": 2.0,         # évite ce qui bouge trop
+        "w21": 0.3, "w63": 0.7, "bet_bonus": 0.0,
+        "rules": [
+            ["Quand il décide", "Une fois par jour ouvrable, vers 22 h, après la clôture de Wall Street. Il ne regarde que les chiffres, jamais les news."],
+            ["Ce qu'il achète", "Seulement des ETF (paniers d'actions des grandes tendances) et les grandes valeurs suisses. Le cours doit être au-dessus de ses moyennes 20 et 50 jours, en hausse sur 3 mois, et bouger de moins de 2 % par jour en moyenne."],
+            ["Combien", "6 positions au plus, environ 1/6 de l'argent chacune. Jamais deux titres de la même entreprise."],
+            ["Quand il vend", "Stop-loss à −8 % sous le prix d'achat, stop suiveur à −10 % sous le plus haut atteint, ou tendance cassée (cours sous sa moyenne 50 jours)."],
+            ["Marché dangereux", "Si le S&P 500 et le SMI sont tous les deux sous leur moyenne 50 jours, il n'achète plus rien et garde le cash."],
+            ["Frais", "0,2 % par ordre, comme chez un courtier en ligne."],
+        ],
+    },
+}
 
 
 def load(p: Path, default):
@@ -65,25 +91,28 @@ def fx(quotes: dict, cur: str) -> float | None:
     return q["last"] if q and q.get("last") else None
 
 
-def names_and_universe() -> tuple[dict, set, set]:
-    names, uni, bets = {}, set(), set()
+def names_and_groups() -> tuple[dict, dict[str, set]]:
+    """Noms des actions et groupes d'univers : bets, trend_stocks, spi, watch, etfs, bluechips."""
+    names: dict = {}
+    g: dict[str, set] = {k: set() for k in ("bets", "trend_stocks", "spi", "watch", "etfs", "bluechips")}
     tr = load(ROOT / "config" / "tendances.json", {"trends": [], "names": {}})
     names.update(tr.get("names", {}))
     for t in tr["trends"]:
-        uni.update(t.get("stocks", []) + t.get("swiss", []))
-    for f in ("actions-suisses.json", "suisse.json", "watchlist.json"):
+        g["trend_stocks"].update(t.get("stocks", []) + t.get("swiss", []))
+        g["etfs"].add(t["etf"]["symbol"]); names[t["etf"]["symbol"]] = t["etf"]["name"]
+    for f, k in (("actions-suisses.json", "spi"), ("suisse.json", "bluechips"), ("watchlist.json", "watch")):
         for s in load(ROOT / "config" / f, {}).get("stocks", []):
-            uni.add(s["symbol"]); names.setdefault(s["symbol"], s.get("name", s["symbol"]))
+            g[k].add(s["symbol"]); names.setdefault(s["symbol"], s.get("name", s["symbol"]))
     idx = sorted((ROOT / "data" / "briefings").glob("????-??-??.json"))
     if idx:
         b = load(idx[-1], {})
         for x in b.get("bets", {}).get("items", []) + b.get("suisse", {}).get("bets", []):
-            uni.add(x["symbol"]); bets.add(x["symbol"]); names[x["symbol"]] = x["name"]
-    return names, uni, bets
+            g["bets"].add(x["symbol"]); names[x["symbol"]] = x["name"]
+    return names, g
 
 
-def analyse(quotes: dict, uni: set, bets: set) -> list[dict]:
-    """Classe les actions en tendance haussière (candidats à l'achat)."""
+def analyse(quotes: dict, uni: set, bets: set, pr: dict) -> list[dict]:
+    """Classe les actions en tendance haussière (candidats à l'achat) selon le profil."""
     out = []
     for s in uni:
         q = quotes.get(s)
@@ -96,9 +125,10 @@ def analyse(quotes: dict, uni: set, bets: set) -> list[dict]:
         rr = [(c[i] / c[i - 1] - 1) * 100 for i in range(len(c) - 20, len(c))]
         mu = sum(rr) / len(rr)
         vol = (sum((r - mu) ** 2 for r in rr) / len(rr)) ** 0.5
-        score = 0.6 * r21 + 0.4 * r63 + (BET_BONUS if s in bets else 0)
-        out.append({"sym": s, "r21": round(r21, 1), "r63": round(r63, 1), "vol": round(vol, 1), "score": round(score, 1),
-                    "ok": c[-1] > m20 > m50 and r21 > 0 and r63 > 0 and vol >= MIN_VOL})
+        score = pr["w21"] * r21 + pr["w63"] * r63 + (pr["bet_bonus"] if s in bets else 0)
+        ok = c[-1] > m20 > m50 and r63 > 0 and (r21 > 0 or not pr["need_r21"])
+        ok = ok and (pr["min_vol"] is None or vol >= pr["min_vol"]) and (pr["max_vol"] is None or vol <= pr["max_vol"])
+        out.append({"sym": s, "r21": round(r21, 1), "r63": round(r63, 1), "vol": round(vol, 1), "score": round(score, 1), "ok": ok})
     return sorted(out, key=lambda x: -x["score"])
 
 
@@ -115,19 +145,21 @@ def regime(quotes: dict) -> tuple[bool, str]:
     return True, f"Marché partagé : seul le {up} est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes."
 
 
-def run(force: bool = False, now: datetime | None = None) -> str:
+def run(force: bool = False, now: datetime | None = None, profile: str = "agressif") -> str:
+    pr = PROFILES[profile]
     now = now or datetime.now(timezone.utc)
     P = load(PRICES, {"quotes": {}})
     quotes = P.get("quotes", {})
     day = now.date().isoformat()
-    st = load(OUT, None) or {"start": START, "created": day, "cash": START, "positions": {}, "trades": [], "history": [],
-                             "bench0": {}, "last_run": None}
+    st = load(pr["out"], None) or {"start": START, "created": day, "cash": START, "positions": {}, "trades": [], "history": [],
+                                  "bench0": {}, "last_run": None}
     if not force and (now.hour < RUN_HOUR_UTC or st["last_run"] == day):
         return "pas encore l'heure" if now.hour < RUN_HOUR_UTC else "déjà fait aujourd'hui"
 
-    names, uni, bets = names_and_universe()
-    uni |= set(st["positions"])
-    ranked = analyse(quotes, uni, bets)
+    names, groups = names_and_groups()
+    uni = set().union(*(groups[k] for k in pr["universe"])) | set(st["positions"])
+    bets = groups["bets"]
+    ranked = analyse(quotes, uni, bets, pr)
     can_buy, reg = regime(quotes)
 
     def px_chf(sym):
@@ -156,31 +188,32 @@ def run(force: bool = False, now: datetime | None = None) -> str:
         p["peak"] = max(p["peak"], last)
         gain = (last / p["entry"] - 1) * 100
         why = None
-        if last <= p["entry"] * (1 - STOP):
-            why = f"Stop-loss : {fr(gain)} % depuis l'achat (limite −15 %)."
-        elif last <= p["peak"] * (1 - TRAIL):
+        if last <= p["entry"] * (1 - pr["stop"]):
+            why = f"Stop-loss : {fr(gain)} % depuis l'achat (limite −{pr['stop'] * 100:.0f} %)."
+        elif last <= p["peak"] * (1 - pr["trail"]):
             why = f"Stop suiveur : −{(1 - last / p['peak']) * 100:.0f} % sous son plus haut, on sécurise ({fr(gain)} % au total)."
-        elif len(c) >= 20 and last < ma(c, 20) * (1 - BREAK):
-            why = f"Tendance cassée : cours nettement sous sa moyenne 20 jours ({fr(gain)} % au total)."
+        elif len(c) >= pr["break_ma"] and last < ma(c, pr["break_ma"]) * (1 - pr["break_pct"]):
+            why = f"Tendance cassée : cours sous sa moyenne {pr['break_ma']} jours ({fr(gain)} % au total)."
         if why:
             trade("sell", sym, p["qty"], why, gain)
             del st["positions"][sym]
 
     # 2. achats
     total = value()
+    firm = lambda s: names.get(s, s).split(" (")[0].lower()
     if can_buy:
         for x in ranked:
-            if len(st["positions"]) >= MAX_POS or st["cash"] < total * 0.05:
+            if len(st["positions"]) >= pr["max_pos"] or st["cash"] < total * 0.05:
                 break
-            firm = lambda s: names.get(s, s).split(" (")[0].lower()
             if not x["ok"] or x["sym"] in st["positions"] or px_chf(x["sym"]) is None \
                     or any(firm(x["sym"]) == firm(h) for h in st["positions"]):
                 continue
-            amt = min(total / MAX_POS, st["cash"] / (1 + FEE))
+            amt = min(total / pr["max_pos"], st["cash"] / (1 + FEE))
             sym, last = x["sym"], quotes[x["sym"]]["last"]
             qty = amt / px_chf(sym)
-            why = f"Tendance forte : {fr(x['r21'])} % sur 1 mois, {fr(x['r63'])} % sur 3 mois, au-dessus de ses moyennes 20 et 50 jours, bouge de {fr(x['vol'], False)} % par jour en moyenne."
-            if sym in bets:
+            why = (f"Tendance forte : {fr(x['r21'])} % sur 1 mois, {fr(x['r63'])} % sur 3 mois, au-dessus de ses moyennes "
+                   f"20 et 50 jours, bouge de {fr(x['vol'], False)} % par jour en moyenne.")
+            if sym in bets and pr["bet_bonus"]:
                 why += " C'est un pari risqué du briefing."
             trade("buy", sym, qty, why)
             st["positions"][sym] = {"qty": qty, "entry": last, "peak": last, "d": day, "cost": round(amt, 2),
@@ -192,21 +225,24 @@ def run(force: bool = False, now: datetime | None = None) -> str:
             st["bench0"].setdefault(b, quotes[b]["last"])
     h = {"d": day, "v": round(value(), 2), "smi": quotes.get("^SSMI", {}).get("last"), "spx": quotes.get("^GSPC", {}).get("last")}
     st["history"] = [x for x in st["history"] if x["d"] != day] + [h]
-    up = sum(1 for s in uni if len((quotes.get(s) or {}).get("closes") or []) >= 50 and quotes[s]["closes"][-1] > ma(quotes[s]["closes"], 50))
-    tot = sum(1 for s in uni if len((quotes.get(s) or {}).get("closes") or []) >= 50)
+    with50 = [s for s in uni if len((quotes.get(s) or {}).get("closes") or []) >= 50]
+    up = sum(1 for s in with50 if quotes[s]["closes"][-1] > ma(quotes[s]["closes"], 50))
+    held = {firm(s) for s in st["positions"]}
     st["analysis"] = {
         "d": day, "regime": reg, "can_buy": can_buy,
-        "breadth": round(up / tot * 100) if tot else None,
+        "breadth": round(up / len(with50) * 100) if with50 else None,
         "radar": [{"sym": x["sym"], "name": names.get(x["sym"], x["sym"]), "r21": x["r21"], "r63": x["r63"], "vol": x["vol"]}
-                  for x in ranked if x["ok"]][:8],
+                  for x in ranked if x["ok"] and firm(x["sym"]) not in held][:8],
     }
+    st["style"], st["rules"] = pr["label"], pr["rules"]
     st["positions"] = {s: {k: (round(v, 6) if isinstance(v, float) else v) for k, v in p.items()} for s, p in st["positions"].items()}
     st["cash"] = round(st["cash"], 2)
     st["trades"] = st["trades"][-300:]
     st["last_run"] = day
-    OUT.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
-    return f"{day} : valeur {h['v']} CHF, {len(st['positions'])} position(s)"
+    pr["out"].write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    return f"{pr['label']} {day} : valeur {h['v']} CHF, {len(st['positions'])} position(s)"
 
 
 if __name__ == "__main__":
-    print(run(force="--force" in sys.argv))
+    for name in PROFILES:
+        print(run(force="--force" in sys.argv, profile=name))

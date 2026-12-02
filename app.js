@@ -421,9 +421,20 @@ function botChart(svg, hist, bench0) {
   svg.innerHTML = `<line x1="0" x2="${W2}" y1="${y(100)}" y2="${y(100)}" stroke="var(--sep)" stroke-dasharray="4 4"/>` +
     ser.map(z => `<polyline points="${z.v.map((v, i) => v == null ? "" : `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${z.col}" stroke-width="${z.k === "bot" ? 2.6 : 1.6}" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
 }
+const BOT = {k: (() => { try { return localStorage.getItem("bb-bot") || "agressif"; } catch { return "agressif"; } })()};
+$("botTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; BOT.k = b.dataset.b; try { localStorage.setItem("bb-bot", BOT.k); } catch {} renderBot(); });
+function botValue(B) {
+  if (!B) return null;
+  return B.cash + Object.entries(B.positions || {}).reduce((a, [sym, p]) => { const q = Q()[sym], r = q && chfRate(q.currency); return a + (q && r ? p.qty * q.last * r : p.cost); }, 0);
+}
 function renderBot() {
-  const B = S.bot;
-  if (!B) { $("botTotal").textContent = "—"; $("botRegime").textContent = "Le bot démarre ce soir, après la clôture de Wall Street."; return; }
+  for (const b of $("botTabs").children) b.setAttribute("aria-pressed", b.dataset.b === BOT.k);
+  const va = botValue(S.bots?.agressif), vp = botValue(S.bots?.prudent);
+  $("botDuel").innerHTML = va != null && vp != null ? `Duel depuis le départ : 🔥 <b class="${cls(va / 100 - 100)}">${pct(va / 100 - 100)}</b> · 🛡️ <b class="${cls(vp / 100 - 100)}">${pct(vp / 100 - 100)}</b>` : "";
+  const B = S.bots?.[BOT.k];
+  $("botCap").textContent = `Valeur du bot ${BOT.k} · départ 10 000 CHF`;
+  $("botRules").innerHTML = (B?.rules || []).map(([t, x]) => `<li><div class="nm grow"><div class="strong">${esc(t)}</div><div class="sec small">${esc(x)}</div></div></li>`).join("");
+  if (!B) { $("botTotal").textContent = "—"; $("botRegime").textContent = "Ce bot démarre ce soir, après la clôture de Wall Street."; for (const id of ["botPos", "botLog", "botRadar"]) $(id).innerHTML = ""; return; }
   const pos = Object.entries(B.positions || {});
   const live = sym => { const q = Q()[sym], r = q && chfRate(q.currency); return q && r ? {last: q.last, chf: q.last * r} : null; };
   const total = B.cash + pos.reduce((a, [sym, p]) => { const l = live(sym); return a + (l ? p.qty * l.chf : p.cost); }, 0);
@@ -433,7 +444,7 @@ function renderBot() {
   const bm = (sym) => { const q = Q()[sym], b0 = B.bench0?.[sym]; return q && b0 ? (q.last / b0 - 1) * 100 : null; };
   const smi = bm("^SSMI"), spx = bm("^GSPC");
   $("botVs").innerHTML = `<span>Même période : SMI <b class="${cls(smi)}">${pct(smi)}</b></span><span>S&amp;P 500 <b class="${cls(spx)}">${pct(spx)}</b></span>`;
-  $("botSub").textContent = `Démarré le ${dShort(B.created)} · liquidités ${chf(B.cash)} · dernière décision le ${dShort(B.last_run)}`;
+  $("botSub").textContent = `Démarré le ${dShort(B.created)} · liquidités ${chf(B.cash)} · dernière décision le ${dShort(B.history?.at(-1)?.d || B.created)}`;
   botChart($("botChart"), B.history, B.bench0 || {});
   const a = B.analysis || {};
   $("botRegime").textContent = (a.regime || "") + (a.breadth != null ? ` ${a.breadth} % des actions qu'il surveille sont au-dessus de leur moyenne 50 jours.` : "");
@@ -551,9 +562,9 @@ async function refresh() {
   try {
     S.offlineHit = false;
     S.prevPx = Object.fromEntries(Object.entries(Q()).map(([k, v]) => [k, v.last]));
-    const [P, idx, bot] = await Promise.all([get("data/prices.json"), get("data/briefings/index.json"), get("data/bot.json").catch(() => S.bot)]);
+    const [P, idx, bot, botP] = await Promise.all([get("data/prices.json"), get("data/briefings/index.json"), get("data/bot.json").catch(() => S.bots?.agressif), get("data/bot-prudent.json").catch(() => S.bots?.prudent)]);
     const wasLatest = isLatest(), newLatest = idx.briefings[0].date;
-    S.P = P; S.idx = idx.briefings; S.bot = bot;
+    S.P = P; S.idx = idx.briefings; S.bots = {agressif: bot, prudent: botP};
     if (newLatest !== S.latest) { S.latest = newLatest; if (wasLatest) { S.b = await get(`data/briefings/${newLatest}.json`); toast("Nouveau briefing disponible"); } }
     renderAll(); S.loadedAt = Date.now(); showOffline();
     setTimeout(() => { S.prevPx = {}; }, 1500);
@@ -672,7 +683,7 @@ function renderAll() { renderToday(); renderSuisse(); renderTrends(); renderBets
 
 async function boot() {
   try {
-    const [idx, P, wl, ch, gloss, all, tr, bot] = await Promise.all([
+    const [idx, P, wl, ch, gloss, all, tr, bot, botP] = await Promise.all([
       get("data/briefings/index.json"),
       get("data/prices.json").catch(() => ({quotes: {}, tracking: {}})),
       get("config/watchlist.json").catch(() => ({stocks: []})),
@@ -680,9 +691,10 @@ async function boot() {
       get("data/glossary.json").catch(() => []),
       get("config/actions-suisses.json").catch(() => ({stocks: []})),
       get("config/tendances.json").catch(() => ({trends: [], names: {}})),
-      get("data/bot.json").catch(() => null)
+      get("data/bot.json").catch(() => null),
+      get("data/bot-prudent.json").catch(() => null)
     ]);
-    S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss; S.allCh = all.stocks || []; S.tr = {trends: tr.trends || [], names: tr.names || {}}; S.bot = bot;
+    S.idx = idx.briefings; S.latest = S.idx[0].date; S.P = P; S.wl = wl.stocks || []; S.ch = {stocks: ch.stocks || [], fx: ch.fx || []}; S.gloss = gloss; S.allCh = all.stocks || []; S.tr = {trends: tr.trends || [], names: tr.names || {}}; S.bots = {agressif: bot, prudent: botP};
     S.b = await get(`data/briefings/${S.latest}.json`);
     renderAll(); renderGloss(); route(); S.loadedAt = Date.now(); showOffline(); renderMarkets();
   } catch (err) {
