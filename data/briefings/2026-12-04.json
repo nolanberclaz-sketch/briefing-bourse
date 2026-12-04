@@ -409,31 +409,172 @@
  "agenda": [
   {
    "when": "Ven 4.12 · 14h30",
-   "what": "Rapport emploi US : ≈ 86 000 à 88 000 postes attendus, chômage 4,1 %. L'événement de la semaine"
+   "what": "Rapport emploi US : ≈ 86 000 à 88 000 postes attendus, chômage 4,1 %. L'événement de la semaine",
+   "detail": "Le chiffre officiel des créations d'emplois de novembre et du taux de chômage aux États-Unis. Plus fort que prévu : la Fed a encore plus de raisons de monter ses taux, les taux longs grimpent et la tech recule souvent. Plus faible : l'inverse, les actions de croissance respirent.",
+   "impact": [
+    {
+     "sector": "Tech (IT)",
+     "prob": 75,
+     "why": "Très sensible aux taux : un gros écart au consensus fait bouger le Nasdaq dès 14h30."
+    },
+    {
+     "sector": "Finance",
+     "prob": 60,
+     "why": "Les banques réagissent aux taux longs."
+    },
+    {
+     "sector": "Immobilier",
+     "prob": 55,
+     "why": "Secteur endetté, il souffre quand les taux montent."
+    },
+    {
+     "sector": "Or & métaux",
+     "prob": 50,
+     "why": "Le dollar bouge avec le chiffre, l'or suit à l'envers."
+    }
+   ],
+   "live": {
+    "label": "Communiqué officiel (BLS) à 14h30",
+    "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+   }
   },
   {
    "when": "Ven 4.12 · 16h00",
-   "what": "Moral des consommateurs (Université du Michigan)"
+   "what": "Moral des consommateurs (Université du Michigan)",
+   "detail": "Sondage sur le moral des ménages américains et leurs attentes d'inflation. Les marchés regardent surtout l'inflation attendue : si elle monte, ça renforce le scénario d'une Fed plus dure.",
+   "impact": [
+    {
+     "sector": "Consommation",
+     "prob": 35,
+     "why": "Des ménages moroses dépensent moins."
+    },
+    {
+     "sector": "Tech (IT)",
+     "prob": 20,
+     "why": "Seulement si l'inflation attendue surprend."
+    }
+   ],
+   "live": {
+    "label": "Résultats (Université du Michigan)",
+    "url": "https://www.sca.isr.umich.edu/"
+   }
   },
   {
    "when": "Mer 9.12 · 20h00",
-   "what": "Décision de la Fed (hausse de 0,25 point attendue à ≈ 92 %)"
+   "what": "Décision de la Fed (hausse de 0,25 point attendue à ≈ 92 %)",
+   "detail": "La Fed annonce son taux directeur à 20h00 (heure suisse), puis son président répond aux journalistes à 20h30. La hausse est déjà presque certaine : ce qui fera bouger les marchés, c'est ce qu'elle laisse entendre pour 2027 (d'autres hausses ou une pause).",
+   "impact": [
+    {
+     "sector": "Tech (IT)",
+     "prob": 80,
+     "why": "Un ton plus dur que prévu pèse d'abord sur les valeurs de croissance."
+    },
+    {
+     "sector": "Finance",
+     "prob": 75,
+     "why": "Les marges des banques dépendent des taux."
+    },
+    {
+     "sector": "Immobilier",
+     "prob": 70
+    },
+    {
+     "sector": "Crypto",
+     "prob": 60,
+     "why": "Très sensible à l'argent cher."
+    },
+    {
+     "sector": "Or & métaux",
+     "prob": 55
+    }
+   ],
+   "live": {
+    "label": "Conférence de presse en direct (Fed)",
+    "url": "https://www.federalreserve.gov/live-broadcast.htm"
+   }
   },
   {
    "when": "Jeu 10.12 · 9h30",
-   "what": "Décision de la BNS"
+   "what": "Décision de la BNS",
+   "detail": "La Banque nationale suisse annonce son taux (0 % aujourd'hui) à 9h30, puis tient une conférence de presse. Avec l'inflation à 1,4 %, le statu quo est le scénario central. Une surprise ferait bouger le franc : franc plus fort = mauvais pour les exportateurs (horlogerie, machines, pharma).",
+   "impact": [
+    {
+     "sector": "SMI (Suisse)",
+     "prob": 70,
+     "why": "Via le franc, qui pèse sur les exportateurs."
+    },
+    {
+     "sector": "Finance",
+     "prob": 55,
+     "why": "Banques et assurances suisses vivent des taux."
+    },
+    {
+     "sector": "Immobilier",
+     "prob": 45,
+     "why": "Foncières et hypothèques suisses suivent le taux BNS."
+    }
+   ],
+   "live": {
+    "label": "Site de la BNS (communiqué et Web TV)",
+    "url": "https://www.snb.ch/fr/"
+   }
   },
   {
    "when": "Sam 12.12",
-   "what": "Décision FDA sur l'imsidolimab (Vanda / AnaptysBio)"
+   "what": "Décision FDA sur l'imsidolimab (Vanda / AnaptysBio)",
+   "detail": "La FDA (l'autorité sanitaire américaine) dit si elle autorise le médicament. Oui : l'action peut bondir de 30 % ou plus. Non ou report : elle peut perdre la moitié de sa valeur. Effet faible sur le reste du secteur santé.",
+   "impact": [
+    {
+     "sector": "Biotech (Vanda, AnaptysBio)",
+     "prob": 95
+    },
+    {
+     "sector": "Santé (tout le secteur)",
+     "prob": 10
+    }
+   ],
+   "live": {
+    "label": "Actu VNDA en direct (Yahoo Finance)",
+    "url": "https://finance.yahoo.com/quote/VNDA/news/"
+   }
   },
   {
    "when": "Mar 22.12",
-   "what": "Décision FDA pour Mineralys (hypertension)"
+   "what": "Décision FDA pour Mineralys (hypertension)",
+   "detail": "La FDA (l'autorité sanitaire américaine) dit si elle autorise le médicament. Oui : l'action peut bondir de 30 % ou plus. Non ou report : elle peut perdre la moitié de sa valeur. Effet faible sur le reste du secteur santé.",
+   "impact": [
+    {
+     "sector": "Biotech (Mineralys)",
+     "prob": 95
+    },
+    {
+     "sector": "Santé (tout le secteur)",
+     "prob": 10
+    }
+   ],
+   "live": {
+    "label": "Actu MLYS en direct (Yahoo Finance)",
+    "url": "https://finance.yahoo.com/quote/MLYS/news/"
+   }
   },
   {
    "when": "Dim 27.12",
-   "what": "Décision FDA pour Praxis (épilepsie)"
+   "what": "Décision FDA pour Praxis (épilepsie)",
+   "detail": "La FDA (l'autorité sanitaire américaine) dit si elle autorise le médicament. Oui : l'action peut bondir de 30 % ou plus. Non ou report : elle peut perdre la moitié de sa valeur. Effet faible sur le reste du secteur santé.",
+   "impact": [
+    {
+     "sector": "Biotech (Praxis)",
+     "prob": 95
+    },
+    {
+     "sector": "Santé (tout le secteur)",
+     "prob": 10
+    }
+   ],
+   "live": {
+    "label": "Actu PRAX en direct (Yahoo Finance)",
+    "url": "https://finance.yahoo.com/quote/PRAX/news/"
+   }
   }
  ],
  "sources": [

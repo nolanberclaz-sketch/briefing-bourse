@@ -105,7 +105,20 @@ def validate(path: Path) -> dict:
         seen.add(x["symbol"])
     if "watchlist_notes" in b and not isinstance(b["watchlist_notes"], dict):
         raise Invalid(f"{where}.watchlist_notes: doit être un objet symbole → texte")
-    check_list(b, "agenda", where, {"when": str, "what": str})
+    for i, a in enumerate(check_list(b, "agenda", where, {"when": str, "what": str})):
+        w = f"{where}.agenda[{i}]"
+        if "detail" in a and not isinstance(a["detail"], str):
+            raise Invalid(f"{w}.detail: doit être un texte")
+        if "live" in a:
+            live = need(a, "live", dict, w)
+            if not str(need(live, "url", str, w + ".live")).startswith("https://"):
+                raise Invalid(f"{w}.live.url: doit commencer par https://")
+        for j, x in enumerate(a.get("impact", []) if "impact" in a else []):
+            if not isinstance(x, dict):
+                raise Invalid(f"{w}.impact[{j}]: doit être un objet")
+            need(x, "sector", str, f"{w}.impact[{j}]")
+            if not 0 <= need(x, "prob", int, f"{w}.impact[{j}]") <= 100:
+                raise Invalid(f"{w}.impact[{j}].prob: entier entre 0 et 100")
     need(b, "sources", list, where)
     return b
 

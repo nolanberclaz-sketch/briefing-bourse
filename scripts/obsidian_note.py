@@ -106,6 +106,13 @@ def note(b: dict, trends: dict) -> str:
     w("## Agenda (heure suisse)")
     for a in b["agenda"]:
         w(f"- **{a['when']}** : {a['what']}")
+        if a.get("detail"):
+            w(f"    - {a['detail']}")
+        if a.get("impact"):
+            w("    - Chance d'influencer (estimation) : " + ", ".join(
+                f"{x['sector']} {x['prob']} %" for x in sorted(a["impact"], key=lambda x: -x["prob"])))
+        if a.get("live", {}).get("url"):
+            w(f"    - [{a['live'].get('label') or 'Suivre en direct'}]({a['live']['url']})")
     w("")
     w(f"*Information, pas conseil financier. Sources : {', '.join(b.get('sources', []))}.*")
     return "\n".join(L) + "\n"

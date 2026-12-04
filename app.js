@@ -78,13 +78,40 @@ function renderToday() {
   $("news").innerHTML = b.news.map(n => `<li><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></li>`).join("");
   $("scen").innerHTML = b.scenarios.map(s => `<li class="scen"><div class="row-sb"><h3>${esc(s.title)}</h3><span class="p">${esc(s.prob)} %</span></div><div class="meter"><i style="width:${Math.min(100, s.prob)}%"></i></div><p>${esc(s.text)}</p></li>`).join("");
   $("scenNote").textContent = b.scen_note || "";
-  $("agenda").innerHTML = b.agenda.map(a => `<li class="ag"><span class="t">${esc(a.when)}</span><span class="w">${esc(a.what)}</span></li>`).join("");
+  $("agenda").innerHTML = b.agenda.map(agRow).join("");
   $("sources").textContent = "Sources : " + (b.sources || []).join(", ") + ".";
 
   const past = $("past");
   past.hidden = isLatest();
   if (!isLatest()) past.innerHTML = `<span>Briefing du ${esc(dLong(b.date))}</span><button type="button" id="backLatest">Revenir à aujourd'hui</button>`;
 }
+
+/* ---------- AGENDA (ligne dépliable : descriptif, impact par secteur, lien en direct) ---------- */
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+function agRow(a) {
+  const imp = (a.impact || []).slice().sort((x, y) => y.prob - x.prob);
+  const url = safeUrl(a.live?.url);
+  const more = a.detail || imp.length || url;
+  if (!more) return `<li class="ag"><div class="ag-hd"><span class="t">${esc(a.when)}</span><span class="w">${esc(a.what)}</span></div></li>`;
+  return `<li class="ag tap" role="button" tabindex="0" aria-expanded="false"><div class="ag-hd"><span class="t">${esc(a.when)}</span><span class="w">${esc(a.what)}</span><svg class="chev"><use href="#i-chev"/></svg></div>
+    <div class="ag-more" hidden>
+      ${a.detail ? `<p class="ag-d">${esc(a.detail)}</p>` : ""}
+      ${imp.length ? `<div class="ag-imp"><b>Chance d'influencer (estimation)</b>${imp.map(x => `<div class="ag-s"><div class="row-sb"><span>${esc(x.sector)}</span><span class="p">${esc(x.prob)} %</span></div><div class="meter"><i style="width:${Math.max(0, Math.min(100, x.prob))}%"></i></div>${x.why ? `<p>${esc(x.why)}</p>` : ""}</div>`).join("")}</div>` : ""}
+      ${url ? `<a class="ag-live" href="${esc(url)}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>${esc(a.live.label || "Suivre en direct")}</a>` : ""}
+    </div></li>`;
+}
+function toggleAg(li) {
+  const m = li.querySelector(".ag-more"); if (!m) return;
+  const open = m.hidden; m.hidden = !open; li.setAttribute("aria-expanded", open);
+}
+$("agenda").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const li = e.target.closest("li.ag.tap"); if (li) toggleAg(li);
+});
+$("agenda").addEventListener("keydown", e => {
+  const li = e.target.closest("li.ag.tap");
+  if (li && e.target === li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleAg(li); }
+});
 
 /* ---------- PARIS (carte partagée avec l'onglet Suisse) ---------- */
 function betCard(x) {
