@@ -131,6 +131,16 @@ button{font:inherit;color:inherit}
 .ag-s p{font-size:13px;color:var(--sec)}
 .ag-live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 15px;border-radius:99px;background:var(--fill);color:var(--blue);font-size:15px;font-weight:600;min-height:40px}
 .ag-live .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.cd{flex:none;font-size:13px;font-weight:600;color:var(--sec);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd.soon{color:var(--orange)}
+.cd.live{color:#fff;background:var(--red);padding:2px 8px;border-radius:99px}
+.ag.done .t,.ag.done .w{color:var(--ter)}
+.ag-syms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ag-sym{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:99px;padding:7px 13px;font-size:14px;color:var(--label);min-height:36px;cursor:pointer}
+.nextEv{display:block;width:100%;text-align:left;border:0;color:var(--label);cursor:pointer;padding:14px 16px;margin-top:12px}
+.nextEv h3{font-size:17px;font-weight:600;line-height:1.3;margin:4px 0 2px}
+.shEv{background:var(--fill);border-radius:12px;padding:12px 14px}
+.shEv p{font-size:15px}
 
 /* paris risqués */
 .seg{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}

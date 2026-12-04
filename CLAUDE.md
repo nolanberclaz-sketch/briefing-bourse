@@ -28,6 +28,7 @@ App web statique (HTML/CSS/JS sans dépendance) qui affiche un briefing bourse q
    - `suisse` : `intro`, `bns` {`rate`, `next`, `text`}, `fx_note`, `news[]`, `bets[]` (même format que `bets.items`, symboles jamais en double avec les paris généraux), `note`.
    - `tendances_notes` : {id de tendance → 1 phrase datée sur ce qui a bougé la veille}, seulement pour les tendances concernées par l'actu (ids dans `config/tendances.json`).
    - `watchlist_notes` : seulement pour les actions de la watchlist dont il y a vraiment une nouvelle.
+   - `agenda[]` : `when` (« Ven 4.12 · 14h30 », format lu par l'app pour le compte à rebours), `what`, et pour chaque événement important : `detail` (ce qui se passe, ce que ça change selon le résultat), `impact` [{`sector`, `prob` entier 0–100 = chance estimée d'influencer ce secteur, `why` facultatif}], `live` {`label`, `url` https officielle pour suivre en direct}, `symbols` facultatif (actions Yahoo concernées, ex. décision FDA).
    - Aucun chiffre inventé : si une donnée manque, dis-le dans la note correspondante.
 3. `python3 scripts/validate_briefing.py` doit afficher `OK`. Corrige jusqu'à ce que ce soit le cas.
 4. Commit (`Briefing du AAAA-MM-JJ`) et push sur `main`. L'Action met les cours à jour et GitHub Pages republie le site.

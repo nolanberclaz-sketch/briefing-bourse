@@ -79,6 +79,7 @@ function renderToday() {
   $("scen").innerHTML = b.scenarios.map(s => `<li class="scen"><div class="row-sb"><h3>${esc(s.title)}</h3><span class="p">${esc(s.prob)} %</span></div><div class="meter"><i style="width:${Math.min(100, s.prob)}%"></i></div><p>${esc(s.text)}</p></li>`).join("");
   $("scenNote").textContent = b.scen_note || "";
   $("agenda").innerHTML = b.agenda.map(agRow).join("");
+  agTick();
   $("sources").textContent = "Sources : " + (b.sources || []).join(", ") + ".";
 
   const past = $("past");
@@ -88,14 +89,55 @@ function renderToday() {
 
 /* ---------- AGENDA (ligne dépliable : descriptif, impact par secteur, lien en direct) ---------- */
 const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
-function agRow(a) {
+// « Ven 4.12 · 14h30 » → instant (heure suisse). Année tirée de la date du briefing.
+function zurichTs(y, mo, d, h, mi) {
+  const t = Date.UTC(y, mo - 1, d, h, mi);
+  const f = new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
+  const o = Object.fromEntries(f.formatToParts(new Date(t)).map(p => [p.type, +p.value]));
+  return t - (Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute) - t);
+}
+function agWhen(a) {
+  const m = /(\d{1,2})\.(\d{1,2})(?:.*?(\d{1,2})h(\d{2})?)?/.exec(a.when || ""); if (!m || !S.b) return null;
+  const [by, bm] = S.b.date.split("-").map(Number), mo = +m[2], y = mo < bm - 6 ? by + 1 : by;
+  const timed = m[3] != null;
+  return {ts: zurichTs(y, mo, +m[1], timed ? +m[3] : 0, timed ? +(m[4] || 0) : 0), timed};
+}
+function agStatus(ts, timed) {
+  const now = Date.now(), day = 864e5;
+  const z = t => new Date(t).toLocaleDateString("fr-CH", {timeZone: "Europe/Zurich"});
+  const sameDay = z(now) === z(ts);
+  if (timed) {
+    if (now >= ts + 2 * 36e5) return {cls: "past", txt: "Passé"};
+    if (now >= ts) return {cls: "live", txt: "En cours"};
+    const min = Math.round((ts - now) / 6e4);
+    if (min < 60) return {cls: "soon", txt: `dans ${min} min`};
+    if (sameDay || min < 12 * 60) return {cls: "soon", txt: `dans ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`};
+  } else {
+    if (sameDay) return {cls: "soon", txt: "Aujourd'hui"};
+    if (now > ts + day) return {cls: "past", txt: "Passé"};
+  }
+  const j = Math.ceil((ts - now) / day);
+  return {cls: "", txt: j <= 1 ? "demain" : `dans ${j} j`};
+}
+function agTick() {
+  for (const li of document.querySelectorAll("li.ag[data-ts]")) {
+    const st = agStatus(+li.dataset.ts, li.dataset.timed === "1"), c = li.querySelector(".cd");
+    c.textContent = st.txt; c.className = "cd " + st.cls; li.classList.toggle("done", st.cls === "past");
+  }
+  renderNextEv();
+}
+setInterval(agTick, 30000);
+function agRow(a, i) {
   const imp = (a.impact || []).slice().sort((x, y) => y.prob - x.prob);
-  const url = safeUrl(a.live?.url);
-  const more = a.detail || imp.length || url;
-  if (!more) return `<li class="ag"><div class="ag-hd"><span class="t">${esc(a.when)}</span><span class="w">${esc(a.what)}</span></div></li>`;
-  return `<li class="ag tap" role="button" tabindex="0" aria-expanded="false"><div class="ag-hd"><span class="t">${esc(a.when)}</span><span class="w">${esc(a.what)}</span><svg class="chev"><use href="#i-chev"/></svg></div>
+  const url = safeUrl(a.live?.url), syms = a.symbols || [];
+  const w = agWhen(a), cd = w ? `<span class="cd"></span>` : "";
+  const ts = w ? ` data-ts="${w.ts}" data-timed="${w.timed ? 1 : 0}"` : "";
+  const more = a.detail || imp.length || url || syms.length;
+  if (!more) return `<li class="ag" data-i="${i}"${ts}><div class="ag-hd"><span class="t">${esc(a.when)}</span>${cd}<span class="w">${esc(a.what)}</span></div></li>`;
+  return `<li class="ag tap" data-i="${i}"${ts} role="button" tabindex="0" aria-expanded="false"><div class="ag-hd"><span class="t">${esc(a.when)}</span>${cd}<span class="w">${esc(a.what)}</span><svg class="chev"><use href="#i-chev"/></svg></div>
     <div class="ag-more" hidden>
       ${a.detail ? `<p class="ag-d">${esc(a.detail)}</p>` : ""}
+      ${syms.length ? `<div class="ag-syms">${syms.map(sy => { const q = Q()[sy]; return `<button type="button" class="ag-sym" data-sym="${esc(sy)}"><b>${esc(sy)}</b>${q ? ` <span class="${cls(q.change_pct)}">${pct(q.change_pct)}</span>` : ""}</button>`; }).join("")}</div>` : ""}
       ${imp.length ? `<div class="ag-imp"><b>Chance d'influencer (estimation)</b>${imp.map(x => `<div class="ag-s"><div class="row-sb"><span>${esc(x.sector)}</span><span class="p">${esc(x.prob)} %</span></div><div class="meter"><i style="width:${Math.max(0, Math.min(100, x.prob))}%"></i></div>${x.why ? `<p>${esc(x.why)}</p>` : ""}</div>`).join("")}</div>` : ""}
       ${url ? `<a class="ag-live" href="${esc(url)}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>${esc(a.live.label || "Suivre en direct")}</a>` : ""}
     </div></li>`;
@@ -105,6 +147,7 @@ function toggleAg(li) {
   const open = m.hidden; m.hidden = !open; li.setAttribute("aria-expanded", open);
 }
 $("agenda").addEventListener("click", e => {
+  const sb = e.target.closest(".ag-sym"); if (sb) { openSheet(sb.dataset.sym, sb); return; }
   if (e.target.closest("a")) return;
   const li = e.target.closest("li.ag.tap"); if (li) toggleAg(li);
 });
@@ -112,6 +155,24 @@ $("agenda").addEventListener("keydown", e => {
   const li = e.target.closest("li.ag.tap");
   if (li && e.target === li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleAg(li); }
 });
+
+// Carte « Prochain événement » en haut d'Aujourd'hui
+function renderNextEv() {
+  const el = $("nextEv"); if (!el || !S.b) return;
+  const now = Date.now();
+  const nx = isLatest() ? S.b.agenda.map((a, i) => ({a, i, w: agWhen(a)})).filter(x => x.w && agStatus(x.w.ts, x.w.timed).cls !== "past").sort((x, y) => x.w.ts - y.w.ts)[0] : null;
+  if (!nx) { el.hidden = true; return; }
+  const st = agStatus(nx.w.ts, nx.w.timed), top = (nx.a.impact || []).slice().sort((x, y) => y.prob - x.prob)[0];
+  el.hidden = false; el.dataset.i = nx.i;
+  el.innerHTML = `<div class="row-sb"><span class="cap">Prochain événement</span><span class="cd ${st.cls}">${esc(st.txt)}</span></div>
+    <h3>${esc(nx.a.what)}</h3><p class="sec small">${esc(nx.a.when)}${top ? ` · touche surtout ${esc(top.sector)} (${esc(top.prob)} %)` : ""}</p>`;
+}
+$("nextEv").addEventListener("click", () => {
+  const li = document.querySelector(`#agenda li[data-i="${$("nextEv").dataset.i}"]`); if (!li) return;
+  if (li.classList.contains("tap") && li.querySelector(".ag-more").hidden) toggleAg(li);
+  li.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
+});
+const agFor = sym => (S.b?.agenda || []).filter(a => (a.symbols || []).includes(sym) && (!agWhen(a) || agStatus(agWhen(a).ts, agWhen(a).timed).cls !== "past"));
 
 /* ---------- PARIS (carte partagée avec l'onglet Suisse) ---------- */
 function betCard(x) {
@@ -519,7 +580,8 @@ function fillSheet() {
   const note = S.b.watchlist_notes?.[sym], tr = S.P.tracking?.[sym];
   $("shInfo").innerHTML = (bet ? `<div class="bet shBet"><div class="row-sb"><p class="fact">${esc(bet.fact)}</p><div class="rk" style="background:${rcol(bet.risk)}" aria-label="Risque ${esc(bet.risk)} sur 10">${esc(bet.risk)}</div></div><div class="ud"><div class="a"><b>Si ça explose</b>${esc(bet.upside)}</div><div class="b"><b>Si ça rate</b>${esc(bet.downside)}</div></div></div>` : "")
     + (tr && q ? `<p class="small mt12">Signalée le ${esc(dShort(tr.first_date))} à ${money(tr.first_price, tr.currency)} : <b class="${cls(q.last / tr.first_price - 1)}">${pct((q.last / tr.first_price - 1) * 100)}</b> depuis.</p>` : "")
-    + (note ? `<p class="wnote mt12">${esc(note)}</p>` : "");
+    + (note ? `<p class="wnote mt12">${esc(note)}</p>` : "")
+    + agFor(sym).map(a => { const w = agWhen(a), st = w ? agStatus(w.ts, w.timed) : null; return `<div class="shEv mt12"><span class="cap">À venir${st ? ` · ${esc(st.txt)}` : ""}</span><p><b>${esc(a.when)}</b> · ${esc(a.what)}</p>${a.detail ? `<p class="sec small mt4">${esc(a.detail)}</p>` : ""}</div>`; }).join("");
   const pf = pfGet(), p = pf.pos[sym], x = pxCHF(sym), isFx = sym.endsWith("=X") || sym.startsWith("^");
   $("shPos").textContent = isFx ? "Les indices et les devises ne s'achètent pas ici." :
     x == null ? "Cours en francs indisponible pour le moment." :

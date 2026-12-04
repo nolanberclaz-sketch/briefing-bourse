@@ -536,7 +536,11 @@
    "live": {
     "label": "Actu VNDA en direct (Yahoo Finance)",
     "url": "https://finance.yahoo.com/quote/VNDA/news/"
-   }
+   },
+   "symbols": [
+    "VNDA",
+    "ANAB"
+   ]
   },
   {
    "when": "Mar 22.12",
@@ -555,7 +559,10 @@
    "live": {
     "label": "Actu MLYS en direct (Yahoo Finance)",
     "url": "https://finance.yahoo.com/quote/MLYS/news/"
-   }
+   },
+   "symbols": [
+    "MLYS"
+   ]
   },
   {
    "when": "Dim 27.12",
@@ -574,7 +581,10 @@
    "live": {
     "label": "Actu PRAX en direct (Yahoo Finance)",
     "url": "https://finance.yahoo.com/quote/PRAX/news/"
-   }
+   },
+   "symbols": [
+    "PRAX"
+   ]
   }
  ],
  "sources": [

@@ -62,6 +62,10 @@ def collect() -> tuple[dict[str, str], dict[str, str]]:
             first_seen.setdefault(x["symbol"], b.get("date", p.stem))
         for i in b.get("indices", []):
             names.setdefault(i["symbol"], i.get("name", i["symbol"]))
+    latest = sorted(BRIEF_DIR.glob("????-??-??.json"))
+    for a in (load_json(latest[-1], {}).get("agenda", []) if latest else []):
+        for sym in a.get("symbols", []):
+            names.setdefault(sym, sym)  # actions liées à un événement de l'agenda
     return names, first_seen
 
 

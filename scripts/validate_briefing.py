@@ -113,6 +113,8 @@ def validate(path: Path) -> dict:
             live = need(a, "live", dict, w)
             if not str(need(live, "url", str, w + ".live")).startswith("https://"):
                 raise Invalid(f"{w}.live.url: doit commencer par https://")
+        if "symbols" in a and not (isinstance(a["symbols"], list) and all(isinstance(x, str) for x in a["symbols"])):
+            raise Invalid(f"{w}.symbols: liste de symboles Yahoo")
         for j, x in enumerate(a.get("impact", []) if "impact" in a else []):
             if not isinstance(x, dict):
                 raise Invalid(f"{w}.impact[{j}]: doit être un objet")
