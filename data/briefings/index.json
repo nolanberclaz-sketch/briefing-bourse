@@ -1,6 +1,11 @@
 {
   "briefings": [
     {
+      "date": "2026-12-04",
+      "headline": "Alerte de la NSA sur le chiffrement : le Bitcoin s'effondre, le quantique explose",
+      "risk": 7
+    },
+    {
       "date": "2026-12-03",
       "headline": "Les puces décrochent, la santé prend le relais, Salesforce chute de 10 % après la clôture",
       "risk": 7
