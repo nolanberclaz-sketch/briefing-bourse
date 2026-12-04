@@ -14,7 +14,7 @@
   "MED.SW": {
    "qty": 16.750419,
    "entry": 119.4,
-   "peak": 119.8,
+   "peak": 120.6,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "CHF"
@@ -113,74 +113,80 @@
    "v": 9976.74,
    "smi": 15129.0498,
    "spx": 7405.98
+  },
+  {
+   "d": "2026-12-04",
+   "v": 9989.15,
+   "smi": 15175.4199,
+   "spx": 7297.0698
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-03",
+ "last_run": "2026-12-04",
  "analysis": {
-  "d": "2026-12-03",
+  "d": "2026-12-04",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
-  "breadth": 54,
+  "breadth": 52,
   "radar": [
+   {
+    "sym": "SMMT",
+    "name": "Summit Therapeutics",
+    "r21": 79.7,
+    "r63": 65.0,
+    "vol": 21.6
+   },
    {
     "sym": "BION.SW",
     "name": "BB Biotech",
-    "r21": 16.2,
-    "r63": 11.1,
-    "vol": 1.7
+    "r21": 17.5,
+    "r63": 13.2,
+    "vol": 1.6
    },
    {
     "sym": "YPSN.SW",
     "name": "Ypsomed",
-    "r21": 10.8,
-    "r63": 14.3,
+    "r21": 13.7,
+    "r63": 15.1,
     "vol": 2.0
    },
    {
-    "sym": "CLTN.SW",
-    "name": "Coltene",
-    "r21": 9.3,
-    "r63": 13.5,
-    "vol": 1.7
+    "sym": "LAND.SW",
+    "name": "Landis+Gyr",
+    "r21": 2.3,
+    "r63": 24.4,
+    "vol": 2.1
    },
    {
     "sym": "SDZ.SW",
     "name": "Sandoz",
-    "r21": 2.3,
-    "r63": 23.2,
+    "r21": 1.7,
+    "r63": 24.7,
     "vol": 1.6
    },
    {
-    "sym": "DESN.SW",
-    "name": "Dottikon ES",
-    "r21": 5.8,
-    "r63": 12.0,
-    "vol": 2.6
+    "sym": "ALC.SW",
+    "name": "Alcon",
+    "r21": 4.8,
+    "r63": 17.9,
+    "vol": 1.6
    },
    {
-    "sym": "IMPN.SW",
-    "name": "Implenia",
-    "r21": 4.0,
-    "r63": 11.7,
-    "vol": 2.2
-   },
-   {
-    "sym": "ADEN.SW",
-    "name": "Adecco",
-    "r21": 7.4,
-    "r63": 6.5,
-    "vol": 3.9
-   },
-   {
-    "sym": "SUN.SW",
-    "name": "Sulzer",
+    "sym": "LLY",
+    "name": "Eli Lilly",
     "r21": 0.4,
-    "r63": 16.4,
-    "vol": 1.6
+    "r63": 23.9,
+    "vol": 1.8
+   },
+   {
+    "sym": "GALD.SW",
+    "name": "Galderma",
+    "r21": 0.7,
+    "r63": 20.8,
+    "vol": 1.5
    }
   ]
  },
