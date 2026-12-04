@@ -107,6 +107,8 @@ def validate(path: Path) -> dict:
         raise Invalid(f"{where}.watchlist_notes: doit être un objet symbole → texte")
     for i, a in enumerate(check_list(b, "agenda", where, {"when": str, "what": str})):
         w = f"{where}.agenda[{i}]"
+        if "result" in a and not isinstance(a["result"], str):
+            raise Invalid(f"{w}.result: doit être un texte")
         if "detail" in a and not isinstance(a["detail"], str):
             raise Invalid(f"{w}.detail: doit être un texte")
         if "live" in a:

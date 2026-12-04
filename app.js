@@ -127,19 +127,36 @@ function agTick() {
   renderNextEv();
 }
 setInterval(agTick, 30000);
+/* Fichier calendrier (.ics) : l'iPhone propose « Ajouter au calendrier », avec rappel 30 min avant */
+const icsName = a => (a.what || "evenement").split(/[:(]/)[0].trim().slice(0, 40).replace(/[^\p{L}\p{N} _-]/gu, "") || "evenement";
+const icsEsc = t => String(t || "").replace(/\\/g, "\\\\").replace(/[;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+function icsHref(a, w) {
+  const u = t => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const d = t => new Date(t).toLocaleDateString("sv-SE", {timeZone: "Europe/Zurich"}).replace(/-/g, "");
+  const top = (a.impact || []).slice().sort((x, y) => y.prob - x.prob).slice(0, 3).map(x => `${x.sector} ${x.prob} %`).join(", ");
+  const desc = [a.detail, top && "Secteurs touchés (estimation) : " + top, a.live?.url && "En direct : " + a.live.url, "Briefing Bourse · pas un conseil financier."].filter(Boolean).join("\n\n");
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Briefing Bourse//FR", "BEGIN:VEVENT",
+    `UID:${w.ts}-${icsName(a).replace(/\s/g, "")}@briefing-bourse`, `DTSTAMP:${u(Date.now())}`,
+    ...(w.timed ? [`DTSTART:${u(w.ts)}`, `DTEND:${u(w.ts + 36e5)}`] : [`DTSTART;VALUE=DATE:${d(w.ts)}`, `DTEND;VALUE=DATE:${d(w.ts + 864e5 + 36e5)}`]),
+    `SUMMARY:${icsEsc(a.what)}`, `DESCRIPTION:${icsEsc(desc)}`, ...(a.live?.url ? [`URL:${a.live.url}`] : []),
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(a.what)}`, `TRIGGER:${w.timed ? "-PT30M" : "PT9H"}`, "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"];
+  return "data:text/calendar;charset=utf-8," + encodeURIComponent(L.join("\r\n"));
+}
 function agRow(a, i) {
   const imp = (a.impact || []).slice().sort((x, y) => y.prob - x.prob);
   const url = safeUrl(a.live?.url), syms = a.symbols || [];
   const w = agWhen(a), cd = w ? `<span class="cd"></span>` : "";
   const ts = w ? ` data-ts="${w.ts}" data-timed="${w.timed ? 1 : 0}"` : "";
-  const more = a.detail || imp.length || url || syms.length;
+  const more = a.detail || a.result || imp.length || url || syms.length || w;
   if (!more) return `<li class="ag" data-i="${i}"${ts}><div class="ag-hd"><span class="t">${esc(a.when)}</span>${cd}<span class="w">${esc(a.what)}</span></div></li>`;
   return `<li class="ag tap" data-i="${i}"${ts} role="button" tabindex="0" aria-expanded="false"><div class="ag-hd"><span class="t">${esc(a.when)}</span>${cd}<span class="w">${esc(a.what)}</span><svg class="chev"><use href="#i-chev"/></svg></div>
     <div class="ag-more" hidden>
+      ${a.result ? `<div class="ag-res"><b>Résultat</b><p>${esc(a.result)}</p></div>` : ""}
       ${a.detail ? `<p class="ag-d">${esc(a.detail)}</p>` : ""}
       ${syms.length ? `<div class="ag-syms">${syms.map(sy => { const q = Q()[sy]; return `<button type="button" class="ag-sym" data-sym="${esc(sy)}"><b>${esc(sy)}</b>${q ? ` <span class="${cls(q.change_pct)}">${pct(q.change_pct)}</span>` : ""}</button>`; }).join("")}</div>` : ""}
       ${imp.length ? `<div class="ag-imp"><b>Chance d'influencer (estimation)</b>${imp.map(x => `<div class="ag-s"><div class="row-sb"><span>${esc(x.sector)}</span><span class="p">${esc(x.prob)} %</span></div><div class="meter"><i style="width:${Math.max(0, Math.min(100, x.prob))}%"></i></div>${x.why ? `<p>${esc(x.why)}</p>` : ""}</div>`).join("")}</div>` : ""}
-      ${url ? `<a class="ag-live" href="${esc(url)}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>${esc(a.live.label || "Suivre en direct")}</a>` : ""}
+      <div class="ag-acts">${url ? `<a class="ag-live" href="${esc(url)}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>${esc(a.live.label || "Suivre en direct")}</a>` : ""}${w && agStatus(w.ts, w.timed).cls !== "past" ? `<a class="ag-cal" href="${icsHref(a, w)}" download="${esc(icsName(a))}.ics"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ajouter au calendrier</a>` : ""}</div>
     </div></li>`;
 }
 function toggleAg(li) {
@@ -296,7 +313,8 @@ function renderWatchlist() {
   if (WL.sort === "nom") list = [...list].sort((a, b) => nameOf(a).localeCompare(nameOf(b), "fr"));
   $("wl").innerHTML = list.map(sym => {
     const bet = allBets().find(x => x.symbol === sym);
-    return stockRow(sym, nameOf(sym), sym + (bet ? ` · pari ${bet.risk}/10` : ""), {note: notes[sym], del: S.edit});
+    const ev = agFor(sym)[0], evw = ev && agWhen(ev);
+    return stockRow(sym, nameOf(sym), sym + (bet ? ` · pari ${bet.risk}/10` : "") + (ev ? ` · 📅 ${evw ? agStatus(evw.ts, evw.timed).txt : ev.when}` : ""), {note: notes[sym], del: S.edit});
   }).join("") || `<li class="empty">Ta watchlist est vide. Cherche une action ci-dessus.</li>`;
   for (const b of $("wlSort").children) b.setAttribute("aria-pressed", b.dataset.s === WL.sort);
   $("wlCount").textContent = `${list.length} action${list.length > 1 ? "s" : ""}`;

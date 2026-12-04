@@ -106,6 +106,8 @@ def note(b: dict, trends: dict) -> str:
     w("## Agenda (heure suisse)")
     for a in b["agenda"]:
         w(f"- **{a['when']}** : {a['what']}")
+        if a.get("result"):
+            w(f"    - **Résultat** : {a['result']}")
         if a.get("detail"):
             w(f"    - {a['detail']}")
         if a.get("impact"):
