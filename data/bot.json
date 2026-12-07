@@ -30,7 +30,7 @@
   "TECN.SW": {
    "qty": 8.019246,
    "entry": 249.4,
-   "peak": 251.6,
+   "peak": 252.0,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "CHF"
@@ -119,73 +119,79 @@
    "v": 9989.15,
    "smi": 15175.4199,
    "spx": 7297.0698
+  },
+  {
+   "d": "2026-12-07",
+   "v": 9938.31,
+   "smi": 15144.25,
+   "spx": 7222.54
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-04",
+ "last_run": "2026-12-07",
  "analysis": {
-  "d": "2026-12-04",
+  "d": "2026-12-07",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
-  "breadth": 52,
+  "breadth": 54,
   "radar": [
    {
     "sym": "SMMT",
     "name": "Summit Therapeutics",
-    "r21": 79.7,
-    "r63": 65.0,
+    "r21": 100.8,
+    "r63": 64.9,
     "vol": 21.6
    },
    {
-    "sym": "BION.SW",
-    "name": "BB Biotech",
-    "r21": 17.5,
-    "r63": 13.2,
-    "vol": 1.6
+    "sym": "DOCM.SW",
+    "name": "DocMorris",
+    "r21": 7.3,
+    "r63": 65.5,
+    "vol": 3.7
+   },
+   {
+    "sym": "KUD.SW",
+    "name": "Kudelski",
+    "r21": 15.4,
+    "r63": 20.8,
+    "vol": 3.9
    },
    {
     "sym": "YPSN.SW",
     "name": "Ypsomed",
-    "r21": 13.7,
-    "r63": 15.1,
+    "r21": 13.9,
+    "r63": 16.7,
     "vol": 2.0
    },
    {
-    "sym": "LAND.SW",
-    "name": "Landis+Gyr",
-    "r21": 2.3,
-    "r63": 24.4,
-    "vol": 2.1
-   },
-   {
-    "sym": "SDZ.SW",
-    "name": "Sandoz",
-    "r21": 1.7,
-    "r63": 24.7,
-    "vol": 1.6
-   },
-   {
-    "sym": "ALC.SW",
-    "name": "Alcon",
-    "r21": 4.8,
-    "r63": 17.9,
+    "sym": "BION.SW",
+    "name": "BB Biotech",
+    "r21": 15.5,
+    "r63": 10.8,
     "vol": 1.6
    },
    {
     "sym": "LLY",
     "name": "Eli Lilly",
-    "r21": 0.4,
-    "r63": 23.9,
+    "r21": 4.7,
+    "r63": 27.1,
     "vol": 1.8
+   },
+   {
+    "sym": "ADEN.SW",
+    "name": "Adecco",
+    "r21": 13.7,
+    "r63": 8.1,
+    "vol": 3.9
    },
    {
     "sym": "GALD.SW",
     "name": "Galderma",
-    "r21": 0.7,
-    "r63": 20.8,
+    "r21": 1.7,
+    "r63": 25.4,
     "vol": 1.5
    }
   ]
