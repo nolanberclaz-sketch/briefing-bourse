@@ -1,6 +1,11 @@
 {
   "briefings": [
     {
+      "date": "2026-12-08",
+      "headline": "Nvidia avoue des failles de contrôle, l'IA rechute avant la Fed",
+      "risk": 8
+    },
+    {
       "date": "2026-12-07",
       "headline": "Semaine de la Fed : la tech chute, l'emploi américain recule, le Bitcoin passe sous 45 000 $",
       "risk": 8
