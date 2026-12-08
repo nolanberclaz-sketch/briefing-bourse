@@ -6,7 +6,7 @@
   "GIVN.SW": {
    "qty": 0.404138,
    "entry": 4124.0,
-   "peak": 4233.0,
+   "peak": 4269.0,
    "d": "2026-12-02",
    "cost": 1666.67,
    "ccy": "CHF"
@@ -14,7 +14,7 @@
   "SOON.SW": {
    "qty": 5.657389,
    "entry": 294.6,
-   "peak": 304.2,
+   "peak": 307.4,
    "d": "2026-12-02",
    "cost": 1666.67,
    "ccy": "CHF"
@@ -22,7 +22,7 @@
   "LONN.SW": {
    "qty": 2.461114,
    "entry": 677.2,
-   "peak": 708.0,
+   "peak": 709.0,
    "d": "2026-12-02",
    "cost": 1666.67,
    "ccy": "CHF"
@@ -144,74 +144,80 @@
    "v": 10236.95,
    "smi": 15144.25,
    "spx": 7222.54
+  },
+  {
+   "d": "2026-12-08",
+   "v": 10237.93,
+   "smi": 15129.4902,
+   "spx": 7257.0801
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-07",
+ "last_run": "2026-12-08",
  "analysis": {
-  "d": "2026-12-07",
+  "d": "2026-12-08",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
-  "breadth": 68,
+  "breadth": 70,
   "radar": [
    {
     "sym": "SDZ.SW",
     "name": "Sandoz",
-    "r21": 1.4,
-    "r63": 25.3,
+    "r21": 1.1,
+    "r63": 29.2,
     "vol": 1.6
    },
    {
     "sym": "NOVN.SW",
     "name": "Novartis",
-    "r21": 0.3,
-    "r63": 19.6,
+    "r21": 0.1,
+    "r63": 19.1,
     "vol": 1.4
    },
    {
     "sym": "ZURN.SW",
     "name": "Zurich Insurance",
-    "r21": 6.3,
+    "r21": 5.9,
     "r63": 14.5,
-    "vol": 1.0
-   },
-   {
-    "sym": "NESN.SW",
-    "name": "Nestlé",
-    "r21": 2.6,
-    "r63": 13.3,
     "vol": 1.0
    },
    {
     "sym": "AMRZ.SW",
     "name": "Amrize",
-    "r21": 6.8,
-    "r63": 10.8,
-    "vol": 1.5
+    "r21": 4.3,
+    "r63": 11.8,
+    "vol": 1.4
+   },
+   {
+    "sym": "NESN.SW",
+    "name": "Nestlé",
+    "r21": 1.7,
+    "r63": 12.7,
+    "vol": 1.0
    },
    {
     "sym": "XLV",
     "name": "Health Care Select Sector SPDR",
     "r21": 0.2,
-    "r63": 10.9,
-    "vol": 1.3
-   },
-   {
-    "sym": "CSSMI.SW",
-    "name": "iShares SMI ETF",
-    "r21": 2.3,
-    "r63": 9.7,
-    "vol": 0.8
+    "r63": 11.1,
+    "vol": 1.2
    },
    {
     "sym": "SLHN.SW",
     "name": "Swiss Life",
-    "r21": 2.2,
-    "r63": 9.4,
+    "r21": 1.9,
+    "r63": 10.1,
     "vol": 1.1
+   },
+   {
+    "sym": "CSSMI.SW",
+    "name": "iShares SMI ETF",
+    "r21": 1.1,
+    "r63": 10.2,
+    "vol": 0.8
    }
   ]
  },

@@ -22,7 +22,7 @@
   "UHR.SW": {
    "qty": 9.328358,
    "entry": 214.4,
-   "peak": 214.6,
+   "peak": 216.5,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "CHF"
@@ -30,7 +30,7 @@
   "TECN.SW": {
    "qty": 8.019246,
    "entry": 249.4,
-   "peak": 252.0,
+   "peak": 259.0,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "CHF"
@@ -38,7 +38,7 @@
   "RSGN.SW": {
    "qty": 93.046989,
    "entry": 21.28,
-   "peak": 21.28,
+   "peak": 21.34,
    "d": "2026-12-02",
    "cost": 1980.04,
    "ccy": "CHF"
@@ -125,74 +125,80 @@
    "v": 9938.31,
    "smi": 15144.25,
    "spx": 7222.54
+  },
+  {
+   "d": "2026-12-08",
+   "v": 10014.79,
+   "smi": 15129.4902,
+   "spx": 7257.0801
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-07",
+ "last_run": "2026-12-08",
  "analysis": {
-  "d": "2026-12-07",
+  "d": "2026-12-08",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
-  "breadth": 54,
+  "breadth": 50,
   "radar": [
    {
     "sym": "SMMT",
     "name": "Summit Therapeutics",
-    "r21": 100.8,
-    "r63": 64.9,
-    "vol": 21.6
-   },
-   {
-    "sym": "DOCM.SW",
-    "name": "DocMorris",
-    "r21": 7.3,
-    "r63": 65.5,
-    "vol": 3.7
+    "r21": 56.4,
+    "r63": 45.6,
+    "vol": 21.8
    },
    {
     "sym": "KUD.SW",
     "name": "Kudelski",
-    "r21": 15.4,
-    "r63": 20.8,
-    "vol": 3.9
+    "r21": 25.9,
+    "r63": 38.3,
+    "vol": 4.5
+   },
+   {
+    "sym": "NET",
+    "name": "Cloudflare",
+    "r21": 39.9,
+    "r63": 19.7,
+    "vol": 5.4
    },
    {
     "sym": "YPSN.SW",
     "name": "Ypsomed",
-    "r21": 13.9,
-    "r63": 16.7,
+    "r21": 14.8,
+    "r63": 18.9,
     "vol": 2.0
+   },
+   {
+    "sym": "SDZ.SW",
+    "name": "Sandoz",
+    "r21": 1.1,
+    "r63": 29.2,
+    "vol": 1.6
    },
    {
     "sym": "BION.SW",
     "name": "BB Biotech",
-    "r21": 15.5,
-    "r63": 10.8,
+    "r21": 11.6,
+    "r63": 13.1,
     "vol": 1.6
-   },
-   {
-    "sym": "LLY",
-    "name": "Eli Lilly",
-    "r21": 4.7,
-    "r63": 27.1,
-    "vol": 1.8
-   },
-   {
-    "sym": "ADEN.SW",
-    "name": "Adecco",
-    "r21": 13.7,
-    "r63": 8.1,
-    "vol": 3.9
    },
    {
     "sym": "GALD.SW",
     "name": "Galderma",
     "r21": 1.7,
-    "r63": 25.4,
+    "r63": 26.1,
     "vol": 1.5
+   },
+   {
+    "sym": "LAND.SW",
+    "name": "Landis+Gyr",
+    "r21": 3.0,
+    "r63": 23.7,
+    "vol": 2.1
    }
   ]
  },
