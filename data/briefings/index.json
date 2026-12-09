@@ -1,6 +1,11 @@
 {
   "briefings": [
     {
+      "date": "2026-12-09",
+      "headline": "Jour de Fed : Wall Street rebondit timidement avant la hausse de taux attendue ce soir",
+      "risk": 8
+    },
+    {
       "date": "2026-12-08",
       "headline": "Nvidia avoue des failles de contrôle, l'IA rechute avant la Fed",
       "risk": 8
