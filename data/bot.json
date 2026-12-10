@@ -137,74 +137,80 @@
    "v": 9947.65,
    "smi": 15129.1904,
    "spx": 7258.0698
+  },
+  {
+   "d": "2026-12-10",
+   "v": 9819.2,
+   "smi": 14918.2197,
+   "spx": 7046.5698
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-09",
+ "last_run": "2026-12-10",
  "analysis": {
-  "d": "2026-12-09",
+  "d": "2026-12-10",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
-  "breadth": 51,
+  "breadth": 43,
   "radar": [
    {
     "sym": "SMMT",
     "name": "Summit Therapeutics",
-    "r21": 44.1,
-    "r63": 51.2,
-    "vol": 21.8
+    "r21": 38.9,
+    "r63": 41.1,
+    "vol": 21.7
    },
    {
     "sym": "PANW",
     "name": "Palo Alto Networks",
-    "r21": 37.8,
-    "r63": 34.7,
-    "vol": 4.9
-   },
-   {
-    "sym": "KUD.SW",
-    "name": "Kudelski",
-    "r21": 25.0,
-    "r63": 26.9,
-    "vol": 4.5
-   },
-   {
-    "sym": "YPSN.SW",
-    "name": "Ypsomed",
-    "r21": 14.6,
-    "r63": 27.8,
-    "vol": 1.7
+    "r21": 34.6,
+    "r63": 32.8,
+    "vol": 5.1
    },
    {
     "sym": "BIOV.SW",
     "name": "BioVersys",
-    "r21": 19.1,
-    "r63": 2.9,
-    "vol": 8.3
+    "r21": 27.0,
+    "r63": 6.3,
+    "vol": 8.2
+   },
+   {
+    "sym": "KUD.SW",
+    "name": "Kudelski",
+    "r21": 10.6,
+    "r63": 19.3,
+    "vol": 5.2
+   },
+   {
+    "sym": "CLTN.SW",
+    "name": "Coltene",
+    "r21": 10.1,
+    "r63": 15.4,
+    "vol": 1.9
+   },
+   {
+    "sym": "IMPN.SW",
+    "name": "Implenia",
+    "r21": 2.1,
+    "r63": 23.3,
+    "vol": 2.2
+   },
+   {
+    "sym": "BION.SW",
+    "name": "BB Biotech",
+    "r21": 6.7,
+    "r63": 11.8,
+    "vol": 1.7
    },
    {
     "sym": "NET",
     "name": "Cloudflare",
-    "r21": 19.0,
-    "r63": 12.4,
-    "vol": 5.6
-   },
-   {
-    "sym": "LAND.SW",
-    "name": "Landis+Gyr",
-    "r21": 5.2,
-    "r63": 24.0,
-    "vol": 2.1
-   },
-   {
-    "sym": "SDZ.SW",
-    "name": "Sandoz",
-    "r21": 2.5,
-    "r63": 28.1,
-    "vol": 1.5
+    "r21": 8.2,
+    "r63": 7.9,
+    "vol": 5.8
    }
   ]
  },
