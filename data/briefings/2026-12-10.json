@@ -1,0 +1,540 @@
+{
+ "date": "2026-12-10",
+ "label": "Jeudi 10 décembre 2026 · analyse de la séance d'hier (mercredi 09.12)",
+ "headline": "La Fed monte ses taux et en promet deux de plus en 2027 ; à 9h30, la BNS",
+ "lede": "Comme prévu, la Fed a relevé ses taux de 0,25 point à 4,00–4,25 %, à l'unanimité, malgré la demande de baisse de Trump. Surprise : ses prévisions montrent deux, voire trois hausses en 2027. Les indices ont fini à plat, le taux à 10 ans est retombé sous 5 % (4,94 %) et le Bitcoin a repassé 50 000 $. Après la clôture, Broadcom gagne environ 4 % grâce à des résultats records dans l'IA. Aujourd'hui : la BNS à 9h30 (statu quo attendu, mais une hausse surprise est possible), puis l'inflation américaine à 14h30.",
+ "risk": {
+  "score": 7,
+  "label": "Élevé",
+  "why": "Le VIX redescend (20,7) et la Fed n'a pas créé de panique, mais elle prévoit encore deux hausses en 2027. Deux rendez-vous aujourd'hui (BNS, inflation américaine) peuvent faire bouger fort le marché."
+ },
+ "indices": [
+  {
+   "name": "Nasdaq",
+   "symbol": "^IXIC",
+   "change": 0.16,
+   "level": "24 063"
+  },
+  {
+   "name": "S&P 500",
+   "symbol": "^GSPC",
+   "change": 0.01,
+   "level": "7 258"
+  },
+  {
+   "name": "Dow Jones",
+   "symbol": "^DJI",
+   "change": -0.01,
+   "level": "50 735"
+  },
+  {
+   "name": "Russell 2000",
+   "symbol": "^RUT",
+   "change": 0.68,
+   "level": "2 735"
+  },
+  {
+   "name": "SMI (Suisse)",
+   "symbol": "^SSMI",
+   "change": 0.0,
+   "level": "15 129"
+  }
+ ],
+ "kpis": [
+  {
+   "name": "Taux 10 ans US",
+   "term": "Taux à 10 ans",
+   "value": "4,94 %",
+   "change": "−7 pb mercredi",
+   "trend": "up"
+  },
+  {
+   "name": "VIX (peur)",
+   "term": "VIX",
+   "value": "20,7",
+   "change": "−5 %",
+   "trend": "up"
+  },
+  {
+   "name": "Bitcoin",
+   "term": "Bitcoin",
+   "value": "≈ 50 100 $",
+   "change": "+5,9 %",
+   "trend": "up"
+  },
+  {
+   "name": "Or (once)",
+   "term": "Or",
+   "value": "3 862 $",
+   "change": "+1,7 %",
+   "trend": "up"
+  },
+  {
+   "name": "Pétrole Brent",
+   "term": "Brent",
+   "value": "88,11 $",
+   "change": "−2,9 %",
+   "trend": "up"
+  },
+  {
+   "name": "Taux Fed",
+   "term": "Taux directeur",
+   "value": "4,00–4,25 %",
+   "change": "+0,25 point le 9.12",
+   "trend": "dn"
+  }
+ ],
+ "kpi_note": "Clôtures du mercredi 9 décembre. La Fed a relevé ses taux ; ses membres voient en médiane un taux de 4,6 % fin 2027, soit deux hausses de plus.",
+ "news": [
+  {
+   "title": "La Fed monte ses taux à 4,00–4,25 %",
+   "text": "Hausse de 0,25 point votée à 12 contre 0, la 2e de l'année, malgré l'appel de Trump à une baisse « géante ». Le président de la Fed Kevin Warsh dit que l'inflation « n'empire pas, mais ne s'améliore pas ». Le taux médian prévu pour fin 2027 passe à 4,6 % (4,1 % en septembre) : deux hausses de plus, voire trois. C'est plus dur que ce qu'attendaient les économistes."
+  },
+  {
+   "title": "Marché calme, taux en baisse",
+   "text": "S&P 500 +0,01 %, Nasdaq +0,16 %, Dow −0,01 %, Russell 2000 +0,68 %. Le taux à 10 ans recule à 4,94 % et le VIX à 20,7. Nvidia rebondit de 2,3 % (132,82 $), Cerebras +10 %."
+  },
+  {
+   "title": "Broadcom : trimestre record grâce à l'IA",
+   "text": "Chiffre d'affaires 35,4 milliards $ (+97 % sur un an), dont 22,3 milliards $ de puces IA (+245 %). Il prévoit 38,7 milliards $ au prochain trimestre (le marché attendait ≈ 37 milliards $) et annonce un rachat d'actions de 20 milliards $. L'action gagne environ 4 % après la clôture (≈ 330 $)."
+  },
+  {
+   "title": "Bitcoin repasse 50 000 $",
+   "text": "+5,9 % mercredi à ≈ 50 100 $, après un plus bas à 40 782 $ samedi. Strategy +8,9 %. L'or gagne 1,7 % à 3 862 $, le Brent recule de 2,9 % à 88,11 $."
+  },
+  {
+   "title": "Aujourd'hui : BNS puis inflation américaine",
+   "text": "9h30 : la BNS (taux à 0 %). Les marchés ne voient qu'environ 15 % de chances d'une hausse, mais Raiffeisen et EFG en attendent une dès aujourd'hui. 14h30 : inflation américaine de novembre, le chiffre qui dira si la Fed doit vraiment encore monter en 2027."
+  }
+ ],
+ "scenarios": [
+  {
+   "title": "Soulagement",
+   "prob": 35,
+   "text": "Inflation américaine sage cet après-midi : le marché parie que la Fed ne fera pas toutes ses hausses prévues. La tech rebondit, aidée par Broadcom."
+  },
+  {
+   "title": "Marché qui hésite",
+   "prob": 40,
+   "text": "Inflation en ligne : les indices restent dans une fourchette étroite, la tech reste nerveuse autour de Nvidia, le taux à 10 ans reste vers 5 %."
+  },
+  {
+   "title": "Inflation qui surprend",
+   "prob": 25,
+   "text": "Inflation plus forte que prévu : le marché croit aux trois hausses de 2027, le 10 ans repasse au-dessus de 5,1 %, la tech et la crypto rechutent."
+  }
+ ],
+ "scen_note": "Probabilités = estimation de ce briefing à partir des données du jour, pas une prévision officielle.",
+ "sectors": {
+  "intro": "En 2026, le gagnant reste l'énergie, devant les secteurs défensifs (consommation de base, santé). Mercredi, jour de Fed, peu de mouvement ; les petites capitalisations et la crypto rebondissent. (Performances depuis janvier au 1er décembre.)",
+  "ytd": [
+   {
+    "name": "Énergie",
+    "pct": 36.8
+   },
+   {
+    "name": "Conso. base",
+    "pct": 20.6
+   },
+   {
+    "name": "Santé",
+    "pct": 18.6
+   },
+   {
+    "name": "Matériaux",
+    "pct": 13.7
+   },
+   {
+    "name": "SMI (Suisse)",
+    "pct": 13.1
+   },
+   {
+    "name": "Immobilier",
+    "pct": 10.1
+   },
+   {
+    "name": "Tech (IT)",
+    "pct": 6.6
+   },
+   {
+    "name": "Finance",
+    "pct": 0.9
+   }
+  ],
+  "themes": [
+   {
+    "name": "Tech & IA",
+    "trend": "up",
+    "status": "Rebond",
+    "text": "Mercredi : Nvidia +2,3 %, Cerebras +10 %. Après la clôture, Broadcom +4 % grâce à des puces IA en hausse de 245 % sur un an : la demande en IA reste très forte.",
+    "watch": "Inflation américaine aujourd'hui, rapport officiel de Nvidia"
+   },
+   {
+    "name": "Énergie & pétrole",
+    "trend": "dn",
+    "status": "Recul",
+    "text": "Meilleur secteur de l'année (+37 %), mais le Brent recule encore de 2,9 % mercredi à 88,11 $.",
+    "watch": "Situation dans le Golfe, OPEP+"
+   },
+   {
+    "name": "Santé & biotech",
+    "trend": "up",
+    "status": "Solide",
+    "text": "Valeur refuge de 2026. Mardi, journée difficile pour les biotechs volatiles : Summit −10 %, Praxis −5,6 %, Mineralys −5 %.",
+    "watch": "Décisions FDA les 12, 22 et 27 décembre"
+   },
+   {
+    "name": "Consommation de base",
+    "trend": "up",
+    "status": "Défensif",
+    "text": "Nestlé, Procter & Gamble, etc. : +20 % sur l'année. Ce que les investisseurs achètent quand ils ont peur. Nestlé +1,2 % mercredi.",
+    "watch": "Kroger jeudi : comment les ménages tiennent face à l'inflation"
+   },
+   {
+    "name": "Finance & banques",
+    "trend": "fl",
+    "status": "À plat",
+    "text": "Presque inchangé sur l'année. Des taux plus hauts aident les marges, mais font craindre des défauts de crédit.",
+    "watch": "Taux à 10 ans autour de 5 %"
+   },
+   {
+    "name": "Nucléaire & uranium",
+    "trend": "dn",
+    "status": "Écrasé, rebond timide",
+    "text": "Mercredi : Oklo +3 %, NuScale −4,7 %. Le secteur reste en forte baisse sur un mois (NuScale −44 %, Oklo −27 %).",
+    "watch": "Contrats électriques avec les data centers"
+   },
+   {
+    "name": "Quantique",
+    "trend": "up",
+    "status": "Rebond",
+    "text": "Mercredi : IonQ +3,6 %, Rigetti +3,3 %. Ces actions restent en baisse sur un mois après le yo-yo de début décembre.",
+    "watch": "Suite de l'alerte NSA, humeur sur l'IA"
+   },
+   {
+    "name": "Espace",
+    "trend": "up",
+    "status": "Rebond",
+    "text": "Mardi : Rocket Lab +4,9 %, AST SpaceMobile +1,1 %. Volatilité ≈ 3 fois celle du marché.",
+    "watch": "Lancements, contrats satellites"
+   },
+   {
+    "name": "Défense européenne",
+    "trend": "up",
+    "status": "Rebond",
+    "text": "Rheinmetall +2,4 % mercredi à 789,60 €, environ −50 % depuis janvier.",
+    "watch": "Pourparlers sur l'Ukraine, budgets européens"
+   },
+   {
+    "name": "Or & métaux",
+    "trend": "up",
+    "status": "Rebond",
+    "text": "L'or gagne 1,7 % mercredi à 3 862 $, aidé par la baisse du taux à 10 ans.",
+    "watch": "Emploi vendredi, Fed le 9 décembre"
+   },
+   {
+    "name": "Crypto",
+    "trend": "up",
+    "status": "Rebond",
+    "text": "Le Bitcoin repasse 50 000 $ (+5,9 % mercredi) après son plus bas à 40 782 $ samedi. Strategy +8,9 %.",
+    "watch": "Inflation américaine aujourd'hui"
+   },
+   {
+    "name": "Suisse",
+    "trend": "up",
+    "status": "Attente BNS",
+    "text": "SMI stable mercredi à 15 129 points, +14,2 % depuis janvier. UBS +1,3 %.",
+    "watch": "BNS aujourd'hui à 9h30"
+   }
+  ],
+  "note": "Performances par secteur arrêtées au 27 novembre (FactSet via MarketWatch) ; SMI au 1er décembre (finanzen.ch)."
+ },
+ "bets": {
+  "intro": "Des actions de niche qui peuvent faire ×2 ou ×3, ou perdre presque tout. Pas que de l'IA : biotech, nucléaire, quantique, espace, crypto, défense. Chaque carte dit ce qui peut faire exploser l'action et ce qui peut la faire chuter.",
+  "items": [
+   {
+    "name": "Summit Therapeutics",
+    "symbol": "SMMT",
+    "exchange": "Nasdaq",
+    "theme": "Biotech",
+    "risk": 9,
+    "fact": "25,70 $ (+0,6 % le 9.12), encore +44 % en un mois",
+    "upside": "Son médicament contre le cancer du poumon bat le Keytruda. Si la survie globale confirme et que la FDA approuve, ça peut encore monter fortement.",
+    "downside": "La survie n'est qu'une tendance pour l'instant, plus d'effets secondaires graves, et la FDA a déjà été sceptique. Après une hausse aussi rapide, les chutes de 10 % en un jour vont continuer."
+   },
+   {
+    "name": "Praxis Precision",
+    "symbol": "PRAX",
+    "exchange": "Nasdaq",
+    "theme": "Biotech",
+    "risk": 9,
+    "fact": "373,58 $ (+0,7 % le 9.12), +12 % en un mois ; décision FDA le 27 décembre",
+    "upside": "Médicament contre des épilepsies génétiques avec −53 % de crises dans l'essai. Une approbation peut faire bondir l'action.",
+    "downside": "Décision déjà repoussée une fois. Un refus de la FDA = chute de 50 % ou plus en un jour."
+   },
+   {
+    "name": "Mineralys Therapeutics",
+    "symbol": "MLYS",
+    "exchange": "Nasdaq",
+    "theme": "Biotech",
+    "risk": 8,
+    "fact": "13,99 $ (+3,3 % le 9.12) ; décision FDA le 22 décembre",
+    "upside": "Traitement de l'hypertension, un marché énorme. Approbation = cible de rachat possible par un grand labo.",
+    "downside": "Refus ou retard de la FDA. Concurrence de grands groupes sur le même mécanisme."
+   },
+   {
+    "name": "Rigetti Computing",
+    "symbol": "RGTI",
+    "exchange": "Nasdaq",
+    "theme": "Quantique",
+    "risk": 10,
+    "fact": "11,30 $ (+3,3 % le 9.12), −13 % en un mois",
+    "upside": "Si le quantique devient une vraie industrie, les petits acteurs peuvent multiplier leur valeur. Bouge de +15 % sur la moindre bonne nouvelle du secteur.",
+    "downside": "Chiffre d'affaires de 1,4 million $ au 3e trimestre (−27 %), valorisation délirante, émissions d'actions qui diluent. Peut perdre encore beaucoup."
+   },
+   {
+    "name": "IonQ",
+    "symbol": "IONQ",
+    "exchange": "NYSE",
+    "theme": "Quantique",
+    "risk": 8,
+    "fact": "32,17 $ (+3,6 % le 9.12), −9 % en un mois",
+    "upside": "Le leader du quantique coté : 173,8 millions $ de revenus au 3e trimestre et prévision 2026 relevée à plus de 500 millions $.",
+    "downside": "Toujours chère (≈ 40 fois les ventes) et elle suit l'humeur de l'IA. −8 % en un jour sans nouvelle, c'est courant."
+   },
+   {
+    "name": "Oklo",
+    "symbol": "OKLO",
+    "exchange": "NYSE",
+    "theme": "Nucléaire",
+    "risk": 9,
+    "fact": "19,70 $ (+3,3 % le 9.12), −27 % en un mois",
+    "upside": "Petits réacteurs pour data centers. Si un gros contrat électrique tombe, le titre peut doubler vite.",
+    "downside": "Aucun revenu à ce jour, premier courant commercial encore loin. Le secteur a perdu jusqu'à 74 % cette année."
+   },
+   {
+    "name": "NuScale Power",
+    "symbol": "SMR",
+    "exchange": "NYSE",
+    "theme": "Nucléaire",
+    "risk": 10,
+    "fact": "3,07 $ (−4,7 % le 9.12), −44 % en un mois",
+    "upside": "Le titre valait 23 $ au plus haut sur un an. Le moindre contrat (accord ENTRA1-TVA) peut le faire exploser.",
+    "downside": "Revenus effondrés de 97 %, plus de prévisions. Un « penny stock » en devenir si rien ne se concrétise."
+   },
+   {
+    "name": "Energy Fuels",
+    "symbol": "UUUU",
+    "exchange": "NYSE American",
+    "theme": "Uranium",
+    "risk": 8,
+    "fact": "5,67 $ le 9.12, −22 % en un mois",
+    "upside": "Prévoit environ 1 million de livres d'uranium. Profite de toute hausse du prix de l'uranium.",
+    "downside": "Suit le prix de l'uranium et l'humeur IA/nucléaire, très volatile."
+   },
+   {
+    "name": "AST SpaceMobile",
+    "symbol": "ASTS",
+    "exchange": "Nasdaq",
+    "theme": "Espace",
+    "risk": 8,
+    "fact": "26,92 $ le 9.12, −27 % en un mois ; volatilité ≈ 3× le marché",
+    "upside": "Internet par satellite directement sur ton téléphone, partenariat avec Rakuten au Japon. Si la constellation marche, énorme potentiel.",
+    "downside": "Seulement quelques satellites en orbite face aux milliers de Starlink ; objectif 45 satellites mi-2027. Retards = chutes de 10 % en un jour."
+   },
+   {
+    "name": "Rocket Lab",
+    "symbol": "RKLB",
+    "exchange": "Nasdaq",
+    "theme": "Espace",
+    "risk": 7,
+    "fact": "58,06 $ (+1,6 % le 9.12) ; carnet de commandes 3,6 milliards $",
+    "upside": "Revenus record (268 millions $) et carnet de commandes record. La fusée Neutron est le prochain gros catalyseur.",
+    "downside": "Neutron en retard, toujours en perte. Très sensible à l'humeur sur SpaceX et la tech."
+   },
+   {
+    "name": "Strategy",
+    "symbol": "MSTR",
+    "exchange": "Nasdaq",
+    "theme": "Crypto",
+    "risk": 10,
+    "fact": "70,10 $ (+8,9 % le 9.12) avec le Bitcoin à 50 000 $, encore −44 % en un mois",
+    "upside": "Un pari à levier sur le Bitcoin : si le Bitcoin rebondit fort, l'action monte encore plus vite.",
+    "downside": "Sortie prévue des indices MSCI, achats de Bitcoin ralentis. Si le Bitcoin passe sous 50 000 $, la chute peut être violente."
+   },
+   {
+    "name": "Rheinmetall",
+    "symbol": "RHM.DE",
+    "exchange": "Francfort",
+    "theme": "Défense",
+    "risk": 6,
+    "fact": "789,60 € (+2,4 % le 9.12), environ −50 % depuis janvier",
+    "upside": "Pari « à contre-courant » : leader européen de la défense, ventes +38 % sur 9 mois, déjà très baissé.",
+    "downside": "Deux baisses de prévisions, objectif 2030 réduit. Une paix en Ukraine pèserait encore."
+   },
+   {
+    "name": "Anthropic",
+    "symbol": "ANT",
+    "exchange": "Nasdaq",
+    "theme": "IA",
+    "risk": 7,
+    "fact": "118,47 $ (+1,4 % le 9.12) ; Broadcom, qui fabrique ses puces sur mesure, a battu les attentes",
+    "upside": "Première grande société d'IA cotée, très suivie par les analystes (objectif 120 $ chez Dan Ives). Si l'IA continue de rebondir, le titre peut battre son record.",
+    "downside": "Déjà +30 % en trois séances. Valorisation énorme : un nouveau doute sur la rentabilité de l'IA la ferait chuter fortement."
+   },
+   {
+    "name": "Cerebras Systems",
+    "symbol": "CBRS",
+    "exchange": "Nasdaq",
+    "theme": "IA",
+    "risk": 9,
+    "fact": "106,02 $ (+10,2 % le 9.12), repasse au-dessus de 100 $",
+    "upside": "Fabrique des puces géantes pour l'IA, concurrentes de Nvidia. Récemment entrée en bourse : si la demande en calcul IA reste forte, le titre peut encore s'envoler.",
+    "downside": "Jeune société cotée, dépendante de quelques gros clients et d'une valorisation très élevée. Bouge de ±15 % en un jour."
+   }
+  ],
+  "note": "Les niveaux de risque sont une estimation de ce briefing. Aucune de ces actions n'est une recommandation d'achat : vérifie toujours le cours du jour avant toute décision."
+ },
+ "watchlist_notes": {
+  "NVDA": "+2,3 % mercredi à 132,82 $ après 5 baisses d'affilée ; −26 % en un mois.",
+  "ANT": "+1,4 % à 118,47 $. Broadcom, qui fabrique ses puces sur mesure, a publié un trimestre record.",
+  "UBSG.SW": "+1,3 % à 38,14 CHF. Une hausse de taux de la BNS aiderait les marges des banques."
+ },
+ "agenda": [
+  {
+   "when": "Jeu 10.12 · 9h30",
+   "what": "Décision de la BNS (taux à 0 %, statu quo attendu, hausse possible)"
+  },
+  {
+   "when": "Jeu 10.12 · 14h30",
+   "what": "Inflation américaine (CPI) de novembre"
+  },
+  {
+   "when": "Sam 12.12",
+   "what": "Décision FDA sur l'imsidolimab (Vanda / AnaptysBio)"
+  },
+  {
+   "when": "Mar 22.12",
+   "what": "Décision FDA pour Mineralys (hypertension)"
+  },
+  {
+   "when": "Dim 27.12",
+   "what": "Décision FDA pour Praxis (épilepsie)"
+  }
+ ],
+ "sources": [
+  "Yahoo Finance",
+  "Reuters",
+  "US News",
+  "Redfin",
+  "TheStreet",
+  "Unbiased Headlines",
+  "Investing.com",
+  "Stocktwits",
+  "Chip Dispatch",
+  "Morningstar",
+  "cash.ch",
+  "20 Minuten",
+  "aktiencheck.de",
+  "Yahoo Finance (cours)"
+ ],
+ "suisse": {
+  "intro": "Jour J pour la BNS : décision à 9h30. Le SMI a fait du surplace mercredi (15 129 points) en attendant les banques centrales.",
+  "bns": {
+   "rate": "0 %",
+   "next": "Jeu 10.12 · 9h30",
+   "text": "Taux à 0 % depuis juin 2025. Les marchés ne voient qu'environ 15 % de chances d'une hausse et la plupart des analystes attendent le statu quo (Julius Bär : pas de hausse avant septembre 2027). Mais Raiffeisen et EFG attendent une hausse de 0,25 point dès aujourd'hui : l'inflation (1,4 % en novembre) dépasse la prévision de la BNS (1,2 %). Ce briefing est publié avant la décision."
+  },
+  "fx_note": "Le dollar vaut environ 0,854 CHF et l'euro 0,930 CHF mercredi soir. Une hausse surprise de la BNS ferait sans doute monter le franc ; un statu quo, alors que la Fed vient de monter, peut soutenir le dollar.",
+  "news": [
+   {
+    "title": "SMI stable à 15 129 points",
+    "text": "Séance d'attente avant la Fed et la BNS. UBS gagne 1,3 %, Novartis est stable."
+   },
+   {
+    "title": "BNS : statu quo ou surprise ?",
+    "text": "Les marchés à terme ne voient qu'environ 15 % de chances d'une hausse aujourd'hui. Raiffeisen et EFG l'attendent pourtant dès décembre, car l'inflation dépasse la prévision de la BNS. Une hausse serait la première depuis 2023."
+   },
+   {
+    "title": "Kudelski reprend son souffle",
+    "text": "−2,9 % mercredi après +15 % lundi et +11,5 % mardi ; +25 % en un mois sur le thème de la cybersécurité."
+   },
+   {
+    "title": "Swiss Re lance son rachat d'actions",
+    "text": "Le programme d'un milliard $ démarre comme prévu le 9 décembre, après la déception sur l'objectif de bénéfice 2027."
+   }
+  ],
+  "bets": [
+   {
+    "name": "Kudelski",
+    "symbol": "KUD.SW",
+    "exchange": "SIX",
+    "theme": "Cybersécurité",
+    "risk": 9,
+    "fact": "1,70 CHF (−2,9 % le 9.12) après +15 % et +11,5 % les deux jours précédents ; +25 % en un mois",
+    "upside": "Spécialiste vaudois du chiffrement et de la cybersécurité : si les entreprises doivent renforcer leur protection face à l'IA et au quantique, la demande peut exploser.",
+    "downside": "Achats spéculatifs selon les courtiers, sans nouvelle de l'entreprise. L'objectif moyen des analystes (≈ 1,08 CHF) est bien sous le cours : la hausse peut s'effacer vite."
+   },
+   {
+    "name": "BioVersys",
+    "symbol": "BIOV.SW",
+    "exchange": "SIX",
+    "theme": "Biotech",
+    "risk": 9,
+    "fact": "28,00 CHF (−1,8 % le 9.12), +19 % en un mois après son entrée dans l'indice SIX European Growth",
+    "upside": "Biotech bâloise qui développe des antibiotiques contre les bactéries résistantes, un besoin médical énorme. L'entrée dans un indice attire de nouveaux acheteurs.",
+    "downside": "Un bond de 35 % en un jour sur une nouvelle d'indice, pas sur des résultats : une bonne partie peut retomber vite. Pas encore de médicament sur le marché."
+   },
+   {
+    "name": "Idorsia",
+    "symbol": "IDIA.SW",
+    "exchange": "SIX",
+    "theme": "Biotech",
+    "risk": 9,
+    "fact": "3,55 CHF (−2,7 % le 9.12), −14 % en un mois, moitié moins que son plus haut annuel (7,56 CHF en juin)",
+    "upside": "Le titre a déjà doublé cette année avant de rechuter. Un accord de licence ou de bonnes ventes de ses médicaments peuvent le faire repartir très vite.",
+    "downside": "Toujours en perte et lourdement endettée. Son plus bas annuel est à 2,80 CHF (mars) : une rechute jusque-là reste possible."
+   },
+   {
+    "name": "Molecular Partners",
+    "symbol": "MOLN.SW",
+    "exchange": "SIX",
+    "theme": "Biotech",
+    "risk": 9,
+    "fact": "2,27 CHF (+2,3 % le 9.12) ; données de MP0712 attendues en décembre",
+    "upside": "Biotech zurichoise qui mise sur la radiothérapie ciblée, un domaine très recherché par les grands labos. De bonnes données = rachat ou partenariat possible.",
+    "downside": "57,5 millions CHF de trésorerie, de quoi tenir jusqu'à fin 2027 seulement. Des données décevantes peuvent faire chuter l'action fortement."
+   },
+   {
+    "name": "ams OSRAM",
+    "symbol": "AMS.SW",
+    "exchange": "SIX",
+    "theme": "Semi-conducteurs",
+    "risk": 8,
+    "fact": "15,82 CHF (+0,5 % le 9.12) ; Samsung est entré au capital (≈ 9,1 %) le 25.11",
+    "upside": "Samsung Display devient son premier actionnaire et sa dette baisse. La photonique pour l'IA est un relais de croissance.",
+    "downside": "Bouge de ±7 à 9 % en un jour (−8,9 % le 20.11). Très exposé aux restrictions américaines sur les puces et au cycle automobile."
+   },
+   {
+    "name": "Comet",
+    "symbol": "COTN.SW",
+    "exchange": "SIX",
+    "theme": "Semi-conducteurs",
+    "risk": 7,
+    "fact": "285,20 CHF (+0,8 % le 9.12), −6 % en un mois",
+    "upside": "Fournit des équipements aux usines de puces. Si les investissements dans les semi-conducteurs repartent, Comet en profite parmi les premiers.",
+    "downside": "Très dépendant des cycles d'investissement des fabricants de puces. Valorisation élevée."
+   }
+  ],
+  "note": "La Suisse est plus stable que les États-Unis, mais ses petites capitalisations (biotech, semi-conducteurs) peuvent bouger aussi fort que n'importe quelle action américaine."
+ },
+ "tendances_notes": {
+  "ia-puces": "Le 9.12 : Nvidia +2,3 %, Cerebras +10 % ; après la clôture, Broadcom +4 % avec des puces IA en hausse de 245 % sur un an.",
+  "crypto": "Le 9.12 : Bitcoin +5,9 % à ≈ 50 100 $, Strategy +8,9 %.",
+  "or": "Le 9.12 : l'or gagne 1,7 % à 3 862 $.",
+  "energie-petrole": "Le 9.12 : Brent −2,9 % à 88,11 $.",
+  "quantique": "Le 9.12 : IonQ +3,6 %, Rigetti +3,3 %.",
+  "defense-europe": "Le 9.12 : Rheinmetall +2,4 % à 789,60 €.",
+  "suisse-qualite": "Le 9.12 : SMI stable à 15 129 points avant la BNS."
+ }
+}
