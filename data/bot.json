@@ -22,7 +22,7 @@
   "UHR.SW": {
    "qty": 9.328358,
    "entry": 214.4,
-   "peak": 219.0,
+   "peak": 221.2,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "CHF"
@@ -143,74 +143,80 @@
    "v": 9819.2,
    "smi": 14918.2197,
    "spx": 7046.5698
+  },
+  {
+   "d": "2026-12-11",
+   "v": 9912.82,
+   "smi": 14868.7803,
+   "spx": 7066.1699
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-10",
+ "last_run": "2026-12-11",
  "analysis": {
-  "d": "2026-12-10",
+  "d": "2026-12-11",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
-  "breadth": 43,
+  "breadth": 40,
   "radar": [
    {
     "sym": "SMMT",
     "name": "Summit Therapeutics",
-    "r21": 38.9,
-    "r63": 41.1,
-    "vol": 21.7
-   },
-   {
-    "sym": "PANW",
-    "name": "Palo Alto Networks",
-    "r21": 34.6,
-    "r63": 32.8,
-    "vol": 5.1
-   },
-   {
-    "sym": "BIOV.SW",
-    "name": "BioVersys",
-    "r21": 27.0,
-    "r63": 6.3,
-    "vol": 8.2
+    "r21": 44.0,
+    "r63": 30.1,
+    "vol": 21.6
    },
    {
     "sym": "KUD.SW",
     "name": "Kudelski",
-    "r21": 10.6,
-    "r63": 19.3,
-    "vol": 5.2
+    "r21": 20.3,
+    "r63": 22.6,
+    "vol": 5.4
    },
    {
-    "sym": "CLTN.SW",
-    "name": "Coltene",
-    "r21": 10.1,
-    "r63": 15.4,
-    "vol": 1.9
+    "sym": "PANW",
+    "name": "Palo Alto Networks",
+    "r21": 31.5,
+    "r63": 17.6,
+    "vol": 4.9
+   },
+   {
+    "sym": "BIOV.SW",
+    "name": "BioVersys",
+    "r21": 20.5,
+    "r63": 2.1,
+    "vol": 8.2
    },
    {
     "sym": "IMPN.SW",
     "name": "Implenia",
-    "r21": 2.1,
-    "r63": 23.3,
+    "r21": 3.1,
+    "r63": 21.9,
     "vol": 2.2
+   },
+   {
+    "sym": "INRN.SW",
+    "name": "Interroll",
+    "r21": 7.0,
+    "r63": 14.6,
+    "vol": 3.1
    },
    {
     "sym": "BION.SW",
     "name": "BB Biotech",
-    "r21": 6.7,
-    "r63": 11.8,
-    "vol": 1.7
+    "r21": 7.3,
+    "r63": 13.5,
+    "vol": 1.6
    },
    {
-    "sym": "NET",
-    "name": "Cloudflare",
-    "r21": 8.2,
-    "r63": 7.9,
-    "vol": 5.8
+    "sym": "MCHN.SW",
+    "name": "MCH Group",
+    "r21": 2.4,
+    "r63": 9.3,
+    "vol": 1.5
    }
   ]
  },
