@@ -14,7 +14,7 @@
   "SOON.SW": {
    "qty": 5.657389,
    "entry": 294.6,
-   "peak": 312.8,
+   "peak": 313.0,
    "d": "2026-12-02",
    "cost": 1666.67,
    "ccy": "CHF"
@@ -30,7 +30,7 @@
   "ALC.SW": {
    "qty": 25.887957,
    "entry": 64.38,
-   "peak": 65.82,
+   "peak": 66.6,
    "d": "2026-12-02",
    "cost": 1666.67,
    "ccy": "CHF"
@@ -38,7 +38,7 @@
   "AMRZ.SW": {
    "qty": 44.450058,
    "entry": 37.45,
-   "peak": 37.45,
+   "peak": 37.63,
    "d": "2026-12-18",
    "cost": 1664.65,
    "ccy": "CHF"
@@ -46,7 +46,7 @@
   "ZURN.SW": {
    "qty": 2.096233,
    "entry": 673.0,
-   "peak": 673.0,
+   "peak": 678.2,
    "d": "2026-12-18",
    "cost": 1410.76,
    "ccy": "CHF"
@@ -267,32 +267,59 @@
    "v": 9981.78,
    "smi": 14810.3203,
    "spx": 7301.3301
+  },
+  {
+   "d": "2026-12-21",
+   "v": 10028.7,
+   "smi": 14815.4902,
+   "spx": 7349.1602
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-18",
+ "last_run": "2026-12-21",
  "analysis": {
-  "d": "2026-12-18",
+  "d": "2026-12-21",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
   "breadth": 51,
   "radar": [
    {
+    "sym": "UHR.SW",
+    "name": "Swatch Group (porteur)",
+    "r21": 16.6,
+    "r63": 21.6,
+    "vol": 1.9
+   },
+   {
+    "sym": "ROP.SW",
+    "name": "Roche (bon de jouissance)",
+    "r21": 1.8,
+    "r63": 11.2,
+    "vol": 1.0
+   },
+   {
     "sym": "SCMN.SW",
     "name": "Swisscom",
-    "r21": -0.3,
-    "r63": 8.0,
+    "r21": -0.1,
+    "r63": 9.1,
     "vol": 1.2
    },
    {
     "sym": "ITA",
     "name": "iShares U.S. Aerospace & Defense ETF",
-    "r21": 5.6,
-    "r63": 1.7,
-    "vol": 1.8
+    "r21": 9.5,
+    "r63": 4.7,
+    "vol": 1.6
+   },
+   {
+    "sym": "SIKA.SW",
+    "name": "Sika",
+    "r21": 5.9,
+    "r63": 3.9,
+    "vol": 1.5
    }
   ]
  },
