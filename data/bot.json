@@ -35,13 +35,13 @@
    "cost": 1980.04,
    "ccy": "CHF"
   },
-  "SMMT": {
-   "qty": 80.868685,
-   "entry": 23.44,
-   "peak": 23.44,
-   "d": "2026-12-18",
-   "cost": 1648.0,
-   "ccy": "USD"
+  "KUD.SW": {
+   "qty": 777.411176,
+   "entry": 2.02,
+   "peak": 2.02,
+   "d": "2026-12-24",
+   "cost": 1570.37,
+   "ccy": "CHF"
   }
  },
  "trades": [
@@ -122,6 +122,29 @@
    "ccy": "USD",
    "chf": 1648.0,
    "why": "Tendance forte : +123,2 % sur 1 mois, +38,7 % sur 3 mois, au-dessus de ses moyennes 20 et 50 jours, bouge de 20,8 % par jour en moyenne. C'est un pari risqué du briefing."
+  },
+  {
+   "d": "2026-12-24",
+   "side": "sell",
+   "sym": "SMMT",
+   "name": "Summit Therapeutics",
+   "qty": 80.868685,
+   "price": 22.61,
+   "ccy": "USD",
+   "chf": 1576.66,
+   "why": "Tendance cassée : cours sous sa moyenne 20 jours (−3,5 % au total).",
+   "pnl": -3.5
+  },
+  {
+   "d": "2026-12-24",
+   "side": "buy",
+   "sym": "KUD.SW",
+   "name": "Kudelski",
+   "qty": 777.411176,
+   "price": 2.02,
+   "ccy": "CHF",
+   "chf": 1570.37,
+   "why": "Tendance forte : +53,6 % sur 1 mois, +56,6 % sur 3 mois, au-dessus de ses moyennes 20 et 50 jours, bouge de 6,7 % par jour en moyenne. C'est un pari risqué du briefing."
   }
  ],
  "history": [
@@ -220,38 +243,37 @@
    "v": 9864.65,
    "smi": 15090.8398,
    "spx": 7378.4399
+  },
+  {
+   "d": "2026-12-24",
+   "v": 9844.11,
+   "smi": 15090.8398,
+   "spx": 7430.9302
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-23",
+ "last_run": "2026-12-24",
  "analysis": {
-  "d": "2026-12-23",
-  "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
+  "d": "2026-12-24",
+  "regime": "S&P 500 et SMI au-dessus de leur moyenne 50 jours : tendance de fond haussière, le bot peut acheter.",
   "can_buy": true,
-  "breadth": 51,
+  "breadth": 52,
   "radar": [
-   {
-    "sym": "KUD.SW",
-    "name": "Kudelski",
-    "r21": 53.6,
-    "r63": 56.6,
-    "vol": 6.7
-   },
    {
     "sym": "PANW",
     "name": "Palo Alto Networks",
-    "r21": 44.6,
-    "r63": 26.3,
+    "r21": 41.9,
+    "r63": 33.7,
     "vol": 4.2
    },
    {
     "sym": "NET",
     "name": "Cloudflare",
-    "r21": 43.8,
-    "r63": 12.2,
+    "r21": 38.2,
+    "r63": 13.7,
     "vol": 5.6
    },
    {
@@ -288,6 +310,13 @@
     "r21": 10.0,
     "r63": 22.8,
     "vol": 1.7
+   },
+   {
+    "sym": "CRWD",
+    "name": "CrowdStrike",
+    "r21": 23.1,
+    "r63": 3.0,
+    "vol": 4.7
    }
   ]
  },
