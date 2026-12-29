@@ -22,7 +22,7 @@
   "TECN.SW": {
    "qty": 8.019246,
    "entry": 249.4,
-   "peak": 270.8,
+   "peak": 274.2,
    "d": "2026-12-02",
    "cost": 2000.0,
    "ccy": "CHF"
@@ -30,7 +30,7 @@
   "RSGN.SW": {
    "qty": 93.046989,
    "entry": 21.28,
-   "peak": 21.96,
+   "peak": 22.1,
    "d": "2026-12-02",
    "cost": 1980.04,
    "ccy": "CHF"
@@ -261,74 +261,80 @@
    "v": 9899.35,
    "smi": 15166.9805,
    "spx": 7418.9702
+  },
+  {
+   "d": "2026-12-29",
+   "v": 9775.86,
+   "smi": 15106.5996,
+   "spx": 7393.3999
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-28",
+ "last_run": "2026-12-29",
  "analysis": {
-  "d": "2026-12-28",
-  "regime": "S&P 500 et SMI au-dessus de leur moyenne 50 jours : tendance de fond haussière, le bot peut acheter.",
+  "d": "2026-12-29",
+  "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
   "breadth": 53,
   "radar": [
    {
-    "sym": "BIOV.SW",
-    "name": "BioVersys",
-    "r21": 40.9,
-    "r63": 19.2,
-    "vol": 8.3
-   },
-   {
     "sym": "PANW",
     "name": "Palo Alto Networks",
-    "r21": 40.4,
-    "r63": 27.5,
-    "vol": 4.2
+    "r21": 38.4,
+    "r63": 30.7,
+    "vol": 3.7
+   },
+   {
+    "sym": "BIOV.SW",
+    "name": "BioVersys",
+    "r21": 35.6,
+    "r63": 10.6,
+    "vol": 8.4
    },
    {
     "sym": "NET",
     "name": "Cloudflare",
-    "r21": 39.1,
-    "r63": 11.3,
-    "vol": 5.6
-   },
-   {
-    "sym": "INRN.SW",
-    "name": "Interroll",
-    "r21": 24.1,
-    "r63": 20.7,
-    "vol": 2.7
+    "r21": 33.9,
+    "r63": 12.9,
+    "vol": 5.1
    },
    {
     "sym": "KLIN.SW",
     "name": "Klingelnberg",
-    "r21": 24.5,
+    "r21": 24.2,
     "r63": 18.1,
     "vol": 4.8
    },
    {
+    "sym": "INRN.SW",
+    "name": "Interroll",
+    "r21": 20.2,
+    "r63": 21.9,
+    "vol": 2.7
+   },
+   {
     "sym": "CICN.SW",
     "name": "Cicor Technologies",
-    "r21": 23.3,
-    "r63": 18.7,
+    "r21": 22.0,
+    "r63": 18.2,
     "vol": 2.3
    },
    {
     "sym": "IMPN.SW",
     "name": "Implenia",
-    "r21": 17.9,
-    "r63": 20.4,
+    "r21": 14.2,
+    "r63": 20.3,
     "vol": 1.5
    },
    {
     "sym": "CRWD",
     "name": "CrowdStrike",
-    "r21": 23.9,
-    "r63": 0.0,
-    "vol": 4.6
+    "r21": 21.1,
+    "r63": 0.1,
+    "vol": 4.3
    }
   ]
  },
