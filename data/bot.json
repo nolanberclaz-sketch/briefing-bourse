@@ -267,74 +267,80 @@
    "v": 9775.86,
    "smi": 15106.5996,
    "spx": 7393.3999
+  },
+  {
+   "d": "2026-12-30",
+   "v": 9743.55,
+   "smi": 15105.5303,
+   "spx": 7331.4399
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-29",
+ "last_run": "2026-12-30",
  "analysis": {
-  "d": "2026-12-29",
+  "d": "2026-12-30",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
-  "breadth": 53,
+  "breadth": 54,
   "radar": [
-   {
-    "sym": "PANW",
-    "name": "Palo Alto Networks",
-    "r21": 38.4,
-    "r63": 30.7,
-    "vol": 3.7
-   },
    {
     "sym": "BIOV.SW",
     "name": "BioVersys",
-    "r21": 35.6,
-    "r63": 10.6,
-    "vol": 8.4
+    "r21": 36.1,
+    "r63": 12.8,
+    "vol": 8.5
+   },
+   {
+    "sym": "PANW",
+    "name": "Palo Alto Networks",
+    "r21": 29.4,
+    "r63": 31.6,
+    "vol": 3.7
    },
    {
     "sym": "NET",
     "name": "Cloudflare",
-    "r21": 33.9,
-    "r63": 12.9,
+    "r21": 25.6,
+    "r63": 20.0,
     "vol": 5.1
    },
    {
     "sym": "KLIN.SW",
     "name": "Klingelnberg",
-    "r21": 24.2,
+    "r21": 23.4,
     "r63": 18.1,
     "vol": 4.8
    },
    {
     "sym": "INRN.SW",
     "name": "Interroll",
-    "r21": 20.2,
-    "r63": 21.9,
+    "r21": 17.7,
+    "r63": 19.7,
     "vol": 2.7
    },
    {
     "sym": "CICN.SW",
     "name": "Cicor Technologies",
-    "r21": 22.0,
-    "r63": 18.2,
+    "r21": 17.1,
+    "r63": 16.4,
     "vol": 2.3
    },
    {
     "sym": "IMPN.SW",
     "name": "Implenia",
-    "r21": 14.2,
-    "r63": 20.3,
-    "vol": 1.5
+    "r21": 11.7,
+    "r63": 21.0,
+    "vol": 1.6
    },
    {
-    "sym": "CRWD",
-    "name": "CrowdStrike",
-    "r21": 21.1,
-    "r63": 0.1,
-    "vol": 4.3
+    "sym": "LAND.SW",
+    "name": "Landis+Gyr",
+    "r21": 4.3,
+    "r63": 20.6,
+    "vol": 1.6
    }
   ]
  },
