@@ -321,15 +321,21 @@
    "v": 10239.72,
    "smi": 15105.5303,
    "spx": 7265.6099
+  },
+  {
+   "d": "2027-01-01",
+   "v": 10239.72,
+   "smi": 15105.5303,
+   "spx": 7265.6099
   }
  ],
  "bench0": {
   "^SSMI": 14996.71,
   "^GSPC": 7404.2002
  },
- "last_run": "2026-12-31",
+ "last_run": "2027-01-01",
  "analysis": {
-  "d": "2026-12-31",
+  "d": "2027-01-01",
   "regime": "Marché partagé : seul le SMI est au-dessus de sa moyenne 50 jours. Le bot achète mais reste sur ses gardes.",
   "can_buy": true,
   "breadth": 59,
